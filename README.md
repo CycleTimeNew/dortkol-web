@@ -8,3 +8,6 @@ Uygulama siteleriyle aynı tasarım (DESIGN.md), aynı kaydırma hikâyesi ve ay
 - `content.json`, `assets/apps/` — uygulama sitelerinden alınan metin, simge ve ekran görüntüsü. Bir uygulama sitesi
   değişince, o repolar bu klasörün yanındayken `python3 collect.py` ile yenilenir.
 - `python3 build.py` her dilin sayfasını üretir; üretilen dosyalar da commit edilir. Vercel'de derleme adımı yoktur.
+
+## Canlı adres
+https://dortkol.app (Vercel projesi `dortkol-web`, her push otomatik yayınlanır)
