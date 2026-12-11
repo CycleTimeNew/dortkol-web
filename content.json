@@ -1,0 +1,1273 @@
+{
+ "apps": [
+  {
+   "key": "foodscore",
+   "name": "FoodScore AI",
+   "url": "https://foodscore.dortkol.app",
+   "ios": "https://apps.apple.com/app/id6777368862",
+   "screen_locales": [
+    "tr"
+   ]
+  },
+  {
+   "key": "lora",
+   "name": "Lora AI",
+   "url": "https://lora.dortkol.app",
+   "ios": "https://apps.apple.com/app/id6809703262",
+   "screen_locales": [
+    "tr",
+    "en"
+   ]
+  },
+  {
+   "key": "vakit",
+   "name": "Vakit",
+   "url": "https://vakit.dortkol.app",
+   "ios": "https://apps.apple.com/app/id6792342281",
+   "screen_locales": [
+    "tr",
+    "en",
+    "de",
+    "fr",
+    "ar"
+   ]
+  },
+  {
+   "key": "firsatbul",
+   "name": "Fırsat Bul",
+   "url": "https://firsatbul.dortkol.app",
+   "ios": "https://apps.apple.com/app/id6799500807",
+   "screen_locales": [
+    "tr",
+    "en"
+   ]
+  }
+ ],
+ "text": {
+  "en": {
+   "foodscore": {
+    "lead": "Know what's inside everything you eat.",
+    "about": "Take a photo of the nutrition label or the product. The AI reads the label, analyses the ingredients and gives a clear grade from A to E."
+   },
+   "ui": {
+    "download": "Get",
+    "language": "Language",
+    "nav_label": "Site",
+    "rights": "All rights reserved.",
+    "ios_aria": "Download on the App Store"
+   },
+   "lora": {
+    "lead": "One photo. Endless new you.",
+    "about": "No settings, no layers. Pick a template, add your photo, and the AI does the rest in seconds."
+   },
+   "vakit": {
+    "lead": "Your worship, organised and at peace.",
+    "about": "Prayer times for your city, the time left until the next prayer, adhan notifications and the qibla. Mark each prayer with one tap and keep your streak."
+   },
+   "firsatbul": {
+    "lead": "Be the first to spot homes below market.",
+    "about": "Fırsat Bul compares a listing with similar listings in the same district, estimates its market value and ranks below-market listings for you."
+   }
+  },
+  "tr": {
+   "foodscore": {
+    "lead": "Yediğin her şeyin içinde ne olduğunu bil.",
+    "about": "Besin tablosunun ya da ürünün fotoğrafını çek. Yapay zekâ etiketi okur, içeriği analiz eder ve A'dan E'ye net bir not verir."
+   },
+   "ui": {
+    "download": "İndir",
+    "language": "Dil",
+    "nav_label": "Site",
+    "rights": "Tüm hakları saklıdır.",
+    "ios_aria": "App Store'dan indir"
+   },
+   "lora": {
+    "lead": "Tek fotoğraf. Sınırsız yeni sen.",
+    "about": "Ayarlarla, katmanlarla uğraşma. Şablonu seç, fotoğrafını ekle; yapay zekâ gerisini saniyeler içinde halletsin."
+   },
+   "vakit": {
+    "lead": "İbadetin, düzenli ve huzurlu.",
+    "about": "Bulunduğun şehre göre namaz vakitleri, bir sonraki vakte kalan süre, ezan bildirimi ve kıble. Kıldığın namazı tek dokunuşla işaretle, serini koru."
+   },
+   "firsatbul": {
+    "lead": "Piyasanın altındaki evi ilk sen gör.",
+    "about": "Fırsat Bul, bir ilanı aynı ilçedeki benzer ilanlarla karşılaştırır, tahmini piyasa değerini hesaplar ve piyasanın altındaki ilanları senin için sıralar."
+   }
+  },
+  "de": {
+   "foodscore": {
+    "lead": "Wisse, was in allem steckt, was du isst.",
+    "about": "Fotografiere die Nährwerttabelle oder das Produkt. Die KI liest das Etikett, analysiert die Zutaten und vergibt eine klare Note von A bis E."
+   },
+   "ui": {
+    "download": "Laden",
+    "language": "Sprache",
+    "nav_label": "Website",
+    "rights": "Alle Rechte vorbehalten.",
+    "ios_aria": "Laden im App Store"
+   },
+   "lora": {
+    "lead": "Ein Foto. Unendlich viele neue Ichs.",
+    "about": "Keine Einstellungen, keine Ebenen. Wähl eine Vorlage, füg dein Foto hinzu – den Rest erledigt die KI in Sekunden."
+   },
+   "vakit": {
+    "lead": "Deine Ibada. Geordnet und in Ruhe.",
+    "about": "Gebetszeiten für deine Stadt, die verbleibende Zeit bis zum nächsten Gebet, Adhan-Mitteilungen und die Qibla. Trag jedes Gebet mit einem Tippen ein und halte deine Serie."
+   },
+   "firsatbul": {
+    "lead": "Entdecke Wohnungen unter Marktpreis als Erste:r.",
+    "about": "Fırsat Bul vergleicht ein Inserat mit ähnlichen Inseraten im selben Bezirk, schätzt den Marktwert und listet Inserate unter Marktpreis für dich auf."
+   }
+  },
+  "fr": {
+   "foodscore": {
+    "lead": "Sache ce que contient tout ce que tu manges.",
+    "about": "Prends en photo le tableau nutritionnel ou le produit. L’IA lit l’étiquette, analyse les ingrédients et attribue une note claire de A à E."
+   },
+   "ui": {
+    "download": "Obtenir",
+    "language": "Langue",
+    "nav_label": "Site",
+    "rights": "Tous droits réservés.",
+    "ios_aria": "Télécharger dans l’App Store"
+   },
+   "lora": {
+    "lead": "Une photo. Mille nouvelles facettes.",
+    "about": "Ni réglages, ni calques. Choisis un modèle, ajoute ta photo, et l’IA fait le reste en quelques secondes."
+   },
+   "vakit": {
+    "lead": "Tes adorations, en ordre et en paix.",
+    "about": "Les heures de prière de ta ville, le temps restant avant la prochaine prière, les notifications d’adhan et la qibla. Note chaque prière d’un toucher et garde ta série."
+   },
+   "firsatbul": {
+    "lead": "Repère avant tout le monde les biens sous le prix du marché.",
+    "about": "Fırsat Bul compare une annonce aux annonces similaires du même quartier, estime sa valeur de marché et classe pour toi les annonces sous le prix du marché."
+   }
+  },
+  "es": {
+   "foodscore": {
+    "lead": "Descubre qué hay en todo lo que comes.",
+    "about": "Haz una foto de la tabla nutricional o del producto. La IA lee la etiqueta, analiza los ingredientes y da una nota clara de la A a la E."
+   },
+   "ui": {
+    "download": "Obtener",
+    "language": "Idioma",
+    "nav_label": "Sitio",
+    "rights": "Todos los derechos reservados.",
+    "ios_aria": "Descárgalo en el App Store"
+   },
+   "lora": {
+    "lead": "Una foto. Infinitas versiones de ti.",
+    "about": "Sin ajustes ni capas. Elige una plantilla, añade tu foto y la IA hace el resto en segundos."
+   },
+   "vakit": {
+    "lead": "Tu adoración, en orden y en paz.",
+    "about": "Horarios de oración para tu ciudad, el tiempo que falta para la próxima oración, avisos del adhan y la qibla. Marca cada oración con un toque y mantén tu racha."
+   },
+   "firsatbul": {
+    "lead": "Sé el primero en ver viviendas por debajo del mercado.",
+    "about": "Fırsat Bul compara un anuncio con anuncios similares del mismo distrito, estima su valor de mercado y ordena para ti los anuncios por debajo del mercado."
+   }
+  },
+  "it": {
+   "foodscore": {
+    "lead": "Scopri cosa c’è dentro tutto quello che mangi.",
+    "about": "Scatta una foto della tabella nutrizionale o del prodotto. L’IA legge l’etichetta, analizza gli ingredienti e assegna un voto chiaro dalla A alla E."
+   },
+   "ui": {
+    "download": "Scarica",
+    "language": "Lingua",
+    "nav_label": "Sito",
+    "rights": "Tutti i diritti riservati.",
+    "ios_aria": "Scarica su App Store"
+   },
+   "lora": {
+    "lead": "Una foto. Infiniti nuovi te.",
+    "about": "Niente impostazioni, niente livelli. Scegli un modello, aggiungi la tua foto e l’IA fa il resto in pochi secondi."
+   },
+   "vakit": {
+    "lead": "I tuoi atti di culto, in ordine e in pace.",
+    "about": "Gli orari di preghiera della tua città, il tempo che manca alla prossima preghiera, le notifiche dell’adhan e la qibla. Segna ogni preghiera con un tocco e mantieni la tua serie."
+   },
+   "firsatbul": {
+    "lead": "Scopri per primo le case sotto prezzo di mercato.",
+    "about": "Fırsat Bul confronta un annuncio con annunci simili nello stesso distretto, stima il valore di mercato e ordina per te gli annunci sotto mercato."
+   }
+  },
+  "pt": {
+   "foodscore": {
+    "lead": "Saiba o que tem em tudo o que você come.",
+    "about": "Tire uma foto da tabela nutricional ou do produto. A IA lê o rótulo, analisa os ingredientes e dá uma nota clara de A a E."
+   },
+   "ui": {
+    "download": "Obter",
+    "language": "Idioma",
+    "nav_label": "Site",
+    "rights": "Todos os direitos reservados.",
+    "ios_aria": "Baixar na App Store"
+   },
+   "lora": {
+    "lead": "Uma foto. Infinitas versões de você.",
+    "about": "Sem ajustes, sem camadas. Escolha um modelo, adicione sua foto e a IA faz o resto em segundos."
+   },
+   "vakit": {
+    "lead": "Sua adoração, em ordem e em paz.",
+    "about": "Horários de oração da sua cidade, o tempo até a próxima oração, notificações do adhan e a qibla. Marque cada oração com um toque e mantenha sua sequência."
+   },
+   "firsatbul": {
+    "lead": "Seja o primeiro a ver imóveis abaixo do mercado.",
+    "about": "O Fırsat Bul compara um anúncio com anúncios parecidos no mesmo distrito, estima o valor de mercado e organiza para você os anúncios abaixo do mercado."
+   }
+  },
+  "nl": {
+   "foodscore": {
+    "lead": "Weet wat er zit in alles wat je eet.",
+    "about": "Maak een foto van de voedingswaardetabel of het product. De AI leest het etiket, analyseert de ingrediënten en geeft een duidelijk cijfer van A tot E."
+   },
+   "ui": {
+    "download": "Download",
+    "language": "Taal",
+    "nav_label": "Site",
+    "rights": "Alle rechten voorbehouden.",
+    "ios_aria": "Download in de App Store"
+   },
+   "lora": {
+    "lead": "Eén foto. Eindeloos veel nieuwe jij.",
+    "about": "Geen instellingen, geen lagen. Kies een sjabloon, voeg je foto toe en de AI doet de rest in een paar seconden."
+   },
+   "vakit": {
+    "lead": "Je aanbidding, overzichtelijk en in rust.",
+    "about": "Gebedstijden voor je stad, de tijd tot het volgende gebed, adhan-meldingen en de qibla. Markeer elk gebed met één tik en houd je reeks vast."
+   },
+   "firsatbul": {
+    "lead": "Zie als eerste woningen onder de marktprijs.",
+    "about": "Fırsat Bul vergelijkt een advertentie met vergelijkbare advertenties in hetzelfde district, schat de marktwaarde en rangschikt advertenties onder de marktprijs voor je."
+   }
+  },
+  "sv": {
+   "foodscore": {
+    "lead": "Vet vad som finns i allt du äter.",
+    "about": "Fotografera näringsdeklarationen eller produkten. AI:n läser etiketten, analyserar innehållet och ger ett tydligt betyg från A till E."
+   },
+   "ui": {
+    "download": "Hämta",
+    "language": "Språk",
+    "nav_label": "Webbplats",
+    "rights": "Alla rättigheter förbehållna.",
+    "ios_aria": "Hämta i App Store"
+   },
+   "lora": {
+    "lead": "Ett foto. Oändligt många nya du.",
+    "about": "Inga inställningar, inga lager. Välj en mall, lägg till ditt foto så gör AI:n resten på några sekunder."
+   },
+   "vakit": {
+    "lead": "Din tillbedjan – ordnad och i frid.",
+    "about": "Bönetider för din stad, tiden kvar till nästa bön, adhan-aviseringar och qibla. Markera varje bön med ett tryck och håll din svit vid liv."
+   },
+   "firsatbul": {
+    "lead": "Se bostäderna under marknadspris först.",
+    "about": "Fırsat Bul jämför en annons med liknande annonser i samma distrikt, uppskattar marknadsvärdet och rangordnar annonser under marknadspris åt dig."
+   }
+  },
+  "da": {
+   "foodscore": {
+    "lead": "Vid, hvad der er i alt, du spiser.",
+    "about": "Tag et billede af næringsdeklarationen eller produktet. AI'en læser etiketten, analyserer indholdet og giver en klar karakter fra A til E."
+   },
+   "ui": {
+    "download": "Hent",
+    "language": "Sprog",
+    "nav_label": "Websted",
+    "rights": "Alle rettigheder forbeholdes.",
+    "ios_aria": "Hent i App Store"
+   },
+   "lora": {
+    "lead": "Ét foto. Uendeligt mange nye dig.",
+    "about": "Ingen indstillinger, ingen lag. Vælg en skabelon, tilføj dit foto, og AI'en klarer resten på få sekunder."
+   },
+   "vakit": {
+    "lead": "Din tilbedelse – ordnet og i ro.",
+    "about": "Bønnetider for din by, tiden til næste bøn, adhan-notifikationer og qibla. Markér hver bøn med ét tryk, og hold din stime i live."
+   },
+   "firsatbul": {
+    "lead": "Se boligerne under markedsprisen først.",
+    "about": "Fırsat Bul sammenligner en annonce med lignende annoncer i samme distrikt, anslår markedsværdien og rangerer annoncer under markedsprisen for dig."
+   }
+  },
+  "nb": {
+   "foodscore": {
+    "lead": "Vit hva som er i alt du spiser.",
+    "about": "Ta bilde av næringsdeklarasjonen eller produktet. AI-en leser etiketten, analyserer innholdet og gir en tydelig karakter fra A til E."
+   },
+   "ui": {
+    "download": "Last ned",
+    "language": "Språk",
+    "nav_label": "Nettsted",
+    "rights": "Alle rettigheter forbeholdt.",
+    "ios_aria": "Last ned fra App Store"
+   },
+   "lora": {
+    "lead": "Ett bilde. Uendelig mange nye deg.",
+    "about": "Ingen innstillinger, ingen lag. Velg en mal, legg til bildet ditt, så gjør AI-en resten på sekunder."
+   },
+   "vakit": {
+    "lead": "Tilbedelsen din – ordnet og i ro.",
+    "about": "Bønnetider for byen din, tiden til neste bønn, adhan-varsler og qibla. Marker hver bønn med ett trykk, og hold rekken i gang."
+   },
+   "firsatbul": {
+    "lead": "Se boligene under markedspris først.",
+    "about": "Fırsat Bul sammenligner en annonse med lignende annonser i samme distrikt, anslår markedsverdien og rangerer annonser under markedspris for deg."
+   }
+  },
+  "fi": {
+   "foodscore": {
+    "lead": "Tiedä, mitä kaikki syömäsi sisältää.",
+    "about": "Ota kuva ravintoarvotaulukosta tai tuotteesta. Tekoäly lukee pakkausmerkinnät, analysoi ainesosat ja antaa selkeän arvosanan A:sta E:hen."
+   },
+   "ui": {
+    "download": "Lataa",
+    "language": "Kieli",
+    "nav_label": "Sivusto",
+    "rights": "Kaikki oikeudet pidätetään.",
+    "ios_aria": "Lataa App Storesta"
+   },
+   "lora": {
+    "lead": "Yksi kuva. Rajattomasti uutta sinua.",
+    "about": "Ei asetuksia, ei tasoja. Valitse pohja, lisää kuvasi, ja tekoäly hoitaa loput sekunneissa."
+   },
+   "vakit": {
+    "lead": "Palvontasi – järjestyksessä ja rauhassa.",
+    "about": "Kaupunkisi rukousajat, aika seuraavaan rukoukseen, adhan-ilmoitukset ja qibla. Merkitse jokainen rukous yhdellä napautuksella ja pidä putkesi yllä."
+   },
+   "firsatbul": {
+    "lead": "Näe markkinahinnan alittavat asunnot ensimmäisenä.",
+    "about": "Fırsat Bul vertaa ilmoitusta saman alueen samankaltaisiin ilmoituksiin, arvioi markkina-arvon ja järjestää markkinahinnan alittavat ilmoitukset puolestasi."
+   }
+  },
+  "pl": {
+   "foodscore": {
+    "lead": "Wiedz, co jest w tym, co jesz.",
+    "about": "Zrób zdjęcie tabeli wartości odżywczych lub produktu. AI odczyta etykietę, przeanalizuje skład i wystawi czytelną ocenę od A do E."
+   },
+   "ui": {
+    "download": "Pobierz",
+    "language": "Język",
+    "nav_label": "Witryna",
+    "rights": "Wszelkie prawa zastrzeżone.",
+    "ios_aria": "Pobierz z App Store"
+   },
+   "lora": {
+    "lead": "Jedno zdjęcie. Nieskończenie wiele nowych odsłon Ciebie.",
+    "about": "Bez ustawień i warstw. Wybierz szablon, dodaj zdjęcie, a AI w kilka sekund zrobi resztę."
+   },
+   "vakit": {
+    "lead": "Twój ibadat – uporządkowany i spokojny.",
+    "about": "Czasy modlitw dla Twojego miasta, czas do następnej modlitwy, powiadomienia z azanem i kibla. Zaznacz odprawioną modlitwę jednym dotknięciem i utrzymaj serię."
+   },
+   "firsatbul": {
+    "lead": "Zobacz mieszkania poniżej ceny rynkowej jako pierwszy.",
+    "about": "Fırsat Bul porównuje ogłoszenie z podobnymi ogłoszeniami w tej samej dzielnicy, szacuje wartość rynkową i układa dla ciebie ogłoszenia poniżej ceny rynkowej."
+   }
+  },
+  "cs": {
+   "foodscore": {
+    "lead": "Zjistěte, co je ve všem, co jíte.",
+    "about": "Vyfoťte tabulku nutričních hodnot nebo produkt. AI přečte etiketu, rozebere složení a dá jasnou známku od A do E."
+   },
+   "ui": {
+    "download": "Stáhnout",
+    "language": "Jazyk",
+    "nav_label": "Web",
+    "rights": "Všechna práva vyhrazena.",
+    "ios_aria": "Stáhněte si v App Storu"
+   },
+   "lora": {
+    "lead": "Jedna fotka. Nekonečně mnoho nových podob.",
+    "about": "Žádná nastavení, žádné vrstvy. Vyberte šablonu, přidejte fotku a AI se během pár sekund postará o zbytek."
+   },
+   "vakit": {
+    "lead": "Vaše uctívání – uspořádané a v klidu.",
+    "about": "Časy modliteb pro vaše město, čas zbývající do další modlitby, oznámení s azánem a kibla. Označte každou modlitbu jedním klepnutím a udržte si sérii."
+   },
+   "firsatbul": {
+    "lead": "Nemovitost pod tržní cenou uvidíte jako první.",
+    "about": "Fırsat Bul porovná inzerát s podobnými inzeráty ve stejném okrese, spočítá odhad tržní hodnoty a seřadí pro vás inzeráty pod tržní cenou."
+   }
+  },
+  "sk": {
+   "foodscore": {
+    "lead": "Vedzte, čo je vo všetkom, čo jete.",
+    "about": "Odfoťte nutričnú tabuľku alebo samotný produkt. AI prečíta etiketu, rozoberie zloženie a dá jasné hodnotenie od A po E."
+   },
+   "ui": {
+    "download": "Stiahnuť",
+    "language": "Jazyk",
+    "nav_label": "Web",
+    "rights": "Všetky práva vyhradené.",
+    "ios_aria": "Stiahnite si v App Store"
+   },
+   "lora": {
+    "lead": "Jedna fotka. Nekonečne veľa nových vás.",
+    "about": "Žiadne nastavenia ani vrstvy. Vyberte šablónu, pridajte fotku a AI sa o zvyšok postará za pár sekúnd."
+   },
+   "vakit": {
+    "lead": "Vaše uctievanie, usporiadané a v pokoji.",
+    "about": "Časy modlitieb pre vaše mesto, čas zostávajúci do ďalšej modlitby, upozornenia s azánom a kibla. Každú modlitbu označíte jedným ťuknutím a udržíte si sériu."
+   },
+   "firsatbul": {
+    "lead": "Nehnuteľnosť pod trhovou cenou uvidíte ako prví.",
+    "about": "Fırsat Bul porovná inzerát s podobnými inzerátmi v tom istom okrese, vypočíta odhad trhovej hodnoty a zoradí pre vás inzeráty pod trhovou cenou."
+   }
+  },
+  "hu": {
+   "foodscore": {
+    "lead": "Tudd, mi van mindenben, amit megeszel.",
+    "about": "Fotózd le a tápértéktáblázatot vagy magát a terméket. Az MI elolvassa a címkét, elemzi az összetevőket, és egyértelmű, A-tól E-ig terjedő minősítést ad."
+   },
+   "ui": {
+    "download": "Letöltés",
+    "language": "Nyelv",
+    "nav_label": "Webhely",
+    "rights": "Minden jog fenntartva.",
+    "ios_aria": "Letöltés az App Store-ból"
+   },
+   "lora": {
+    "lead": "Egy fotó. Végtelen sok új önmagad.",
+    "about": "Se beállítások, se rétegek. Válassz egy sablont, add hozzá a fotódat, és az MI másodpercek alatt elvégzi a többit."
+   },
+   "vakit": {
+    "lead": "Istenszolgálatod, rendezetten és békében.",
+    "about": "Imaidők a városodra, a következő imáig hátralévő idő, azán-értesítések és a kibla. Jelölj meg minden imát egy koppintással, és tartsd meg a sorozatodat."
+   },
+   "firsatbul": {
+    "lead": "Lásd elsőként a piaci ár alatti ingatlant.",
+    "about": "A Fırsat Bul összeveti a hirdetést az ugyanabban a kerületben lévő hasonló hirdetésekkel, kiszámolja a becsült piaci értéket, és rangsorolja neked a piaci ár alatti hirdetéseket."
+   }
+  },
+  "ro": {
+   "foodscore": {
+    "lead": "Află ce conține tot ce mănânci.",
+    "about": "Fotografiază eticheta nutrițională sau produsul. AI-ul citește eticheta, analizează ingredientele și dă o notă clară, de la A la E."
+   },
+   "ui": {
+    "download": "Descarcă",
+    "language": "Limbă",
+    "nav_label": "Site",
+    "rights": "Toate drepturile rezervate.",
+    "ios_aria": "Descarcă din App Store"
+   },
+   "lora": {
+    "lead": "O fotografie. Nenumărate versiuni noi ale tale.",
+    "about": "Fără setări, fără straturi. Alege un șablon, adaugă fotografia, iar AI-ul face restul în câteva secunde."
+   },
+   "vakit": {
+    "lead": "Adorarea ta, ordonată și în liniște.",
+    "about": "Orele de rugăciune pentru orașul tău, timpul rămas până la următoarea rugăciune, notificări cu adhan și qibla. Marchează fiecare rugăciune dintr-o atingere și păstrează-ți seria."
+   },
+   "firsatbul": {
+    "lead": "Vezi primul locuința sub prețul pieței.",
+    "about": "Fırsat Bul compară un anunț cu anunțuri similare din același district, estimează valoarea de piață și îți ordonează anunțurile sub prețul pieței."
+   }
+  },
+  "bg": {
+   "foodscore": {
+    "lead": "Знайте какво има във всичко, което ядете.",
+    "about": "Снимайте хранителната таблица или самия продукт. AI прочита етикета, анализира съставките и дава ясна оценка от A до E."
+   },
+   "ui": {
+    "download": "Изтеглете",
+    "language": "Език",
+    "nav_label": "Сайт",
+    "rights": "Всички права запазени.",
+    "ios_aria": "Изтеглете от App Store"
+   },
+   "lora": {
+    "lead": "Една снимка. Безброй нови вас.",
+    "about": "Без настройки, без слоеве. Изберете шаблон, добавете снимката си и AI ще свърши останалото за секунди."
+   },
+   "vakit": {
+    "lead": "Вашият ибадет – подреден и спокоен.",
+    "about": "Времена за намаз за вашия град, оставащото време до следващия намаз, известия с езан и кибла. Отбележете всеки намаз с едно докосване и пазете поредицата си."
+   },
+   "firsatbul": {
+    "lead": "Вижте първи имота под пазарната цена.",
+    "about": "Fırsat Bul сравнява обява с подобни обяви в същия район, изчислява приблизителната пазарна стойност и подрежда за вас обявите под пазарната цена."
+   }
+  },
+  "el": {
+   "foodscore": {
+    "lead": "Μάθετε τι περιέχει ό,τι τρώτε.",
+    "about": "Φωτογραφίστε τον πίνακα διατροφικής αξίας ή το ίδιο το προϊόν. Η AI διαβάζει την ετικέτα, αναλύει τα συστατικά και δίνει έναν σαφή βαθμό από A έως E."
+   },
+   "ui": {
+    "download": "Λήψη",
+    "language": "Γλώσσα",
+    "nav_label": "Ιστότοπος",
+    "rights": "Με την επιφύλαξη παντός δικαιώματος.",
+    "ios_aria": "Λήψη από το App Store"
+   },
+   "lora": {
+    "lead": "Μία φωτογραφία. Αμέτρητοι νέοι εαυτοί.",
+    "about": "Χωρίς ρυθμίσεις, χωρίς επίπεδα. Επιλέξτε ένα πρότυπο, προσθέστε τη φωτογραφία σας και η AI κάνει τα υπόλοιπα σε δευτερόλεπτα."
+   },
+   "vakit": {
+    "lead": "Η λατρεία σας, οργανωμένη και γαλήνια.",
+    "about": "Ώρες προσευχής για την πόλη σας, ο χρόνος ως την επόμενη προσευχή, ειδοποιήσεις αζάν και η κίμπλα. Σημειώστε κάθε προσευχή με ένα άγγιγμα και κρατήστε το σερί σας."
+   },
+   "firsatbul": {
+    "lead": "Δείτε πρώτοι το ακίνητο κάτω από την τιμή της αγοράς.",
+    "about": "Το Fırsat Bul συγκρίνει μια αγγελία με παρόμοιες αγγελίες στην ίδια περιοχή, υπολογίζει την εκτιμώμενη αγοραία αξία και κατατάσσει για εσάς τις αγγελίες κάτω από την τιμή της αγοράς."
+   }
+  },
+  "uk": {
+   "foodscore": {
+    "lead": "Знайте, що всередині всього, що ви їсте.",
+    "about": "Сфотографуйте таблицю харчової цінності або сам продукт. ШІ прочитає етикетку, проаналізує склад і дасть зрозумілу оцінку від A до E."
+   },
+   "ui": {
+    "download": "Завантажити",
+    "language": "Мова",
+    "nav_label": "Сайт",
+    "rights": "Усі права захищено.",
+    "ios_aria": "Завантажте в App Store"
+   },
+   "lora": {
+    "lead": "Одне фото. Безліч нових вас.",
+    "about": "Жодних налаштувань і шарів. Оберіть шаблон, додайте фото — і ШІ зробить решту за лічені секунди."
+   },
+   "vakit": {
+    "lead": "Ваше поклоніння — упорядковане й спокійне.",
+    "about": "Час намазів для вашого міста, час до наступного намазу, сповіщення з азаном і кібла. Позначайте кожен намаз одним дотиком і зберігайте свою серію."
+   },
+   "firsatbul": {
+    "lead": "Першими побачте житло, дешевше за ринок.",
+    "about": "Fırsat Bul порівнює оголошення з подібними оголошеннями в тому самому районі, оцінює ринкову вартість і впорядковує для вас оголошення, дешевші за ринок."
+   }
+  },
+  "ru": {
+   "foodscore": {
+    "lead": "Знайте, что внутри всего, что вы едите.",
+    "about": "Сфотографируйте этикетку с пищевой ценностью или сам продукт. ИИ прочитает этикетку, разберёт состав и поставит понятную оценку от A до E."
+   },
+   "ui": {
+    "download": "Загрузить",
+    "language": "Язык",
+    "nav_label": "Сайт",
+    "rights": "Все права защищены.",
+    "ios_aria": "Загрузите в App Store"
+   },
+   "lora": {
+    "lead": "Одно фото. Сколько угодно новых образов.",
+    "about": "Никаких настроек и слоёв. Выберите шаблон, добавьте фото — а ИИ сделает остальное за секунды."
+   },
+   "vakit": {
+    "lead": "Ваше поклонение — упорядоченно и спокойно.",
+    "about": "Время намазов для вашего города, обратный отсчёт до следующего намаза, уведомления с азаном и кибла. Отмечайте каждый совершённый намаз одним касанием и сохраняйте серию."
+   },
+   "firsatbul": {
+    "lead": "Увидьте первыми жильё дешевле рынка.",
+    "about": "Fırsat Bul сравнивает объявление с похожими объявлениями в том же районе, оценивает рыночную стоимость и ранжирует для вас объявления дешевле рынка."
+   }
+  },
+  "hr": {
+   "foodscore": {
+    "lead": "Znajte što se krije u svemu što jedete.",
+    "about": "Fotografirajte nutritivnu deklaraciju ili sam proizvod. AI čita deklaraciju, analizira sastojke i daje jasnu ocjenu od A do E."
+   },
+   "ui": {
+    "download": "Preuzmi",
+    "language": "Jezik",
+    "nav_label": "Stranica",
+    "rights": "Sva prava pridržana.",
+    "ios_aria": "Preuzmite na App Store"
+   },
+   "lora": {
+    "lead": "Jedna fotografija. Bezbroj novih izgleda.",
+    "about": "Bez postavki i slojeva. Odaberite predložak, dodajte fotografiju, a AI će ostalo obaviti za nekoliko sekundi."
+   },
+   "vakit": {
+    "lead": "Vaš ibadet, uredan i spokojan.",
+    "about": "Namaska vremena za vaš grad, vrijeme do sljedećeg namaza, obavijesti uz ezan i kibla. Označite svaki klanjani namaz jednim dodirom i održite svoj niz."
+   },
+   "firsatbul": {
+    "lead": "Prvi uočite nekretninu ispod tržišne cijene.",
+    "about": "Fırsat Bul uspoređuje oglas sa sličnim oglasima u istoj četvrti, procjenjuje tržišnu vrijednost i za vas rangira oglase ispod tržišne cijene."
+   }
+  },
+  "sr": {
+   "foodscore": {
+    "lead": "Знајте шта се крије у свему што једете.",
+    "about": "Фотографишите нутритивну декларацију или сам производ. AI чита декларацију, анализира састојке и даје јасну оцену од A до E."
+   },
+   "ui": {
+    "download": "Преузми",
+    "language": "Језик",
+    "nav_label": "Сајт",
+    "rights": "Сва права задржана.",
+    "ios_aria": "Преузмите на App Store"
+   },
+   "lora": {
+    "lead": "Једна фотографија. Безброј нових изгледа.",
+    "about": "Без подешавања и слојева. Изаберите шаблон, додајте фотографију, а AI ће остало урадити за неколико секунди."
+   },
+   "vakit": {
+    "lead": "Ваш ибадет, уредан и спокојан.",
+    "about": "Намаска времена за ваш град, време до следећег намаза, обавештења уз езан и кибла. Означите сваки клањани намаз једним додиром и одржите свој низ."
+   },
+   "firsatbul": {
+    "lead": "Први уочите некретнину испод тржишне цене.",
+    "about": "Fırsat Bul упоређује оглас са сличним огласима у истој општини, процењује тржишну вредност и за вас рангира огласе испод тржишне цене."
+   }
+  },
+  "sl": {
+   "foodscore": {
+    "lead": "Vedite, kaj je v vsem, kar jeste.",
+    "about": "Fotografirajte tabelo hranilnih vrednosti ali sam izdelek. AI prebere deklaracijo, analizira sestavine in poda jasno oceno od A do E."
+   },
+   "ui": {
+    "download": "Prenesi",
+    "language": "Jezik",
+    "nav_label": "Spletno mesto",
+    "rights": "Vse pravice pridržane.",
+    "ios_aria": "Prenesite iz App Store"
+   },
+   "lora": {
+    "lead": "Ena fotografija. Neskončno novih videzov.",
+    "about": "Brez nastavitev in plasti. Izberite predlogo, dodajte fotografijo in AI bo v nekaj sekundah opravil vse drugo."
+   },
+   "vakit": {
+    "lead": "Vaši ibadeti, urejeni in spokojni.",
+    "about": "Časi namaza za vaše mesto, čas do naslednjega namaza, obvestila z ezanom in kibla. Vsak opravljeni namaz označite z enim dotikom in ohranite svoj niz."
+   },
+   "firsatbul": {
+    "lead": "Prvi opazite nepremičnino pod tržno ceno.",
+    "about": "Fırsat Bul primerja oglas s podobnimi oglasi v istem okrožju, oceni tržno vrednost in za vas razvrsti oglase pod tržno ceno."
+   }
+  },
+  "lt": {
+   "foodscore": {
+    "lead": "Žinokite, kas yra viskame, ką valgote.",
+    "about": "Nufotografuokite maistingumo lentelę arba patį produktą. DI perskaito etiketę, išanalizuoja sudėtį ir suteikia aiškų įvertinimą nuo A iki E."
+   },
+   "ui": {
+    "download": "Atsisiųsti",
+    "language": "Kalba",
+    "nav_label": "Svetainė",
+    "rights": "Visos teisės saugomos.",
+    "ios_aria": "Atsisiųskite iš App Store"
+   },
+   "lora": {
+    "lead": "Viena nuotrauka. Begalė naujų įvaizdžių.",
+    "about": "Jokių nustatymų ir sluoksnių. Pasirinkite šabloną, pridėkite nuotrauką, o DI per kelias sekundes padarys visa kita."
+   },
+   "vakit": {
+    "lead": "Jūsų garbinimas – tvarkingas ir ramus.",
+    "about": "Maldų laikai jūsų miestui, laikas iki kitos maldos, azano pranešimai ir kibla. Pažymėkite kiekvieną atliktą maldą vienu palietimu ir išlaikykite seriją."
+   },
+   "firsatbul": {
+    "lead": "Pirmieji pamatykite būstą žemiau rinkos kainos.",
+    "about": "Fırsat Bul palygina skelbimą su panašiais skelbimais tame pačiame rajone, įvertina rinkos vertę ir surikiuoja jums skelbimus žemiau rinkos kainos."
+   }
+  },
+  "lv": {
+   "foodscore": {
+    "lead": "Ziniet, kas ir visā, ko ēdat.",
+    "about": "Nofotografējiet uzturvērtības tabulu vai pašu produktu. MI nolasa etiķeti, analizē sastāvu un piešķir skaidru vērtējumu no A līdz E."
+   },
+   "ui": {
+    "download": "Lejupielādēt",
+    "language": "Valoda",
+    "nav_label": "Vietne",
+    "rights": "Visas tiesības aizsargātas.",
+    "ios_aria": "Lejupielādējiet App Store"
+   },
+   "lora": {
+    "lead": "Viens foto. Bezgala daudz jaunu izskatu.",
+    "about": "Nekādu iestatījumu un slāņu. Izvēlieties veidni, pievienojiet foto, un MI dažās sekundēs paveiks pārējo."
+   },
+   "vakit": {
+    "lead": "Jūsu pielūgsme — sakārtota un mierīga.",
+    "about": "Lūgšanu laiki jūsu pilsētai, laiks līdz nākamajai lūgšanai, azāna paziņojumi un kibla. Atzīmējiet katru veikto lūgšanu ar vienu pieskārienu un saglabājiet sēriju."
+   },
+   "firsatbul": {
+    "lead": "Pirmais ieraugi mājokli zem tirgus cenas.",
+    "about": "Fırsat Bul salīdzina sludinājumu ar līdzīgiem sludinājumiem tajā pašā rajonā, aprēķina aptuveno tirgus vērtību un sakārto tev sludinājumus zem tirgus cenas."
+   }
+  },
+  "et": {
+   "foodscore": {
+    "lead": "Tea, mis on kõiges, mida sööd.",
+    "about": "Pildista toitumisalast teavet või toodet ennast. AI loeb etiketi, analüüsib koostisosi ja annab selge hinde A-st E-ni."
+   },
+   "ui": {
+    "download": "Laadi alla",
+    "language": "Keel",
+    "nav_label": "Sait",
+    "rights": "Kõik õigused kaitstud.",
+    "ios_aria": "Laadi alla App Store'ist"
+   },
+   "lora": {
+    "lead": "Üks foto. Lõputult uusi sind.",
+    "about": "Ei seadeid ega kihte. Vali mall, lisa oma foto ja AI teeb ülejäänu sekunditega."
+   },
+   "vakit": {
+    "lead": "Sinu palvetamine – korras ja rahulik.",
+    "about": "Sinu linna palveajad, järgmise palveni jäänud aeg, azaani teavitused ja kibla suund. Märgi iga palve ühe puudutusega ja hoia oma seeriat."
+   },
+   "firsatbul": {
+    "lead": "Märka turuhinnast odavamat kodu esimesena.",
+    "about": "Fırsat Bul võrdleb kuulutust sama linnaosa sarnaste kuulutustega, hindab turuväärtust ja järjestab sinu jaoks turuhinnast odavamad kuulutused."
+   }
+  },
+  "ar": {
+   "foodscore": {
+    "lead": "اعرف ما في كل ما تأكله.",
+    "about": "التقط صورة لجدول القيم الغذائية أو للمنتج نفسه. يقرأ الذكاء الاصطناعي الملصق ويحلّل المكوّنات ويمنحك تقييمًا واضحًا من A إلى E."
+   },
+   "ui": {
+    "download": "تنزيل",
+    "language": "اللغة",
+    "nav_label": "الموقع",
+    "rights": "جميع الحقوق محفوظة.",
+    "ios_aria": "حمّله من App Store"
+   },
+   "lora": {
+    "lead": "صورة واحدة. وإطلالات جديدة لا تنتهي.",
+    "about": "لا إعدادات ولا طبقات. اختر قالبًا وأضف صورتك، والذكاء الاصطناعي يتولّى الباقي في ثوانٍ."
+   },
+   "vakit": {
+    "lead": "عبادتك، منظّمة وفي سكينة.",
+    "about": "مواقيت الصلاة لمدينتك، والوقت المتبقي حتى الصلاة التالية، وتنبيهات الأذان، واتجاه القبلة. سجّل كل صلاة بلمسة واحدة وحافظ على سلسلتك."
+   },
+   "firsatbul": {
+    "lead": "كن أول من يرى المنزل المعروض بأقل من سعر السوق.",
+    "about": "يقارن Fırsat Bul الإعلان بإعلانات مشابهة في المنطقة نفسها، ويقدّر قيمته السوقية، ويرتّب لك الإعلانات المعروضة بأقل من سعر السوق."
+   }
+  },
+  "he": {
+   "foodscore": {
+    "lead": "דעו מה יש בכל מה שאתם אוכלים.",
+    "about": "צלמו את הסימון התזונתי או את המוצר עצמו. ה-AI קורא את התווית, מנתח את הרכיבים ונותן ציון ברור מ-A עד E."
+   },
+   "ui": {
+    "download": "להורדה",
+    "language": "שפה",
+    "nav_label": "אתר",
+    "rights": "כל הזכויות שמורות.",
+    "ios_aria": "להורדה ב-App Store"
+   },
+   "lora": {
+    "lead": "תמונה אחת. אינסוף גרסאות חדשות שלכם.",
+    "about": "בלי הגדרות, בלי שכבות. בחרו תבנית, הוסיפו תמונה, וה-AI יעשה את השאר תוך שניות."
+   },
+   "vakit": {
+    "lead": "חיי התפילה שלכם, מסודרים ושלווים.",
+    "about": "זמני התפילה בעיר שלכם, הזמן שנותר עד התפילה הבאה, התראות אד׳אן וכיוון הקיבלה. סמנו כל תפילה בהקשה אחת ושמרו על הרצף."
+   },
+   "firsatbul": {
+    "lead": "גלה ראשון דירות מתחת למחיר השוק.",
+    "about": "Fırsat Bul משווה מודעה למודעות דומות באותו אזור, מעריך את שווי השוק ומדרג בשבילך מודעות שמחירן מתחת לשוק."
+   }
+  },
+  "fa": {
+   "foodscore": {
+    "lead": "بدانید در هر چیزی که می‌خورید چه هست.",
+    "about": "از جدول ارزش غذایی یا خود محصول عکس بگیرید. هوش مصنوعی برچسب را می‌خواند، ترکیبات را تحلیل می‌کند و نمره‌ای روشن از A تا E می‌دهد."
+   },
+   "ui": {
+    "download": "دریافت",
+    "language": "زبان",
+    "nav_label": "سایت",
+    "rights": "همهٔ حقوق محفوظ است.",
+    "ios_aria": "دانلود از App Store"
+   },
+   "lora": {
+    "lead": "یک عکس. بی‌نهایت چهرهٔ تازه از شما.",
+    "about": "بدون تنظیمات، بدون لایه. قالبی انتخاب کنید، عکستان را اضافه کنید و هوش مصنوعی بقیه را در چند ثانیه انجام می‌دهد."
+   },
+   "vakit": {
+    "lead": "عبادتی منظم، با دلی آرام.",
+    "about": "اوقات شرعی شهر شما، زمان باقی‌مانده تا نماز بعدی، اعلان اذان و جهت قبله. هر نماز را با یک لمس علامت بزنید و پیوستگی‌تان را حفظ کنید."
+   },
+   "firsatbul": {
+    "lead": "خانهٔ زیر قیمت بازار را اول تو ببین.",
+    "about": "Fırsat Bul هر آگهی را با آگهی‌های مشابه در همان منطقه مقایسه می‌کند، ارزش تخمینی بازار را محاسبه می‌کند و آگهی‌های زیر قیمت بازار را برایت رتبه‌بندی می‌کند."
+   }
+  },
+  "ur": {
+   "foodscore": {
+    "lead": "جانیے کہ آپ جو کچھ کھاتے ہیں اس میں کیا ہے۔",
+    "about": "غذائی معلومات کے لیبل یا پروڈکٹ کی تصویر لیں۔ AI لیبل پڑھتا ہے، اجزاء کا تجزیہ کرتا ہے اور A سے E تک واضح گریڈ دیتا ہے۔"
+   },
+   "ui": {
+    "download": "حاصل کریں",
+    "language": "زبان",
+    "nav_label": "سائٹ",
+    "rights": "جملہ حقوق محفوظ ہیں۔",
+    "ios_aria": "App Store سے ڈاؤن لوڈ کریں"
+   },
+   "lora": {
+    "lead": "ایک تصویر۔ آپ کے بے شمار نئے روپ۔",
+    "about": "نہ سیٹنگز، نہ لیئرز۔ ٹیمپلیٹ چنیں، اپنی تصویر شامل کریں اور باقی کام AI چند سیکنڈ میں کر دیتا ہے۔"
+   },
+   "vakit": {
+    "lead": "آپ کی عبادت، منظم اور پُرسکون۔",
+    "about": "آپ کے شہر کے اوقاتِ نماز، اگلی نماز تک باقی وقت، اذان کی اطلاعات اور قبلہ۔ ہر نماز کو ایک ٹیپ سے نشان زد کریں اور اپنا تسلسل برقرار رکھیں۔"
+   },
+   "firsatbul": {
+    "lead": "مارکیٹ سے کم قیمت والا گھر سب سے پہلے آپ دیکھیں۔",
+    "about": "Fırsat Bul کسی اشتہار کا اسی ضلع کے ملتے جلتے اشتہارات سے موازنہ کرتا ہے، اندازاً مارکیٹ ویلیو نکالتا ہے اور مارکیٹ سے کم قیمت والے اشتہارات آپ کے لیے ترتیب دیتا ہے۔"
+   }
+  },
+  "hi": {
+   "foodscore": {
+    "lead": "जानिए, आप जो कुछ भी खाते हैं उसमें क्या है।",
+    "about": "पोषण लेबल या प्रोडक्ट की फ़ोटो लें। AI लेबल पढ़ता है, सामग्री का विश्लेषण करता है और A से E तक साफ़ ग्रेड देता है।"
+   },
+   "ui": {
+    "download": "डाउनलोड करें",
+    "language": "भाषा",
+    "nav_label": "साइट",
+    "rights": "सर्वाधिकार सुरक्षित।",
+    "ios_aria": "App Store से डाउनलोड करें"
+   },
+   "lora": {
+    "lead": "एक फ़ोटो। आपके अनगिनत नए रूप।",
+    "about": "न सेटिंग्स, न लेयर्स। टेम्पलेट चुनें, अपनी फ़ोटो जोड़ें और बाक़ी काम AI सेकंडों में कर देता है।"
+   },
+   "vakit": {
+    "lead": "आपकी इबादत, व्यवस्थित और सुकून भरी।",
+    "about": "आपके शहर के नमाज़ के वक़्त, अगली नमाज़ तक बचा समय, अज़ान की सूचनाएँ और क़िबला। हर नमाज़ को एक टैप में चिह्नित करें और अपनी स्ट्रीक बनाए रखें।"
+   },
+   "firsatbul": {
+    "lead": "मार्केट से कम कीमत वाला घर सबसे पहले आप देखें।",
+    "about": "Fırsat Bul किसी लिस्टिंग की तुलना उसी ज़िले की मिलती-जुलती लिस्टिंग से करता है, अनुमानित मार्केट वैल्यू निकालता है और मार्केट से कम कीमत वाली लिस्टिंग आपके लिए रैंक करता है।"
+   }
+  },
+  "bn": {
+   "foodscore": {
+    "lead": "যা খাচ্ছেন, তার ভেতরে কী আছে জানুন।",
+    "about": "পুষ্টি লেবেল বা পণ্যের একটি ছবি তুলুন। AI লেবেল পড়ে, উপাদানগুলো বিশ্লেষণ করে এবং A থেকে E পর্যন্ত একটি স্পষ্ট গ্রেড দেয়।"
+   },
+   "ui": {
+    "download": "ডাউনলোড",
+    "language": "ভাষা",
+    "nav_label": "সাইট",
+    "rights": "সর্বস্বত্ব সংরক্ষিত।",
+    "ios_aria": "App Store থেকে ডাউনলোড করুন"
+   },
+   "lora": {
+    "lead": "একটি ছবি। নতুন আপনি, অফুরন্ত।",
+    "about": "কোনো সেটিংস নেই, কোনো লেয়ার নেই। একটি টেমপ্লেট বাছুন, আপনার ছবি যোগ করুন — বাকিটা AI কয়েক সেকেন্ডে করে দেয়।"
+   },
+   "vakit": {
+    "lead": "আপনার ইবাদত, গোছানো আর প্রশান্ত।",
+    "about": "আপনার শহরের নামাজের সময়, পরের নামাজ পর্যন্ত বাকি সময়, আজানের নোটিফিকেশন আর কিবলা। এক ট্যাপে প্রতিটি নামাজ চিহ্নিত করুন, ধারাবাহিকতা বজায় রাখুন।"
+   },
+   "firsatbul": {
+    "lead": "বাজারদরের চেয়ে কম দামের বাড়ি সবার আগে আপনিই দেখুন।",
+    "about": "Fırsat Bul একটি লিস্টিংকে একই জেলার একই ধরনের লিস্টিংয়ের সঙ্গে তুলনা করে, আনুমানিক বাজারমূল্য হিসাব করে এবং বাজারদরের চেয়ে কম দামের লিস্টিংগুলো আপনার জন্য সাজিয়ে দেয়।"
+   }
+  },
+  "ta": {
+   "foodscore": {
+    "lead": "நீங்கள் உண்ணும் ஒவ்வொன்றிலும் என்ன இருக்கிறது என்று அறியுங்கள்.",
+    "about": "ஊட்டச்சத்து லேபிளையோ பொருளையோ புகைப்படம் எடுங்கள். AI லேபிளைப் படித்து, உட்பொருட்களைப் பகுப்பாய்ந்து, A முதல் E வரை தெளிவான தரம் தருகிறது."
+   },
+   "ui": {
+    "download": "பெறுக",
+    "language": "மொழி",
+    "nav_label": "தளம்",
+    "rights": "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+    "ios_aria": "App Store-இல் பதிவிறக்கவும்"
+   },
+   "lora": {
+    "lead": "ஒரு புகைப்படம். எண்ணற்ற புதிய நீங்கள்.",
+    "about": "அமைப்புகள் இல்லை, லேயர்கள் இல்லை. ஒரு டெம்ப்ளேட்டைத் தேர்ந்தெடுத்து உங்கள் புகைப்படத்தைச் சேருங்கள்; மீதியை AI நொடிகளில் செய்துவிடும்."
+   },
+   "vakit": {
+    "lead": "உங்கள் வணக்கம், ஒழுங்காகவும் நிம்மதியாகவும்.",
+    "about": "உங்கள் ஊருக்கான தொழுகை நேரங்கள், அடுத்த தொழுகைக்கு மீதமுள்ள நேரம், பாங்கு அறிவிப்புகள், கிப்லா. ஒவ்வொரு தொழுகையையும் ஒரே தொடுதலில் குறித்து, உங்கள் தொடரைத் தக்கவைத்துக்கொள்ளுங்கள்."
+   },
+   "firsatbul": {
+    "lead": "சந்தை விலைக்குக் கீழே உள்ள வீட்டை முதலில் நீங்களே பாருங்கள்.",
+    "about": "Fırsat Bul ஒரு விளம்பரத்தை அதே மாவட்டத்தில் உள்ள ஒத்த விளம்பரங்களுடன் ஒப்பிட்டு, மதிப்பிடப்பட்ட சந்தை மதிப்பைக் கணக்கிட்டு, சந்தை விலைக்குக் கீழே உள்ள விளம்பரங்களை உங்களுக்காக வரிசைப்படுத்துகிறது."
+   }
+  },
+  "te": {
+   "foodscore": {
+    "lead": "మీరు తినే ప్రతిదానిలో ఏముందో తెలుసుకోండి.",
+    "about": "పోషకాహార లేబుల్‌ను లేదా ఉత్పత్తిని ఫోటో తీయండి. AI లేబుల్‌ను చదివి, పదార్థాలను విశ్లేషించి, A నుంచి E వరకు స్పష్టమైన గ్రేడ్ ఇస్తుంది."
+   },
+   "ui": {
+    "download": "పొందండి",
+    "language": "భాష",
+    "nav_label": "సైట్",
+    "rights": "అన్ని హక్కులు ప్రత్యేకించబడినవి.",
+    "ios_aria": "App Storeలో డౌన్‌లోడ్ చేయండి"
+   },
+   "lora": {
+    "lead": "ఒక్క ఫోటో. ఎన్నో కొత్త మీరు.",
+    "about": "సెట్టింగ్‌లు లేవు, లేయర్లు లేవు. ఒక టెంప్లేట్ ఎంచుకుని, మీ ఫోటో జోడించండి — మిగతాది AI క్షణాల్లో చేసేస్తుంది."
+   },
+   "vakit": {
+    "lead": "మీ ఇబాదత్, క్రమంగా మరియు ప్రశాంతంగా.",
+    "about": "మీ నగరానికి నమాజ్ సమయాలు, తదుపరి నమాజుకు మిగిలిన సమయం, అజాన్ నోటిఫికేషన్‌లు, ఖిబ్లా. ప్రతి నమాజ్‌ను ఒక్క ట్యాప్‌తో గుర్తించి, మీ వరుసను కొనసాగించండి."
+   },
+   "firsatbul": {
+    "lead": "మార్కెట్ ధర కంటే తక్కువ ఉన్న ఇంటిని ముందుగా మీరే చూడండి.",
+    "about": "Fırsat Bul ఒక లిస్టింగ్‌ను అదే జిల్లాలోని సారూప్య లిస్టింగ్‌లతో పోల్చి, అంచనా మార్కెట్ విలువను లెక్కించి, మార్కెట్ ధర కంటే తక్కువ ఉన్న లిస్టింగ్‌లను మీ కోసం వరుసగా చూపిస్తుంది."
+   }
+  },
+  "mr": {
+   "foodscore": {
+    "lead": "तुम्ही जे खाता, त्यात काय आहे ते जाणून घ्या.",
+    "about": "पोषण लेबलचा किंवा उत्पादनाचा फोटो घ्या. AI लेबल वाचते, घटकांचे विश्लेषण करते आणि A ते E असा स्पष्ट ग्रेड देते."
+   },
+   "ui": {
+    "download": "मिळवा",
+    "language": "भाषा",
+    "nav_label": "साइट",
+    "rights": "सर्व हक्क राखीव.",
+    "ios_aria": "App Store वरून डाउनलोड करा"
+   },
+   "lora": {
+    "lead": "एक फोटो. अगणित नवे तुम्ही.",
+    "about": "सेटिंग्ज नाहीत, लेयर नाहीत. टेम्पलेट निवडा, तुमचा फोटो जोडा, आणि बाकी सर्व AI काही सेकंदांत करते."
+   },
+   "vakit": {
+    "lead": "तुमची इबादत, व्यवस्थित आणि शांत.",
+    "about": "तुमच्या शहरासाठी नमाजच्या वेळा, पुढील नमाजपर्यंत उरलेला वेळ, अजानच्या सूचना आणि किब्ला. प्रत्येक नमाज एका टॅपमध्ये नोंदवा आणि तुमची स्ट्रीक टिकवा."
+   },
+   "firsatbul": {
+    "lead": "बाजारभावापेक्षा स्वस्त घर सर्वात आधी तुम्ही पाहा.",
+    "about": "Fırsat Bul एखाद्या लिस्टिंगची तुलना त्याच जिल्ह्यातील समान लिस्टिंगशी करते, अंदाजे बाजारमूल्य काढते आणि बाजारभावापेक्षा कमी किमतीच्या लिस्टिंग तुमच्यासाठी क्रमाने लावते."
+   }
+  },
+  "th": {
+   "foodscore": {
+    "lead": "รู้ว่ามีอะไรอยู่ในทุกสิ่งที่คุณกิน",
+    "about": "ถ่ายรูปฉลากโภชนาการหรือตัวสินค้า AI จะอ่านฉลาก วิเคราะห์ส่วนผสม และให้เกรดที่ชัดเจนตั้งแต่ A ถึง E"
+   },
+   "ui": {
+    "download": "รับแอป",
+    "language": "ภาษา",
+    "nav_label": "เว็บไซต์",
+    "rights": "สงวนลิขสิทธิ์",
+    "ios_aria": "ดาวน์โหลดบน App Store"
+   },
+   "lora": {
+    "lead": "รูปเดียว คุณในแบบใหม่ไม่รู้จบ",
+    "about": "ไม่มีการตั้งค่า ไม่มีเลเยอร์ เลือกเทมเพลต เพิ่มรูปของคุณ แล้ว AI จะจัดการที่เหลือในไม่กี่วินาที"
+   },
+   "vakit": {
+    "lead": "อิบาดะฮ์ของคุณ เป็นระเบียบและสงบ",
+    "about": "เวลาละหมาดของเมืองคุณ เวลาที่เหลือก่อนละหมาดถัดไป การแจ้งเตือนอะซาน และทิศกิบลัต ทำเครื่องหมายแต่ละเวลาในแตะเดียว และรักษาความต่อเนื่องไว้"
+   },
+   "firsatbul": {
+    "lead": "เห็นบ้านราคาต่ำกว่าตลาดก่อนใคร",
+    "about": "Fırsat Bul เปรียบเทียบประกาศกับประกาศที่คล้ายกันในเขตเดียวกัน ประเมินมูลค่าตลาด และจัดอันดับประกาศที่ราคาต่ำกว่าตลาดให้คุณ"
+   }
+  },
+  "vi": {
+   "foodscore": {
+    "lead": "Biết rõ bên trong mọi thứ bạn ăn.",
+    "about": "Chụp ảnh nhãn dinh dưỡng hoặc sản phẩm. AI đọc nhãn, phân tích thành phần và đưa ra xếp hạng rõ ràng từ A đến E."
+   },
+   "ui": {
+    "download": "Tải về",
+    "language": "Ngôn ngữ",
+    "nav_label": "Trang web",
+    "rights": "Bảo lưu mọi quyền.",
+    "ios_aria": "Tải về trên App Store"
+   },
+   "lora": {
+    "lead": "Một bức ảnh. Vô vàn phiên bản mới của bạn.",
+    "about": "Không cần cài đặt, không cần lớp. Chọn một mẫu, thêm ảnh của bạn, AI lo phần còn lại chỉ trong vài giây."
+   },
+   "vakit": {
+    "lead": "Ibadah của bạn, ngăn nắp và bình yên.",
+    "about": "Giờ cầu nguyện cho thành phố của bạn, thời gian còn lại đến lễ tiếp theo, thông báo azan và hướng qibla. Đánh dấu mỗi lễ chỉ với một chạm và giữ vững chuỗi ngày."
+   },
+   "firsatbul": {
+    "lead": "Thấy trước tiên những căn nhà dưới giá thị trường.",
+    "about": "Fırsat Bul so sánh một tin đăng với các tin tương tự trong cùng quận, ước tính giá trị thị trường và xếp hạng các tin dưới giá thị trường cho bạn."
+   }
+  },
+  "id": {
+   "foodscore": {
+    "lead": "Ketahui apa yang ada di balik setiap makanan Anda.",
+    "about": "Foto label gizi atau produknya. AI membaca label, menganalisis komposisi, dan memberi nilai yang jelas dari A sampai E."
+   },
+   "ui": {
+    "download": "Unduh",
+    "language": "Bahasa",
+    "nav_label": "Situs",
+    "rights": "Hak cipta dilindungi undang-undang.",
+    "ios_aria": "Download di App Store"
+   },
+   "lora": {
+    "lead": "Satu foto. Tampilan baru tanpa batas.",
+    "about": "Tanpa pengaturan, tanpa layer. Pilih template, tambahkan foto Anda, dan AI menyelesaikan sisanya dalam hitungan detik."
+   },
+   "vakit": {
+    "lead": "Ibadah Anda, tertata dan tenang.",
+    "about": "Jadwal salat sesuai kota Anda, sisa waktu menuju salat berikutnya, notifikasi azan, dan arah kiblat. Tandai setiap salat dengan sekali ketuk dan jaga rangkaian hari Anda."
+   },
+   "firsatbul": {
+    "lead": "Jadilah yang pertama melihat rumah di bawah harga pasar.",
+    "about": "Fırsat Bul membandingkan sebuah iklan dengan iklan serupa di distrik yang sama, memperkirakan nilai pasarnya, dan mengurutkan iklan di bawah harga pasar untukmu."
+   }
+  },
+  "ms": {
+   "foodscore": {
+    "lead": "Kenali apa yang ada dalam setiap makanan anda.",
+    "about": "Ambil foto label pemakanan atau produk itu. AI membaca label, menganalisis ramuan dan memberikan gred yang jelas dari A hingga E."
+   },
+   "ui": {
+    "download": "Muat turun",
+    "language": "Bahasa",
+    "nav_label": "Laman",
+    "rights": "Hak cipta terpelihara.",
+    "ios_aria": "Muat turun di App Store"
+   },
+   "lora": {
+    "lead": "Satu foto. Gaya baharu tanpa had.",
+    "about": "Tiada tetapan, tiada lapisan. Pilih templat, tambah foto anda, dan AI menyiapkan selebihnya dalam beberapa saat."
+   },
+   "vakit": {
+    "lead": "Ibadah anda, tersusun dan tenang.",
+    "about": "Waktu solat mengikut bandar anda, baki masa ke waktu seterusnya, pemberitahuan azan dan arah kiblat. Tandakan setiap solat dengan satu ketikan dan kekalkan rentetan anda."
+   },
+   "firsatbul": {
+    "lead": "Jadi yang pertama nampak rumah di bawah harga pasaran.",
+    "about": "Fırsat Bul membandingkan sesuatu iklan dengan iklan serupa di daerah yang sama, menganggarkan nilai pasarannya dan menyusun iklan di bawah harga pasaran untuk anda."
+   }
+  },
+  "fil": {
+   "foodscore": {
+    "lead": "Alamin ang laman ng bawat kinakain mo.",
+    "about": "Kunan ng litrato ang nutrition label o ang mismong produkto. Binabasa ng AI ang label, sinusuri ang mga sangkap, at nagbibigay ng malinaw na grado mula A hanggang E."
+   },
+   "ui": {
+    "download": "Kunin",
+    "language": "Wika",
+    "nav_label": "Site",
+    "rights": "Nakalaan ang lahat ng karapatan.",
+    "ios_aria": "I-download sa App Store"
+   },
+   "lora": {
+    "lead": "Isang litrato. Walang katapusang bagong ikaw.",
+    "about": "Walang settings, walang layers. Pumili ng template, idagdag ang litrato mo, at ang AI na ang bahala sa iba sa loob ng ilang segundo."
+   },
+   "vakit": {
+    "lead": "Ang iyong ibadah, maayos at payapa.",
+    "about": "Oras ng salah para sa lungsod mo, natitirang oras bago ang susunod na salah, adhan notification at qibla. Markahan ang bawat salah sa isang tap at panatilihin ang streak mo."
+   },
+   "firsatbul": {
+    "lead": "Ikaw ang unang makakita ng bahay na mas mura kaysa merkado.",
+    "about": "Inihahambing ng Fırsat Bul ang isang listing sa mga katulad na listing sa parehong distrito, tinataya ang halaga nito sa merkado at nirarangguhan para sa iyo ang mga listing na mas mura kaysa merkado."
+   }
+  },
+  "zh-Hans": {
+   "foodscore": {
+    "lead": "吃进嘴里的每一样东西，都看得明明白白。",
+    "about": "拍下营养成分表或商品本身。AI 读取标签、分析配料，给出从 A 到 E 的清晰等级。"
+   },
+   "ui": {
+    "download": "获取",
+    "language": "语言",
+    "nav_label": "网站",
+    "rights": "保留所有权利。",
+    "ios_aria": "在 App Store 下载"
+   },
+   "lora": {
+    "lead": "一张照片，变出无数个新的你。",
+    "about": "无需设置，没有图层。选个模板，加上你的照片，剩下的交给 AI，几秒钟就好。"
+   },
+   "vakit": {
+    "lead": "你的功修，井然有序，心安宁静。",
+    "about": "按你所在城市显示礼拜时间、距下一次礼拜的剩余时间、宣礼通知和朝向。轻点一下标记每次礼拜，保持连续记录。"
+   },
+   "firsatbul": {
+    "lead": "第一时间发现低于市场价的房子。",
+    "about": "Fırsat Bul 将一条房源与同区的相似房源进行比较，估算其市场价值，并为你排列出低于市场价的房源。"
+   }
+  },
+  "zh-Hant": {
+   "foodscore": {
+    "lead": "吃下肚的每樣東西，都看得清清楚楚。",
+    "about": "拍下營養標示或商品本身。AI 會讀取標示、分析成分，給出從 A 到 E 的清楚等級。"
+   },
+   "ui": {
+    "download": "下載",
+    "language": "語言",
+    "nav_label": "網站",
+    "rights": "保留一切權利。",
+    "ios_aria": "在 App Store 下載"
+   },
+   "lora": {
+    "lead": "一張照片，變出無數個新的你。",
+    "about": "不用設定，沒有圖層。選個範本、加入你的照片，剩下的交給 AI，幾秒就好。"
+   },
+   "vakit": {
+    "lead": "你的功修，井然有序，心安平靜。",
+    "about": "依你所在城市顯示禮拜時間、距離下一次禮拜的剩餘時間、喚拜通知和朝向。輕點一下標記每次禮拜，維持連續紀錄。"
+   },
+   "firsatbul": {
+    "lead": "搶先發現低於市價的房子。",
+    "about": "Fırsat Bul 將一筆物件與同區的相似物件比較，估算其市場價值，並為你排出低於市價的物件。"
+   }
+  },
+  "ja": {
+   "foodscore": {
+    "lead": "食べるものすべての中身を、知っておこう。",
+    "about": "栄養成分表示か商品そのものを撮影するだけ。AIがラベルを読み取り、原材料を分析して、AからEまでのわかりやすい評価を表示します。"
+   },
+   "ui": {
+    "download": "入手",
+    "language": "言語",
+    "nav_label": "サイト",
+    "rights": "無断複写・転載を禁じます。",
+    "ios_aria": "App Storeからダウンロード"
+   },
+   "lora": {
+    "lead": "1枚の写真から、新しい自分が無限に。",
+    "about": "設定もレイヤーも不要。テンプレートを選んで写真を追加すれば、あとは数秒でAIが仕上げます。"
+   },
+   "vakit": {
+    "lead": "日々の礼拝を、整えて、穏やかに。",
+    "about": "お住まいの都市の礼拝時刻、次の礼拝までの残り時間、アザーンの通知、そしてキブラ。済ませた礼拝をワンタップで記録して、連続記録を続けましょう。"
+   },
+   "firsatbul": {
+    "lead": "相場より安い物件を、誰よりも早く。",
+    "about": "Fırsat Bul は物件を同じ区の類似物件と比較し、推定市場価値を算出して、相場より安い物件をあなたのためにランキングします。"
+   }
+  },
+  "ko": {
+   "foodscore": {
+    "lead": "먹는 모든 것, 그 속까지 알고 드세요.",
+    "about": "영양성분표나 제품을 촬영하세요. AI가 라벨을 읽고 성분을 분석해 A부터 E까지 명확한 등급을 매겨 드립니다."
+   },
+   "ui": {
+    "download": "다운로드",
+    "language": "언어",
+    "nav_label": "사이트",
+    "rights": "모든 권리 보유.",
+    "ios_aria": "App Store에서 다운로드하기"
+   },
+   "lora": {
+    "lead": "사진 한 장. 끝없이 새로운 나.",
+    "about": "설정도, 레이어도 필요 없어요. 템플릿을 고르고 사진을 올리면 나머지는 AI가 몇 초 만에 해냅니다."
+   },
+   "vakit": {
+    "lead": "나의 예배, 정돈되고 평온하게.",
+    "about": "지금 있는 도시의 예배 시간, 다음 예배까지 남은 시간, 아잔 알림과 끼블라. 드린 예배를 탭 한 번으로 표시하고 연속 기록을 이어 가세요."
+   },
+   "firsatbul": {
+    "lead": "시세보다 싼 집, 가장 먼저 확인하세요.",
+    "about": "Fırsat Bul은 매물을 같은 구의 비슷한 매물과 비교해 추정 시세를 계산하고, 시세보다 싼 매물을 순위로 정리해 드립니다."
+   }
+  },
+  "kk": {
+   "foodscore": {
+    "lead": "Жеген әр тағамыңыздың ішінде не бар екенін біліңіз.",
+    "about": "Құрам кестесін немесе өнімнің өзін суретке түсіріңіз. Жасанды интеллект затбелгіні оқып, құрамын талдайды және A-дан E-ге дейін нақты баға қояды."
+   },
+   "ui": {
+    "download": "Жүктеу",
+    "language": "Тіл",
+    "nav_label": "Сайт",
+    "rights": "Барлық құқықтар қорғалған.",
+    "ios_aria": "App Store-дан жүктеп алыңыз"
+   },
+   "lora": {
+    "lead": "Бір фото. Шексіз жаңа бейнеңіз.",
+    "about": "Баптаулар да, қабаттар да керек емес. Үлгіні таңдап, фотоңызды қосыңыз — қалғанын ЖИ бірнеше секундта өзі жасайды."
+   },
+   "vakit": {
+    "lead": "Ғибадатыңыз — реттелген әрі жайбарақат.",
+    "about": "Тұрған қалаңызға қарай намаз уақыттары, келесі намазға дейінгі уақыт, азан хабарландыруы және құбыла. Оқыған намазыңызды бір түртумен белгілеп, серияңызды үзбеңіз."
+   },
+   "firsatbul": {
+    "lead": "Нарықтан арзан үйді бірінші болып көріңіз.",
+    "about": "Fırsat Bul хабарландыруды сол аудандағы ұқсас хабарландырулармен салыстырады, нарықтық құнын бағалайды және нарықтан арзан хабарландыруларды сіз үшін рейтингке тізеді."
+   }
+  },
+  "az": {
+   "foodscore": {
+    "lead": "Yediyiniz hər şeyin içində nə olduğunu bilin.",
+    "about": "Qida dəyəri cədvəlinin və ya məhsulun şəklini çəkin. Süni intellekt etiketi oxuyur, tərkibi analiz edir və A-dan E-yə qədər aydın qiymət verir."
+   },
+   "ui": {
+    "download": "Yüklə",
+    "language": "Dil",
+    "nav_label": "Sayt",
+    "rights": "Bütün hüquqlar qorunur.",
+    "ios_aria": "App Store-dan yükləyin"
+   },
+   "lora": {
+    "lead": "Bir foto. Sonsuz yeni siz.",
+    "about": "Ayarlarla, laylarla vaxt itirməyin. Şablonu seçin, fotonuzu əlavə edin — qalanını süni intellekt saniyələr içində həll etsin."
+   },
+   "vakit": {
+    "lead": "İbadətiniz — nizamlı və hüzurlu.",
+    "about": "Olduğunuz şəhərə görə namaz vaxtları, növbəti namaza qalan vaxt, azan bildirişi və qiblə. Qıldığınız namazı bir toxunuşla qeyd edin, seriyanızı qoruyun."
+   },
+   "firsatbul": {
+    "lead": "Bazardan ucuz evi ilk sən gör.",
+    "about": "Fırsat Bul elanı eyni rayondakı oxşar elanlarla müqayisə edir, təxmini bazar dəyərini hesablayır və bazardan ucuz elanları sənin üçün sıralayır."
+   }
+  },
+  "uz": {
+   "foodscore": {
+    "lead": "Yeyayotgan har bir narsangiz tarkibida nima borligini biling.",
+    "about": "Ozuqaviy qiymat jadvalini yoki mahsulotning oʻzini suratga oling. Sunʼiy intellekt yorliqni oʻqiydi, tarkibni tahlil qiladi va A dan E gacha aniq baho beradi."
+   },
+   "ui": {
+    "download": "Yuklab olish",
+    "language": "Til",
+    "nav_label": "Sayt",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "ios_aria": "App Store’dan yuklab oling"
+   },
+   "lora": {
+    "lead": "Bitta surat. Cheksiz yangi siz.",
+    "about": "Sozlamalar, qatlamlar bilan ovora boʻlmang. Shablonni tanlang, suratingizni qoʻshing — qolganini sunʼiy intellekt soniyalarda bajaradi."
+   },
+   "vakit": {
+    "lead": "Ibodatingiz — tartibli va xotirjam.",
+    "about": "Turgan shahringiz boʻyicha namoz vaqtlari, keyingi namozgacha qolgan vaqt, azon bildirishnomasi va qibla. Oʻqigan namozingizni bir teginishda belgilang, seriyangizni uzmang."
+   },
+   "firsatbul": {
+    "lead": "Bozordan arzon uyni birinchi bo‘lib ko‘ring.",
+    "about": "Fırsat Bul e’lonni shu tumandagi o‘xshash e’lonlar bilan solishtiradi, taxminiy bozor qiymatini hisoblaydi va bozordan arzon e’lonlarni siz uchun saralaydi."
+   }
+  },
+  "sw": {
+   "foodscore": {
+    "lead": "Jua kilichomo katika kila unachokula.",
+    "about": "Piga picha ya jedwali la lishe au ya bidhaa yenyewe. AI inasoma lebo, inachambua viambato na kutoa daraja lililo wazi kutoka A hadi E."
+   },
+   "ui": {
+    "download": "Pakua",
+    "language": "Lugha",
+    "nav_label": "Tovuti",
+    "rights": "Haki zote zimehifadhiwa.",
+    "ios_aria": "Pakua kwenye App Store"
+   },
+   "lora": {
+    "lead": "Picha moja. Wewe mpya, bila kikomo.",
+    "about": "Hakuna mipangilio, hakuna tabaka. Chagua kiolezo, ongeza picha yako, na AI itamaliza mengine kwa sekunde chache."
+   },
+   "vakit": {
+    "lead": "Ibada yako, kwa mpangilio na utulivu.",
+    "about": "Nyakati za swala za mji wako, muda uliobaki hadi swala ijayo, arifa za adhana na kibla. Weka alama kwenye kila swala kwa mguso mmoja na udumishe mfululizo wako."
+   },
+   "firsatbul": {
+    "lead": "Kuwa wa kwanza kuona nyumba chini ya bei ya soko.",
+    "about": "Fırsat Bul hulinganisha tangazo na matangazo yanayofanana katika wilaya ileile, hukadiria thamani yake ya soko na hukupangia matangazo yaliyo chini ya bei ya soko."
+   }
+  }
+ }
+}
