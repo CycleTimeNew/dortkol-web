@@ -1,0 +1,43 @@
+name: Generate Google structured data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/index.html"
+      - "scripts/generate-structured-data.mjs"
+      - ".github/workflows/structured-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: structured-data-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: \${{ secrets.GITHUB_TOKEN }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate JSON-LD for all language pages
+        run: node scripts/generate-structured-data.mjs
+      - name: Commit generated structured data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          if git diff --cached --quiet; then
+            echo "Structured data is already up to date."
+            exit 0
+          fi
+          git commit -m "chore(seo): generate localized JSON-LD structured data"
+          git push
