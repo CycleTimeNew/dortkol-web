@@ -1,8 +1,11 @@
 {
- "_about": "Facts behind the JSON-LD (schema.py). App Store fields come from the public iTunes lookup API (TR store, 2026-12-16). Only add facts that are true and shown or linked on the site; never invent ratings, reviews, credentials or profiles.",
+ "_about": "Facts behind the JSON-LD (schema.py). App Store fields are checked against the public iTunes lookup API by tests/appstore_check.py (store_name = storefront titles in TR/US/DE/GB). Only add facts that are true and shown or linked on the site; never invent ratings, reviews, prices, download counts, credentials or profiles.",
  "person": {
   "name": "Fatih Selim Dörtkol",
-  "alternateName": ["Fatih Selim Dortkol", "Fatih Dörtkol"],
+  "alternateName": [
+   "Fatih Selim Dortkol",
+   "Fatih Dörtkol"
+  ],
   "jobTitle": "Independent app developer",
   "sameAs": [
    "https://apps.apple.com/developer/fatih-selim-dortkol/id6777368864",
@@ -19,7 +22,12 @@
  },
  "apps": {
   "foodscore": {
-   "store_name": "Food Scanner: Label Check",
+   "store_id": 6777368862,
+   "store_name": [
+    "Food Scanner: Label Check",
+    "FoodScore AI: Food Scanner",
+    "FoodScore AI: Kalorienzähler"
+   ],
    "category": "HealthApplication",
    "os": "iOS 17.0 or later",
    "released": "2026-07-15",
@@ -27,6 +35,7 @@
    "live": true
   },
   "lora": {
+   "store_id": 6809703262,
    "store_name": null,
    "category": "MultimediaApplication",
    "os": "iOS",
@@ -35,7 +44,11 @@
    "live": false
   },
   "vakit": {
-   "store_name": "Vakit Journal: Prayer Tracker",
+   "store_id": 6792342281,
+   "store_name": [
+    "Vakit Journal: Prayer Tracker",
+    "Vakit Tagebuch: Gebetslog"
+   ],
    "category": "LifestyleApplication",
    "os": "iOS 17.0 or later",
    "released": "2026-11-11",
@@ -43,7 +56,11 @@
    "live": true
   },
   "firsatbul": {
-   "store_name": "Fırsat Bul: Turkey Real Estate",
+   "store_id": 6799500807,
+   "store_name": [
+    "Fırsat Bul: Turkey Real Estate",
+    "Fırsat Bul: Immobilien-Radar"
+   ],
    "category": "LifestyleApplication",
    "os": "iOS 16.4 or later",
    "released": "2026-09-02",
@@ -60,7 +77,8 @@
    "links": "Profiles",
    "appstore": "App Store developer page",
    "github": "GitHub",
-   "home": "All apps"
+   "home": "All apps",
+   "created": "2026-12-16"
   },
   "tr": {
    "title": "Geliştirici hakkında",
@@ -70,7 +88,8 @@
    "links": "Profiller",
    "appstore": "App Store geliştirici sayfası",
    "github": "GitHub",
-   "home": "Tüm uygulamalar"
+   "home": "Tüm uygulamalar",
+   "created": "2026-12-16"
   }
  }
 }

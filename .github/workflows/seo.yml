@@ -1,0 +1,56 @@
+name: SEO and structured data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 08:17 Istanbul: App Store drift + live site check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  build-and-check:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generated pages are up to date
+        run: |
+          python3 build.py
+          git diff --exit-code || (echo "::error::Run python3 build.py and commit the generated files." && exit 1)
+      - name: Structured data, canonical, hreflang, sitemap
+        run: python3 tests/seo_check.py --json seo-report.json
+      - name: App Store facts in schema.json are current
+        run: python3 tests/appstore_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-report
+          path: seo-report.json
+
+  live-site:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deployed site (all sitemap URLs, outbound App Store links)
+        run: python3 tests/seo_check.py --live --external --json live-report.json
+      - name: App Store facts in schema.json are current
+        run: python3 tests/appstore_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-report
+          path: live-report.json
