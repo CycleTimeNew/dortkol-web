@@ -8,6 +8,12 @@ Uygulama siteleriyle aynı tasarım (DESIGN.md), aynı kaydırma hikâyesi ve ay
 - `content.json`, `assets/apps/` — uygulama sitelerinden alınan metin, simge ve ekran görüntüsü. Bir uygulama sitesi
   değişince, o repolar bu klasörün yanındayken `python3 collect.py` ile yenilenir.
 - `python3 build.py` her dilin sayfasını üretir; üretilen dosyalar da commit edilir. Vercel'de derleme adımı yoktur.
+- Yapılandırılmış veri (JSON-LD): `schema.py` grafiği kurar, `schema.json` arkasındaki gerçekleri tutar (App Store
+  bilgileri, geliştirici). Kurallar github.com/ookyet/web3-identity-seo'dan: tek Person ana varlık, ince Organization,
+  sayfa başına tek sayfa varlığı, FAQPage/HowTo/SearchAction yok, puan/yorum/kimlik belgesi uydurulmaz.
+  `build.py` ayrıca `about/` + `tr/about/` (ProfilePage), `sitemap.xml` ve `robots.txt` üretir.
+- `python3 make_images.py` → `assets/logo.png`, `assets/og.png` (bağlantı önizlemesi). `python3 indexnow.py` yayından
+  sonra sitemap'teki adresleri Bing/Yandex'e bildirir.
 
 ## Canlı adres
 https://dortkol.app (Vercel projesi `dortkol-web`, her push otomatik yayınlanır)

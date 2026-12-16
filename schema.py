@@ -1,0 +1,110 @@
+"""JSON-LD for dortkol.app, rendered into each page by build.py (the only place it is made).
+
+Follows the entity-graph rules of github.com/ookyet/web3-identity-seo:
+  - one Person is the primary entity; the Organization is a thin brand shell
+    (name, url, logo, founder) and carries no sameAs or identifiers
+  - one page entity per URL: CollectionPage on the hub pages, ProfilePage on /about/
+  - ProfilePage.mainEntity is a typed, named node, not a bare @id
+  - no FAQPage / HowTo (retired), no SearchAction (the site has no search page)
+  - nothing that is not true or not on the page: no ratings, reviews, ENS or credentials
+"""
+import json
+
+hub = json.load(open("hub.json", encoding="utf-8"))
+facts = json.load(open("schema.json", encoding="utf-8"))
+SITE = hub["site_url"].rstrip("/")
+BRAND = hub["brand"]
+P = facts["person"]
+
+ORG_ID = f"{SITE}/#organization"
+SITE_ID = f"{SITE}/#website"
+PERSON_ID = f"{SITE}/#person"
+ABOUT_URL = f"{SITE}/about/"
+LOGO = f"{SITE}/assets/logo.png"
+OG = f"{SITE}/assets/og.png"
+
+
+def person_ref():
+    return {"@type": "Person", "@id": PERSON_ID, "name": P["name"]}
+
+
+def person():
+    return {
+        "@type": "Person", "@id": PERSON_ID, "name": P["name"], "alternateName": P["alternateName"],
+        "url": ABOUT_URL, "jobTitle": P["jobTitle"], "worksFor": {"@id": ORG_ID},
+        "knowsAbout": P["knowsAbout"], "sameAs": P["sameAs"],
+    }
+
+
+def organization():
+    return {
+        "@type": "Organization", "@id": ORG_ID, "name": BRAND, "alternateName": "Dortkol Apps",
+        "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": LOGO, "width": 512, "height": 512},
+        "founder": person_ref(),
+    }
+
+
+def website(langs):
+    return {
+        "@type": "WebSite", "@id": SITE_ID, "name": BRAND, "alternateName": "Dortkol Apps",
+        "url": f"{SITE}/", "inLanguage": list(langs), "publisher": {"@id": ORG_ID},
+    }
+
+
+def app_node(app, lang, text, site_url, shot_url):
+    f = facts["apps"][app["key"]]
+    node = {
+        "@type": "MobileApplication", "@id": f"{SITE}/#app-{app['key']}", "name": app["name"],
+        "description": f'{text["lead"]} {text["about"]}', "url": site_url,
+        "image": f'{SITE}/assets/apps/{app["key"]}/icon.png', "screenshot": shot_url,
+        "applicationCategory": f["category"], "operatingSystem": f["os"],
+        "author": person_ref(), "publisher": {"@id": ORG_ID},
+    }
+    if f["store_name"]:
+        node["alternateName"] = f["store_name"]
+    if f["live"]:
+        node.update({
+            "installUrl": app["ios"], "downloadUrl": app["ios"], "sameAs": [app["ios"]],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY", "url": app["ios"]},
+        })
+    if f["released"]:
+        node["datePublished"] = f["released"]
+    if f["content_rating"]:
+        node["contentRating"] = f["content_rating"]
+    return node
+
+
+def hub_graph(lang, langs, canonical, title, description, apps_word, apps):
+    """apps: list of (app, text, site_url, shot_url) in page order."""
+    page = {
+        "@type": "CollectionPage", "@id": f"{canonical}#webpage", "url": canonical, "name": title,
+        "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE_ID},
+        "about": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": OG, "width": 1200, "height": 630},
+        "mainEntity": {"@type": "ItemList", "@id": f"{canonical}#apps", "name": f"{BRAND} — {apps_word}"},
+    }
+    item_list = {
+        "@type": "ItemList", "@id": f"{canonical}#apps", "name": f"{BRAND} — {apps_word}",
+        "numberOfItems": len(apps), "itemListOrder": "https://schema.org/ItemListUnordered",
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": app_node(a, lang, t, u, s)}
+                            for i, (a, t, u, s) in enumerate(apps)],
+    }
+    return [organization(), website(langs), page, item_list, person()]
+
+
+def profile_graph(lang, langs, url, title, description):
+    page = {
+        "@type": "ProfilePage", "@id": f"{url}#webpage", "url": url, "name": title,
+        "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE_ID},
+        "mainEntity": person_ref(),
+        "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": BRAND,
+             "item": f"{SITE}/" if lang == "en" else f"{SITE}/{lang}/"},
+            {"@type": "ListItem", "position": 2, "name": title, "item": url}]},
+    }
+    return [organization(), website(langs), page, person()]
+
+
+def script(graph):
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    return '<script type="application/ld+json">\n' + data.replace("</", "<\\/") + "\n</script>\n"

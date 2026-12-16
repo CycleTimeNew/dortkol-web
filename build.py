@@ -8,7 +8,9 @@
 Run: python3 build.py   (after collect.py when an app site's text or screens change)
 """
 import json, os
+from datetime import date
 from sitebase import LANGS, RTL, COUNTRY, TZ, DEFAULT, esc
+import schema
 
 hub = json.load(open("hub.json", encoding="utf-8"))
 content = json.load(open("content.json", encoding="utf-8"))
@@ -29,6 +31,114 @@ def screen(app, lang):
             return cand
 
 
+def social(title, text, lang, url):
+    """Open Graph / Twitter tags shared by every page."""
+    return (f'<meta name="author" content="{esc(schema.P["name"])}">\n'
+            f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="{esc(hub["brand"])}">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n'
+            f'<meta property="og:description" content="{esc(text)}">\n'
+            f'<meta property="og:locale" content="{lang.replace("-", "_")}">\n'
+            f'<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{schema.OG}">\n'
+            f'<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{esc(hub["brand"])}">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:title" content="{esc(title)}">\n'
+            f'<meta name="twitter:description" content="{esc(text)}">\n'
+            f'<meta name="twitter:image" content="{schema.OG}">\n')
+
+
+ABOUT_LANGS = ("en", "tr")
+
+
+def about_url(lang):
+    return f'{SITE_URL}/{"" if lang == DEFAULT else lang + "/"}about/'
+
+
+def about_page(lang):
+    """The developer's profile page (ProfilePage + Person). English and Turkish only."""
+    A = schema.facts["about"][lang]
+    up = "../" if lang == DEFAULT else "../../"
+    home = "../"
+    name = schema.P["name"]
+    url = about_url(lang)
+    title = f'{name} — {A["title"]} | {hub["brand"]}'
+    ld = schema.script(schema.profile_graph(lang, LANGS, url, f'{name} — {A["title"]}', A["lead"]))
+    alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="{about_url(l)}">\n' for l in ABOUT_LANGS)
+    alternates += f'<link rel="alternate" hreflang="x-default" href="{about_url(DEFAULT)}">\n'
+    T = content["text"][lang]
+    cards = "".join(
+        f'<article class="card hub-card"><img src="{up}assets/apps/{app["key"]}/icon.png" width="64" height="64" alt="" loading="lazy">'
+        f'<h3>{esc(app["name"])}</h3><p>{esc(T[app["key"]]["lead"])}</p>'
+        f'<div class="hub-links"><a href="{app["url"]}/{"" if lang == DEFAULT else lang + "/"}" class="pill pill-sm">{app["url"].split("//")[1]}</a></div></article>'
+        for app in APPS)
+    sa = schema.P["sameAs"]
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(A["body"])}">
+{social(f'{name} — {A["title"]}', A["lead"], lang, url)}<link rel="canonical" href="{url}">
+{alternates}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}styles.css">
+<link rel="icon" type="image/svg+xml" href="{up}assets/favicon.svg">
+{ld}</head>
+<body>
+<div class="sub-nav">
+  <div class="sn-inner">
+    <a href="{home}" class="sn-title">{esc(hub["brand"])}</a>
+    <a href="{home}#apps" class="pill pill-sm">{esc(A["home"])}</a>
+  </div>
+</div>
+<main id="top">
+<section class="tile tile-light hero hub-hero" id="hero">
+  <div class="hero-copy">
+  <p class="tagline">{esc(A["title"])}</p>
+  <h1>{esc(name)}</h1>
+  <p class="lead">{esc(A["lead"])}</p>
+  <p class="about-body">{esc(A["body"])}</p>
+  <p class="hub-links about-links"><a href="{sa[0]}" class="pill pill-sm" rel="me">{esc(A["appstore"])}</a>
+  <a href="{sa[1]}" class="pill pill-sm" rel="me">{esc(A["github"])}</a></p>
+  </div>
+</section>
+<section class="tile tile-parchment" id="apps">
+  <h2>{esc(A["apps"])}</h2>
+  <div class="card-grid">{cards}</div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom">
+      <p class="copyright">Copyright © <span id="year"></span> {esc(hub["brand"])}. {esc(T["ui"]["rights"])}</p>
+    </div>
+  </div>
+</footer>
+<script src="{up}script.js"></script>
+</body>
+</html>
+"""
+
+
+def sitemap():
+    today = date.today().isoformat()
+    hub_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE_URL}/{"" if l == DEFAULT else l + "/"}"/>'
+                      for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>'
+    ab_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{about_url(l)}"/>' for l in ABOUT_LANGS) \
+        + f'<xhtml:link rel="alternate" hreflang="x-default" href="{about_url(DEFAULT)}"/>'
+    urls = [(f'{SITE_URL}/{"" if l == DEFAULT else l + "/"}', hub_alt) for l in LANGS]
+    urls += [(about_url(l), ab_alt) for l in ABOUT_LANGS]
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod>{alt}</url>\n" for u, alt in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + body + "</urlset>\n")
+
+
 def page(lang):
     a = "" if lang == DEFAULT else "../"
     apps_word, lead = hub["text"][lang]
@@ -47,6 +157,13 @@ def page(lang):
         for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">\n'
     canonical = f'{SITE_URL}/{"" if lang == DEFAULT else lang + "/"}'
     names = ", ".join(app["name"] for app in APPS)
+    title = f"{brand} — {names}"
+    description = f"{lead} {names}."
+    ld = schema.script(schema.hub_graph(
+        lang, LANGS, canonical, title, description, apps_word,
+        [(app, T[app["key"]], site(app), f'{SITE_URL}/assets/apps/{app["key"]}/{screen(app, lang)}.webp')
+         for app in APPS]))
+    about = "about/" if lang in ("en", "tr") else f"{a}about/"
 
     hero_icons = "".join(
         f'<a href="#{app["key"]}" class="hub-app"><img src="{icon(app)}" width="88" height="88" alt="">'
@@ -80,20 +197,16 @@ def page(lang):
 <meta charset="UTF-8">
 <script>document.documentElement.className+=" js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" motion");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(brand)} — {esc(names)}</title>
-<meta name="description" content="{esc(lead)} {esc(names)}.">
-<meta property="og:title" content="{esc(brand)}">
-<meta property="og:description" content="{esc(lead)}">
-<meta property="og:locale" content="{lang.replace("-", "_")}">
-<meta property="og:url" content="{canonical}">
-<link rel="canonical" href="{canonical}">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+{social(brand, lead, lang, canonical)}<link rel="canonical" href="{canonical}">
 {alternates}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{a}styles.css">
 <link rel="icon" type="image/svg+xml" href="{a}assets/favicon.svg">
 {'<script src="lang.js"></script>' if lang == DEFAULT else ""}
-</head>
+{ld}</head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
@@ -143,7 +256,7 @@ def page(lang):
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-bottom">
-      <p class="copyright">Copyright © <span id="year"></span> {esc(brand)}. {esc(ui["rights"])}</p>
+      <p class="copyright">Copyright © <span id="year"></span> {esc(brand)}. {esc(ui["rights"])} · <a href="{about}" rel="author">{esc(schema.P["name"])}</a></p>
       <label class="lang-select"><span class="sr-only">{esc(ui["language"])}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9m0-18C9.5 5.4 8.2 8.4 8.2 12s1.3 6.6 3.8 9M3.5 9h17M3.5 15h17"/></svg>
         <select id="langSelect" aria-label="{esc(ui["language"])}">{langs_opts}</select>
@@ -164,6 +277,12 @@ def main():
         if lang != DEFAULT:
             os.makedirs(lang, exist_ok=True)
         open(out, "w", encoding="utf-8").write(page(lang))
+    for lang in ABOUT_LANGS:
+        out = "about/index.html" if lang == DEFAULT else f"{lang}/about/index.html"
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "w", encoding="utf-8").write(about_page(lang))
+    open("sitemap.xml", "w", encoding="utf-8").write(sitemap())
+    open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     built = list(LANGS)
     for src, dst in (("partials/lang.js", "lang.js"), ("partials/middleware.js", "middleware.js")):
         js = open(src, encoding="utf-8").read()
