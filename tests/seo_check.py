@@ -191,8 +191,9 @@ def check_jsonld(url, h, F, facts):
                 add("INFO", url, "app-no-offer", f"{name}: no offers (app not on the App Store)")
             elif "price" not in off:
                 add("ERROR", url, "app-price", f"{name}: offers.price is required")
-            elif str(off["price"]) not in ("0", "0.0", "0.00") and "priceCurrency" not in off:
-                add("ERROR", url, "app-currency", f"{name}: priceCurrency required when price > 0")
+            elif "priceCurrency" not in off:
+                add("ERROR", url, "app-currency",
+                    f"{name}: offers.priceCurrency missing (Rich Results Test flags it, even at price 0)")
             for k in ("applicationCategory", "operatingSystem"):
                 if k not in n:
                     add("WARN", url, "app-recommended", f"{name}: recommended property {k} missing")
