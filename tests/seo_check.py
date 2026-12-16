@@ -10,7 +10,7 @@ Findings are ERROR (fails the run), WARN or INFO. Rules come from Google's struc
 documentation (required properties, feature support) and github.com/ookyet/web3-identity-seo.
 """
 import argparse, html, json, os, re, sys, urllib.request
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 SITE = "https://dortkol.app"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +22,7 @@ SIGNAL_ONLY = {"Organization": "feeds the logo / knowledge panel, no rich-result
 # hreflang: ISO 639-1 language, optional ISO 15924 script, optional ISO 3166-1 region
 HREFLANG = re.compile(r"^(x-default|[a-z]{2}(-[A-Z][a-z]{3})?(-[A-Z]{2})?)$")
 OG_LOCALE = re.compile(r"^[a-z]{2,3}_[A-Z]{2}$")
+DATETIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 
 findings = []
 
@@ -217,6 +218,9 @@ def check_jsonld(url, h, F, facts):
         for k in ("dateCreated", "dateModified"):
             if k not in p:
                 add("WARN", url, "profile-recommended", f"ProfilePage recommended property {k} missing")
+            elif not DATETIME.match(str(p[k])):
+                add("ERROR", url, "profile-datetime",
+                    f"ProfilePage.{k} {p[k]!r} must be an ISO 8601 date-time with time zone (Rich Results Test)")
         for k in ("description", "image", "sameAs"):
             if k not in person:
                 add("INFO" if k == "image" else "WARN", url, "profile-person",
@@ -264,7 +268,8 @@ def main():
         lm = re.search(r"<lastmod>([^<]+)</lastmod>", blk)
         entries[loc] = {"alts": dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', blk)),
                         "lastmod": lm.group(1) if lm else None}
-        if lm and lm.group(1) > date.today().isoformat():
+        # "Future" = later than today anywhere on Earth (UTC+14): build dates are Istanbul dates.
+        if lm and lm.group(1) > (datetime.now(timezone.utc) + timedelta(hours=14)).date().isoformat():
             add("ERROR", loc, "sitemap-lastmod", f"lastmod {lm.group(1)} is in the future")
     if not a.live:  # lastmod must come from lastmod.json (changes only when the page changes)
         man = os.path.join(ROOT, "lastmod.json")

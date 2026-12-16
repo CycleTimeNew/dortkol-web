@@ -8,7 +8,8 @@
 Run: python3 build.py   (after collect.py when an app site's text or screens change)
 """
 import hashlib, json, os
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from sitebase import LANGS, RTL, COUNTRY, TZ, DEFAULT, esc
 import schema
 
@@ -51,9 +52,13 @@ def hl(lang):
     return HREFLANG.get(lang, lang)
 
 
+TZ_SITE = ZoneInfo("Europe/Istanbul")
+
+
 class Lastmod:
-    """lastmod.json keeps, per URL, a hash of the page and the date it last changed, so the sitemap's
-    lastmod (and ProfilePage.dateModified) move only when a page really changes, not on every build."""
+    """lastmod.json keeps, per URL, a hash of the page and when it last changed (date + ISO time in
+    Europe/Istanbul), so the sitemap's lastmod and ProfilePage.dateModified move only when a page
+    really changes, not on every build."""
     def __init__(self, path="lastmod.json"):
         self.path = path
         self.data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
@@ -61,8 +66,10 @@ class Lastmod:
     def stamp(self, url, text):
         h = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
         if self.data.get(url, {}).get("hash") != h:
-            self.data[url] = {"hash": h, "date": date.today().isoformat()}
-        return self.data[url]["date"]
+            now = datetime.now(TZ_SITE).replace(microsecond=0)
+            self.data[url] = {"hash": h, "date": now.date().isoformat(), "time": now.isoformat()}
+        e = self.data[url]
+        return e.get("time") or f'{e["date"]}T00:00:00+03:00'  # Google wants a full DateTime
 
     def save(self):
         json.dump(self.data, open(self.path, "w", encoding="utf-8"), indent=1, sort_keys=True)
