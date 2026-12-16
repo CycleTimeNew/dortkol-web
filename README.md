@@ -12,6 +12,11 @@ Uygulama siteleriyle aynı tasarım (DESIGN.md), aynı kaydırma hikâyesi ve ay
   bilgileri, geliştirici). Kurallar github.com/ookyet/web3-identity-seo'dan: tek Person ana varlık, ince Organization,
   sayfa başına tek sayfa varlığı, FAQPage/HowTo/SearchAction yok, puan/yorum/kimlik belgesi uydurulmaz.
   `build.py` ayrıca `about/` + `tr/about/` (ProfilePage), `sitemap.xml` ve `robots.txt` üretir.
+- `lastmod.json`: her sayfanın içerik özeti ve son değiştiği gün. Sitemap `lastmod` ve profil sayfasının
+  `dateModified` değeri buradan gelir; sayfa gerçekten değişmedikçe tarih değişmez.
+- Testler: `python3 tests/seo_check.py` (JSON-LD, zorunlu alanlar, @id bağları, canonical, hreflang, sitemap),
+  `python3 tests/seo_check.py --live --external` (canlı site), `python3 tests/appstore_check.py` (schema.json'daki
+  App Store bilgileri güncel mi). `.github/workflows/seo.yml` bunları her push/PR'da ve pazartesi sabahları çalıştırır.
 - `python3 make_images.py` → `assets/logo.png`, `assets/og.png` (bağlantı önizlemesi). `python3 indexnow.py` yayından
   sonra sitemap'teki adresleri Bing/Yandex'e bildirir.
 

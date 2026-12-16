@@ -7,7 +7,7 @@
 
 Run: python3 build.py   (after collect.py when an app site's text or screens change)
 """
-import json, os
+import hashlib, json, os
 from datetime import date
 from sitebase import LANGS, RTL, COUNTRY, TZ, DEFAULT, esc
 import schema
@@ -31,6 +31,47 @@ def screen(app, lang):
             return cand
 
 
+# Google accepts only ISO 639-1 codes in hreflang; Filipino has none, so it is announced as Tagalog (tl).
+HREFLANG = {"fil": "tl"}
+# og:locale wants language_TERRITORY (Facebook's locale list).
+OG_LOCALE = {
+    "en": "en_US", "tr": "tr_TR", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "it": "it_IT", "pt": "pt_PT",
+    "nl": "nl_NL", "sv": "sv_SE", "da": "da_DK", "nb": "nb_NO", "fi": "fi_FI", "pl": "pl_PL", "cs": "cs_CZ",
+    "sk": "sk_SK", "hu": "hu_HU", "ro": "ro_RO", "bg": "bg_BG", "el": "el_GR", "uk": "uk_UA", "ru": "ru_RU",
+    "hr": "hr_HR", "sr": "sr_RS", "sl": "sl_SI", "lt": "lt_LT", "lv": "lv_LV", "et": "et_EE", "ar": "ar_AR",
+    "he": "he_IL", "fa": "fa_IR", "ur": "ur_PK", "hi": "hi_IN", "bn": "bn_IN", "ta": "ta_IN", "te": "te_IN",
+    "mr": "mr_IN", "th": "th_TH", "vi": "vi_VN", "id": "id_ID", "ms": "ms_MY", "fil": "tl_PH",
+    "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "ja": "ja_JP", "ko": "ko_KR", "kk": "kk_KZ", "az": "az_AZ",
+    "uz": "uz_UZ", "sw": "sw_KE",
+}
+MODIFIED = "__MODIFIED__"
+
+
+def hl(lang):
+    return HREFLANG.get(lang, lang)
+
+
+class Lastmod:
+    """lastmod.json keeps, per URL, a hash of the page and the date it last changed, so the sitemap's
+    lastmod (and ProfilePage.dateModified) move only when a page really changes, not on every build."""
+    def __init__(self, path="lastmod.json"):
+        self.path = path
+        self.data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+    def stamp(self, url, text):
+        h = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+        if self.data.get(url, {}).get("hash") != h:
+            self.data[url] = {"hash": h, "date": date.today().isoformat()}
+        return self.data[url]["date"]
+
+    def save(self):
+        json.dump(self.data, open(self.path, "w", encoding="utf-8"), indent=1, sort_keys=True)
+        open(self.path, "a").write("\n")
+
+
+LASTMOD = Lastmod()
+
+
 def social(title, text, lang, url):
     """Open Graph / Twitter tags shared by every page."""
     return (f'<meta name="author" content="{esc(schema.P["name"])}">\n'
@@ -38,7 +79,7 @@ def social(title, text, lang, url):
             f'<meta property="og:site_name" content="{esc(hub["brand"])}">\n'
             f'<meta property="og:title" content="{esc(title)}">\n'
             f'<meta property="og:description" content="{esc(text)}">\n'
-            f'<meta property="og:locale" content="{lang.replace("-", "_")}">\n'
+            f'<meta property="og:locale" content="{OG_LOCALE[lang]}">\n'
             f'<meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{schema.OG}">\n'
             f'<meta property="og:image:width" content="1200">\n'
@@ -65,8 +106,9 @@ def about_page(lang):
     name = schema.P["name"]
     url = about_url(lang)
     title = f'{name} — {A["title"]} | {hub["brand"]}'
-    ld = schema.script(schema.profile_graph(lang, LANGS, url, f'{name} — {A["title"]}', A["lead"]))
-    alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="{about_url(l)}">\n' for l in ABOUT_LANGS)
+    ld = schema.script(schema.profile_graph(lang, LANGS, url, f'{name} — {A["title"]}', A["lead"], A["lead"],
+                                            A["created"], MODIFIED))
+    alternates = "".join(f'<link rel="alternate" hreflang="{hl(l)}" href="{about_url(l)}">\n' for l in ABOUT_LANGS)
     alternates += f'<link rel="alternate" hreflang="x-default" href="{about_url(DEFAULT)}">\n'
     T = content["text"][lang]
     cards = "".join(
@@ -126,14 +168,13 @@ def about_page(lang):
 
 
 def sitemap():
-    today = date.today().isoformat()
-    hub_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE_URL}/{"" if l == DEFAULT else l + "/"}"/>'
+    hub_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{hl(l)}" href="{SITE_URL}/{"" if l == DEFAULT else l + "/"}"/>'
                       for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>'
-    ab_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{about_url(l)}"/>' for l in ABOUT_LANGS) \
+    ab_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{hl(l)}" href="{about_url(l)}"/>' for l in ABOUT_LANGS) \
         + f'<xhtml:link rel="alternate" hreflang="x-default" href="{about_url(DEFAULT)}"/>'
     urls = [(f'{SITE_URL}/{"" if l == DEFAULT else l + "/"}', hub_alt) for l in LANGS]
     urls += [(about_url(l), ab_alt) for l in ABOUT_LANGS]
-    body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod>{alt}</url>\n" for u, alt in urls)
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{LASTMOD.data[u]['date']}</lastmod>{alt}</url>\n" for u, alt in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + body + "</urlset>\n")
@@ -153,11 +194,11 @@ def page(lang):
     host = lambda app: app["url"].split("//")[1]
 
     alternates = "".join(
-        f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}/{"" if l == DEFAULT else l + "/"}">\n'
+        f'<link rel="alternate" hreflang="{hl(l)}" href="{SITE_URL}/{"" if l == DEFAULT else l + "/"}">\n'
         for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">\n'
     canonical = f'{SITE_URL}/{"" if lang == DEFAULT else lang + "/"}'
     names = ", ".join(app["name"] for app in APPS)
-    title = f"{brand} — {names}"
+    title = f"{brand} — {lead.rstrip('.。।۔')}"  # localized, so the 49 versions don't share one title
     description = f"{lead} {names}."
     ld = schema.script(schema.hub_graph(
         lang, LANGS, canonical, title, description, apps_word,
@@ -185,7 +226,9 @@ def page(lang):
         f'<article class="card hub-card" data-reveal><img src="{icon(app)}" width="64" height="64" alt="" loading="lazy">'
         f'<h3>{esc(app["name"])}</h3><p>{esc(T[app["key"]]["lead"])}</p>'
         f'<div class="hub-links"><a href="{site(app)}" class="pill pill-sm">{host(app)}</a>'
-        f'<a href="{app["ios"]}" class="text-link" aria-label="{esc(ui["ios_aria"])} — {esc(app["name"])}">App Store {arrow}</a></div></article>'
+        + (f'<a href="{app["ios"]}" class="text-link" aria-label="{esc(ui["ios_aria"])} — {esc(app["name"])}">App Store {arrow}</a>'
+           if schema.facts["apps"][app["key"]]["live"] else "")  # no store link for an app that is not released
+        + '</div></article>'
         for app in APPS)
     langs_opts = "".join(
         f'<option value="{url_for(l, lang)}" data-lang="{l}"{" selected" if l == lang else ""}>{esc(n)}</option>'
@@ -276,12 +319,17 @@ def main():
         out = "index.html" if lang == DEFAULT else f"{lang}/index.html"
         if lang != DEFAULT:
             os.makedirs(lang, exist_ok=True)
-        open(out, "w", encoding="utf-8").write(page(lang))
+        text = page(lang)
+        LASTMOD.stamp(f'{SITE_URL}/{"" if lang == DEFAULT else lang + "/"}', text)
+        open(out, "w", encoding="utf-8").write(text)
     for lang in ABOUT_LANGS:
         out = "about/index.html" if lang == DEFAULT else f"{lang}/about/index.html"
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(about_page(lang))
+        text = about_page(lang)
+        when = LASTMOD.stamp(about_url(lang), text)
+        open(out, "w", encoding="utf-8").write(text.replace(MODIFIED, when))
     open("sitemap.xml", "w", encoding="utf-8").write(sitemap())
+    LASTMOD.save()
     open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     built = list(LANGS)
     for src, dst in (("partials/lang.js", "lang.js"), ("partials/middleware.js", "middleware.js")):

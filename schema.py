@@ -28,12 +28,15 @@ def person_ref():
     return {"@type": "Person", "@id": PERSON_ID, "name": P["name"]}
 
 
-def person():
-    return {
+def person(description=None):
+    node = {
         "@type": "Person", "@id": PERSON_ID, "name": P["name"], "alternateName": P["alternateName"],
         "url": ABOUT_URL, "jobTitle": P["jobTitle"], "worksFor": {"@id": ORG_ID},
         "knowsAbout": P["knowsAbout"], "sameAs": P["sameAs"],
     }
+    if description:  # the byline shown on the profile page
+        node["description"] = description
+    return node
 
 
 def organization():
@@ -60,12 +63,13 @@ def app_node(app, lang, text, site_url, shot_url):
         "applicationCategory": f["category"], "operatingSystem": f["os"],
         "author": person_ref(), "publisher": {"@id": ORG_ID},
     }
-    if f["store_name"]:
+    if f["store_name"]:  # the App Store titles of the app (they differ by storefront)
         node["alternateName"] = f["store_name"]
     if f["live"]:
+        # Free download in every storefront; Google needs priceCurrency only when price > 0.
         node.update({
             "installUrl": app["ios"], "downloadUrl": app["ios"], "sameAs": [app["ios"]],
-            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY", "url": app["ios"]},
+            "offers": {"@type": "Offer", "price": "0", "url": app["ios"]},
         })
     if f["released"]:
         node["datePublished"] = f["released"]
@@ -92,17 +96,18 @@ def hub_graph(lang, langs, canonical, title, description, apps_word, apps):
     return [organization(), website(langs), page, item_list, person()]
 
 
-def profile_graph(lang, langs, url, title, description):
+def profile_graph(lang, langs, url, title, description, byline, created, modified):
     page = {
         "@type": "ProfilePage", "@id": f"{url}#webpage", "url": url, "name": title,
         "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE_ID},
+        "dateCreated": created, "dateModified": modified,
         "mainEntity": person_ref(),
         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": BRAND,
              "item": f"{SITE}/" if lang == "en" else f"{SITE}/{lang}/"},
             {"@type": "ListItem", "position": 2, "name": title, "item": url}]},
     }
-    return [organization(), website(langs), page, person()]
+    return [organization(), website(langs), page, person(byline)]
 
 
 def script(graph):
