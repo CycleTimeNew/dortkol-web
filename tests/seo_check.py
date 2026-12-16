@@ -10,7 +10,7 @@ Findings are ERROR (fails the run), WARN or INFO. Rules come from Google's struc
 documentation (required properties, feature support) and github.com/ookyet/web3-identity-seo.
 """
 import argparse, html, json, os, re, sys, urllib.request
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 SITE = "https://dortkol.app"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -268,7 +268,8 @@ def main():
         lm = re.search(r"<lastmod>([^<]+)</lastmod>", blk)
         entries[loc] = {"alts": dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', blk)),
                         "lastmod": lm.group(1) if lm else None}
-        if lm and lm.group(1) > date.today().isoformat():
+        # "Future" = later than today anywhere on Earth (UTC+14): build dates are Istanbul dates.
+        if lm and lm.group(1) > (datetime.now(timezone.utc) + timedelta(hours=14)).date().isoformat():
             add("ERROR", loc, "sitemap-lastmod", f"lastmod {lm.group(1)} is in the future")
     if not a.live:  # lastmod must come from lastmod.json (changes only when the page changes)
         man = os.path.join(ROOT, "lastmod.json")
