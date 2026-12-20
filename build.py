@@ -12,6 +12,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from sitebase import LANGS, RTL, COUNTRY, TZ, DEFAULT, esc
 import schema
+import blog
 
 hub = json.load(open("hub.json", encoding="utf-8"))
 content = json.load(open("content.json", encoding="utf-8"))
@@ -174,13 +175,15 @@ def about_page(lang):
 """
 
 
-def sitemap():
+def sitemap(extra=()):
     hub_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{hl(l)}" href="{SITE_URL}/{"" if l == DEFAULT else l + "/"}"/>'
                       for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>'
     ab_alt = "".join(f'<xhtml:link rel="alternate" hreflang="{hl(l)}" href="{about_url(l)}"/>' for l in ABOUT_LANGS) \
         + f'<xhtml:link rel="alternate" hreflang="x-default" href="{about_url(DEFAULT)}"/>'
     urls = [(f'{SITE_URL}/{"" if l == DEFAULT else l + "/"}', hub_alt) for l in LANGS]
     urls += [(about_url(l), ab_alt) for l in ABOUT_LANGS]
+    urls += [(u, "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{x}"/>' for h, x in alts))
+             for u, _, alts in extra]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{LASTMOD.data[u]['date']}</lastmod>{alt}</url>\n" for u, alt in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -263,7 +266,7 @@ def page(lang):
 <nav class="global-nav" aria-label="{esc(ui["nav_label"])}">
   <div class="gn-inner">
     <a href="#top" class="gn-brand">{esc(brand)}</a>
-    {"".join(f'<a href="#{app["key"]}">{esc(app["name"])}</a>' for app in APPS)}
+    {"".join(f'<a href="#{app["key"]}">{esc(app["name"])}</a>' for app in APPS)}{f'<a href="blog/">{esc(blog.ui(lang)["blog"])}</a>' if lang in BLOG_LANGS else ""}
   </div>
 </nav>
 
@@ -321,7 +324,12 @@ def page(lang):
 """
 
 
+BLOG_LANGS = set()
+
+
 def main():
+    global BLOG_LANGS
+    BLOG_LANGS = blog.langs(LANGS)
     for lang in LANGS:
         out = "index.html" if lang == DEFAULT else f"{lang}/index.html"
         if lang != DEFAULT:
@@ -335,7 +343,17 @@ def main():
         text = about_page(lang)
         when = LASTMOD.stamp(about_url(lang), text)
         open(out, "w", encoding="utf-8").write(text.replace(MODIFIED, when))
-    open("sitemap.xml", "w", encoding="utf-8").write(sitemap())
+    posts = blog.build({
+        "brand": hub["brand"], "name": hub["brand"], "owner": hub["brand"], "site_url": SITE_URL,
+        "default": DEFAULT, "langs": LANGS, "rtl": RTL, "favicon": "assets/favicon.svg",
+        "og_image": "assets/og.png", "hreflang": hl, "og_locale": OG_LOCALE,
+        "org_id": schema.ORG_ID, "graph_nodes": [schema.organization(), schema.person()],
+        "cta": {l: hub["text"][l][0] for l in LANGS}, "cta_anchor": "apps",
+        "nav_label": {l: content["text"][l]["ui"]["nav_label"] for l in LANGS},
+    }, LANGS, sitemap_files=False)
+    for u, _, _ in posts:  # blog pages get their lastmod the same way as every other page
+        LASTMOD.stamp(u, open(u[len(SITE_URL) + 1:] + "index.html", encoding="utf-8").read())
+    open("sitemap.xml", "w", encoding="utf-8").write(sitemap(posts))
     LASTMOD.save()
     open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     built = list(LANGS)
