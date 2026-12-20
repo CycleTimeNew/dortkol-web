@@ -10,14 +10,34 @@
   "time": "2026-12-17T01:04:10+03:00"
  },
  "https://dortkol.app/ar/": {
-  "date": "2026-12-17",
-  "hash": "2fdacd263b7bc07c",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "c2b8d90a97305f3e",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/ar/blog/": {
+  "date": "2026-12-20",
+  "hash": "dbe83094af79728a",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/ar/blog/arbaa-tatbiqat-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "f5b3d00e68e5da93",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/az/": {
-  "date": "2026-12-17",
-  "hash": "eab9a89bfd939b75",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "93d3bc207126f6e3",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/az/blog/": {
+  "date": "2026-12-20",
+  "hash": "008d834b5f66d5bc",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/az/blog/dord-tetbiq-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "9ba489ef61dbcb35",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/bg/": {
   "date": "2026-12-17",
@@ -26,13 +46,13 @@
  },
  "https://dortkol.app/blog/": {
   "date": "2026-12-20",
-  "hash": "b2c2689fe0d736ae",
-  "time": "2026-12-20T22:49:34+03:00"
+  "hash": "afc3393c4ed93807",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/blog/four-apps-dortkol-apps/": {
   "date": "2026-12-20",
-  "hash": "ea0060890886308d",
-  "time": "2026-12-20T22:49:34+03:00"
+  "hash": "35a6f948725fbe53",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/bn/": {
   "date": "2026-12-17",
@@ -50,9 +70,19 @@
   "time": "2026-12-17T01:09:38+03:00"
  },
  "https://dortkol.app/de/": {
-  "date": "2026-12-17",
-  "hash": "6fd610a7bf5223b4",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "17379d113a2f8eae",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/de/blog/": {
+  "date": "2026-12-20",
+  "hash": "3879aef8d1f2492e",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/de/blog/vier-apps-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "c32bb7aaa96b8e28",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/el/": {
   "date": "2026-12-17",
@@ -60,9 +90,19 @@
   "time": "2026-12-17T01:09:38+03:00"
  },
  "https://dortkol.app/es/": {
-  "date": "2026-12-17",
-  "hash": "f2820c59e19074a2",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "52dfea3740d2660f",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/es/blog/": {
+  "date": "2026-12-20",
+  "hash": "48b0103c76803f6a",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/es/blog/cuatro-apps-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "9ef5db85f6ff083e",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/et/": {
   "date": "2026-12-17",
@@ -85,9 +125,19 @@
   "time": "2026-12-17T01:09:38+03:00"
  },
  "https://dortkol.app/fr/": {
-  "date": "2026-12-17",
-  "hash": "5f72a6267bb5430d",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "0bfea206134c5d02",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/fr/blog/": {
+  "date": "2026-12-20",
+  "hash": "935a85c3578fa67d",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/fr/blog/quatre-applis-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "6dee7c0429295c6d",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/he/": {
   "date": "2026-12-17",
@@ -110,19 +160,49 @@
   "time": "2026-12-17T01:09:38+03:00"
  },
  "https://dortkol.app/id/": {
-  "date": "2026-12-17",
-  "hash": "c93e71f16a43645b",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "2c5e1aac8f4f7781",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/id/blog/": {
+  "date": "2026-12-20",
+  "hash": "14de36e68267e143",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/id/blog/empat-aplikasi-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "3195588d6775ef1d",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/it/": {
-  "date": "2026-12-17",
-  "hash": "1264b165fadd1e60",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "d586fc51273c9458",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/it/blog/": {
+  "date": "2026-12-20",
+  "hash": "114a49a7eb9610cc",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/it/blog/quattro-app-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "e8f9e25acd909ed3",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/ja/": {
-  "date": "2026-12-17",
-  "hash": "688a874f4f8ee08f",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "e40aa2926ba9d088",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/ja/blog/": {
+  "date": "2026-12-20",
+  "hash": "1996e88d7c1f813c",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/ja/blog/yottsu-no-apuri-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "f252d73df471c4c5",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/kk/": {
   "date": "2026-12-17",
@@ -170,9 +250,19 @@
   "time": "2026-12-17T01:09:38+03:00"
  },
  "https://dortkol.app/pt/": {
-  "date": "2026-12-17",
-  "hash": "e3f6429d9eb3a2c3",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "b337f5ec6b18c968",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/pt/blog/": {
+  "date": "2026-12-20",
+  "hash": "bb3ddcb68bce054c",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/pt/blog/quatro-apps-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "4572b27498aa40e5",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/ro/": {
   "date": "2026-12-17",
@@ -180,9 +270,19 @@
   "time": "2026-12-17T01:09:38+03:00"
  },
  "https://dortkol.app/ru/": {
-  "date": "2026-12-17",
-  "hash": "a8b574b9a72c3da4",
-  "time": "2026-12-17T01:09:38+03:00"
+  "date": "2026-12-20",
+  "hash": "199cba99259e36cb",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/ru/blog/": {
+  "date": "2026-12-20",
+  "hash": "6e1b066d0795b9c8",
+  "time": "2026-12-20T23:01:12+03:00"
+ },
+ "https://dortkol.app/ru/blog/chetyre-prilozheniya-dortkol-apps/": {
+  "date": "2026-12-20",
+  "hash": "ec046ced5ecb8dd7",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/sk/": {
   "date": "2026-12-17",
@@ -236,13 +336,13 @@
  },
  "https://dortkol.app/tr/blog/": {
   "date": "2026-12-20",
-  "hash": "0fb07887e5ee8f79",
-  "time": "2026-12-20T22:49:34+03:00"
+  "hash": "8857a0ea6a2b9f67",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/tr/blog/dortkol-apps-dort-uygulama/": {
   "date": "2026-12-20",
-  "hash": "5367aec6e89c79c1",
-  "time": "2026-12-20T22:49:34+03:00"
+  "hash": "ed593264f897534c",
+  "time": "2026-12-20T23:01:12+03:00"
  },
  "https://dortkol.app/uk/": {
   "date": "2026-12-17",
