@@ -5,10 +5,13 @@
   content.json  snapshot of the app sites' own text (made by collect.py)
   sitebase.py   languages and the country routing tables (same as the app sites)
 
+Also builds the blog (blog.py, posts/) with sitemap.xml and robots.txt.
+
 Run: python3 build.py   (after collect.py when an app site's text or screens change)
 """
 import json, os
 from sitebase import LANGS, RTL, COUNTRY, TZ, DEFAULT, esc
+import blog
 
 hub = json.load(open("hub.json", encoding="utf-8"))
 content = json.load(open("content.json", encoding="utf-8"))
@@ -100,7 +103,7 @@ def page(lang):
 <nav class="global-nav" aria-label="{esc(ui["nav_label"])}">
   <div class="gn-inner">
     <a href="#top" class="gn-brand">{esc(brand)}</a>
-    {"".join(f'<a href="#{app["key"]}">{esc(app["name"])}</a>' for app in APPS)}
+    {"".join(f'<a href="#{app["key"]}">{esc(app["name"])}</a>' for app in APPS)}{f'<a href="blog/">{esc(blog.ui(lang)["blog"])}</a>' if lang in BLOG_LANGS else ""}
   </div>
 </nav>
 
@@ -158,7 +161,12 @@ def page(lang):
 """
 
 
+BLOG_LANGS = set()
+
+
 def main():
+    global BLOG_LANGS
+    BLOG_LANGS = blog.langs(LANGS)
     for lang in LANGS:
         out = "index.html" if lang == DEFAULT else f"{lang}/index.html"
         if lang != DEFAULT:
@@ -171,6 +179,12 @@ def main():
         js = js.replace("__TZ__", json.dumps(TZ, separators=(",", ":")))
         open(dst, "w", encoding="utf-8").write(js)
     print(f"built {len(built)} languages")
+    blog.build({
+        "brand": hub["brand"], "name": hub["brand"], "owner": hub["brand"], "site_url": SITE_URL,
+        "default": DEFAULT, "langs": LANGS, "rtl": RTL, "favicon": "assets/favicon.svg",
+        "cta": {l: hub["text"][l][0] for l in LANGS}, "cta_anchor": "apps",
+        "nav_label": {l: content["text"][l]["ui"]["nav_label"] for l in LANGS},
+    }, built)
 
 
 if __name__ == "__main__":

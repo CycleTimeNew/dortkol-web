@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /posts/
+
+Sitemap: https://dortkol.app/sitemap.xml

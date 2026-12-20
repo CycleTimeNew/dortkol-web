@@ -11,3 +11,9 @@ Uygulama siteleriyle aynı tasarım (DESIGN.md), aynı kaydırma hikâyesi ve ay
 
 ## Canlı adres
 https://dortkol.app (Vercel projesi `dortkol-web`, her push otomatik yayınlanır)
+
+## Blog
+- Yazılar `posts/<klasör>/<dil>.md` dosyalarındadır; her dil ayrı dosyadır. Bir yazı yalnızca dosyası olan dillerde yayımlanır.
+- Dosyanın başındaki bilgiler: `title`, `description`, `date` (YYYY-AA-GG), isteğe bağlı `updated`, `slug` (o dildeki adres; yoksa klasör adı) ve `draft: true` (yayımlanmaz). Tarihi ileride olan yazı, o tarihten sonraki ilk derlemede yayımlanır.
+- Bir dilde blog açmak için `posts/blog.json` içine o dilin başlığını ve açıklamasını ekle.
+- `python3 build.py` blog sayfalarını (`blog/`, `<dil>/blog/`), RSS (`feed.xml`), `sitemap.xml` ve `robots.txt` dosyalarını da üretir. `blog.py`, `blog.css` ve `blog.js` beş Dörtkol sitesinde aynıdır; birinde değiştirip diğerlerine kopyala.
