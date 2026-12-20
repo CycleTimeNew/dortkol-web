@@ -350,6 +350,7 @@ def main():
         "org_id": schema.ORG_ID, "graph_nodes": [schema.organization(), schema.person()],
         "cta": {l: hub["text"][l][0] for l in LANGS}, "cta_anchor": "apps",
         "nav_label": {l: content["text"][l]["ui"]["nav_label"] for l in LANGS},
+        "labels": {l: {"language": content["text"][l]["ui"]["language"], "rights": content["text"][l]["ui"]["rights"]} for l in LANGS},
     }, LANGS, sitemap_files=False)
     for u, _, _ in posts:  # blog pages get their lastmod the same way as every other page
         LASTMOD.stamp(u, open(u[len(SITE_URL) + 1:] + "index.html", encoding="utf-8").read())
