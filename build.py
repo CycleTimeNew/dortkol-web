@@ -22,8 +22,14 @@ W, H = 430, 860
 
 
 def url_for(lang, from_lang):
-    up = "" if from_lang == DEFAULT else "../"
-    return up + ("index.html" if lang == DEFAULT else f"{lang}/index.html")
+    """Directory URL of a language home, relative to the page that links to it.
+
+    English is / on the root page and ../ from a language directory. Other
+    languages keep the trailing slash (/tr/, ../tr/) so the href is never index.html.
+    """
+    if from_lang == DEFAULT:
+        return "/" if lang == DEFAULT else f"{lang}/"
+    return "../" if lang == DEFAULT else f"../{lang}/"
 
 
 def screen(app, lang):
