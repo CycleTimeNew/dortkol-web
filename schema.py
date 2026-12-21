@@ -2,16 +2,18 @@
 
 Follows the entity-graph rules of github.com/ookyet/web3-identity-seo:
   - one Person is the primary entity; the Organization is a thin brand shell
-    (name, url, logo, founder) and carries no sameAs or identifiers
+    (name, url, description, logo, founder) and carries no sameAs or identifiers
+    (tests/seo_check.py warns: those anchors belong on the Person)
   - one page entity per URL: CollectionPage on the hub pages, ProfilePage on /about/
   - ProfilePage.mainEntity is a typed, named node, not a bare @id
   - no FAQPage / HowTo (retired), no SearchAction (the site has no search page)
   - nothing that is not true or not on the page: no ratings, reviews, ENS or credentials
 """
-import json
+import json, struct
 
 hub = json.load(open("hub.json", encoding="utf-8"))
 facts = json.load(open("schema.json", encoding="utf-8"))
+APP_NAMES = ", ".join(a["name"] for a in json.load(open("content.json", encoding="utf-8"))["apps"])
 SITE = hub["site_url"].rstrip("/")
 BRAND = hub["brand"]
 P = facts["person"]
@@ -24,8 +26,27 @@ LOGO = f"{SITE}/assets/logo.png"
 OG = f"{SITE}/assets/og.png"
 
 
+def _png_size(path):
+    """Pixel size of a PNG, read from the IHDR, so the logo and share image stay honest."""
+    with open(path, "rb") as f:
+        head = f.read(24)
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        raise ValueError(f"{path} is not a PNG")
+    return struct.unpack(">II", head[16:24])
+
+
+LOGO_W, LOGO_H = _png_size("assets/logo.png")
+OG_W, OG_H = _png_size("assets/og.png")
+
+
+def brand_description(lang=None):
+    """The homepage sentence for this language: the hub line plus the real app names."""
+    text = hub["text"].get(lang) or hub["text"]["en"]
+    return f"{text[1]} {APP_NAMES}."
+
+
 def person_ref():
-    return {"@type": "Person", "@id": PERSON_ID, "name": P["name"]}
+    return {"@type": "Person", "@id": PERSON_ID, "name": P["name"], "url": ABOUT_URL}
 
 
 def person(description=None):
@@ -39,18 +60,20 @@ def person(description=None):
     return node
 
 
-def organization():
+def organization(lang="en"):
     return {
         "@type": "Organization", "@id": ORG_ID, "name": BRAND, "alternateName": "Dortkol Apps",
-        "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": LOGO, "width": 512, "height": 512},
+        "url": f"{SITE}/", "description": brand_description(lang),
+        "logo": {"@type": "ImageObject", "url": LOGO, "width": LOGO_W, "height": LOGO_H},
         "founder": person_ref(),
     }
 
 
-def website(langs):
+def website(langs, lang="en"):
     return {
         "@type": "WebSite", "@id": SITE_ID, "name": BRAND, "alternateName": "Dortkol Apps",
-        "url": f"{SITE}/", "inLanguage": list(langs), "publisher": {"@id": ORG_ID},
+        "url": f"{SITE}/", "description": brand_description(lang), "inLanguage": list(langs),
+        "publisher": {"@type": "Organization", "@id": ORG_ID, "name": BRAND},
     }
 
 
@@ -61,7 +84,8 @@ def app_node(app, lang, text, site_url, shot_url):
         "description": f'{text["lead"]} {text["about"]}', "url": site_url,
         "image": f'{SITE}/assets/apps/{app["key"]}/icon.png', "screenshot": shot_url,
         "applicationCategory": f["category"], "operatingSystem": f["os"],
-        "author": person_ref(), "publisher": {"@id": ORG_ID},
+        "author": person_ref(),
+        "publisher": {"@type": "Organization", "@id": ORG_ID, "name": BRAND},
     }
     if f["store_name"]:  # the App Store titles of the app (they differ by storefront)
         node["alternateName"] = f["store_name"]
@@ -81,11 +105,15 @@ def app_node(app, lang, text, site_url, shot_url):
 
 def hub_graph(lang, langs, canonical, title, description, apps_word, apps):
     """apps: list of (app, text, site_url, shot_url) in page order."""
+    # Each language home is the root of that language (the about pages treat it the same way),
+    # so the trail is a single crumb rather than a made-up parent.
     page = {
         "@type": "CollectionPage", "@id": f"{canonical}#webpage", "url": canonical, "name": title,
         "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE_ID},
-        "about": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
-        "primaryImageOfPage": {"@type": "ImageObject", "url": OG, "width": 1200, "height": 630},
+        "about": {"@id": ORG_ID}, "publisher": {"@type": "Organization", "@id": ORG_ID, "name": BRAND},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": OG, "width": OG_W, "height": OG_H},
+        "breadcrumb": {"@type": "BreadcrumbList", "@id": f"{canonical}#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": BRAND, "item": canonical}]},
         "mainEntity": {"@type": "ItemList", "@id": f"{canonical}#apps", "name": f"{BRAND} — {apps_word}"},
     }
     item_list = {
@@ -94,7 +122,7 @@ def hub_graph(lang, langs, canonical, title, description, apps_word, apps):
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": app_node(a, lang, t, u, s)}
                             for i, (a, t, u, s) in enumerate(apps)],
     }
-    return [organization(), website(langs), page, item_list, person()]
+    return [organization(lang), website(langs, lang), page, item_list, person()]
 
 
 def profile_graph(lang, langs, url, title, description, byline, created, modified):
@@ -102,13 +130,15 @@ def profile_graph(lang, langs, url, title, description, byline, created, modifie
         "@type": "ProfilePage", "@id": f"{url}#webpage", "url": url, "name": title,
         "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE_ID},
         "dateCreated": created, "dateModified": modified,
+        "publisher": {"@type": "Organization", "@id": ORG_ID, "name": BRAND},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": OG, "width": OG_W, "height": OG_H},
         "mainEntity": person_ref(),
         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": BRAND,
              "item": f"{SITE}/" if lang == "en" else f"{SITE}/{lang}/"},
             {"@type": "ListItem", "position": 2, "name": title, "item": url}]},
     }
-    return [organization(), website(langs), page, person(byline)]
+    return [organization(lang), website(langs, lang), page, person(byline)]
 
 
 def script(graph):
