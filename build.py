@@ -160,7 +160,8 @@ def about_page(lang):
   <p class="lead">{esc(A["lead"])}</p>
   <p class="about-body">{esc(A["body"])}</p>
   <p class="hub-links about-links"><a href="{sa[0]}" class="pill pill-sm" rel="me">{esc(A["appstore"])}</a>
-  <a href="{sa[1]}" class="pill pill-sm" rel="me">{esc(A["github"])}</a></p>
+  <a href="{sa[1]}" class="pill pill-sm" rel="me">{esc(A["github"])}</a>
+  <a href="{sa[2]}" class="pill pill-sm" rel="me">Instagram</a></p>
   </div>
 </section>
 <section class="tile tile-parchment" id="apps">
