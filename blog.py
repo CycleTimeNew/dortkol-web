@@ -82,6 +82,8 @@ MONTHS = {
            "September", "October", "November", "December"],
     "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
            "Eylül", "Ekim", "Kasım", "Aralık"],
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+           "September", "Oktober", "November", "Dezember"],
 }
 
 
@@ -101,6 +103,8 @@ def nice_date(d, lang):
     m = MONTHS.get(lang)
     if lang == "en":
         return f"{m[d.month - 1]} {d.day}, {d.year}"
+    if lang == "de" and m:
+        return f"{d.day}. {m[d.month - 1]} {d.year}"
     if m:
         return f"{d.day} {m[d.month - 1]} {d.year}"
     return d.isoformat()
