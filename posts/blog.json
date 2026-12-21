@@ -6,5 +6,9 @@
   "en": {
     "title": "Dörtkol Apps Blog",
     "description": "News and articles about FoodScore AI, Lora AI, Vakit and Fırsat Bul."
+  },
+  "de": {
+    "title": "Blog der Dörtkol Apps",
+    "description": "Neuigkeiten und Artikel zu FoodScore AI, Lora AI, Vakit und Fırsat Bul."
   }
 }
