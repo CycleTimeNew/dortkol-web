@@ -244,6 +244,70 @@ def check_jsonld(url, h, F, facts):
     return data
 
 
+# vercel.json, compiled by @vercel/routing-utils: /index.html -> / and
+# /:path+/index.html -> /:path+/ (308). Destinations are not sources, so a second hop does not match.
+INDEX_HTML_ROOT = re.compile(r"^/index\.html$")
+INDEX_HTML_NESTED = re.compile(r"^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/index\.html$")
+CRAWLERS = ("Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "YandexBot", "Baiduspider",
+            "Slurp", "facebookexternalhit", "Twitterbot", "LinkedInBot")
+
+
+def index_html_redirect(path):
+    if INDEX_HTML_ROOT.match(path):
+        return "/"
+    m = INDEX_HTML_NESTED.match(path)
+    return f"/{m.group(1)}/" if m else None
+
+
+def check_index_html_policy():
+    """index.html must not be a crawlable URL: no links to it, and vercel.json 308s it to the directory."""
+    cfg_path = os.path.join(ROOT, "vercel.json")
+    try:
+        cfg = json.load(open(cfg_path, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        add("ERROR", "vercel.json", "index-html-redirect", f"vercel.json is missing or invalid: {e}")
+        cfg = {}
+    rules = [(r.get("source"), r.get("destination"), r.get("permanent")) for r in cfg.get("redirects") or []]
+    for rule in (("/index.html", "/", True), ("/:path+/index.html", "/:path+/", True)):
+        if rule not in rules:
+            add("ERROR", "vercel.json", "index-html-redirect", f"missing permanent redirect {rule[0]} -> {rule[1]}")
+    if cfg.get("cleanUrls") is True:
+        add("ERROR", "vercel.json", "index-html-redirect",
+            "cleanUrls sends /path/index.html to /path (no trailing slash), not the canonical directory URL")
+    if cfg.get("trailingSlash") is False:
+        add("ERROR", "vercel.json", "index-html-redirect",
+            "trailingSlash false 308s the directory destination on to the slash-less URL")
+    cases = {
+        "/index.html": "/",
+        "/tr/index.html": "/tr/",
+        "/tr/blog/index.html": "/tr/blog/",
+        "/blog/four-apps-dortkol-apps/index.html": "/blog/four-apps-dortkol-apps/",
+        "/zh-Hans/index.html": "/zh-Hans/",
+        "/": None,
+        "/tr/": None,
+        "/blog/": None,
+    }
+    for src, want in cases.items():
+        got = index_html_redirect(src)
+        if got != want:
+            add("ERROR", "vercel.json", "index-html-redirect", f"{src} redirects to {got}, want {want}")
+        elif got is not None and index_html_redirect(got) is not None:
+            add("ERROR", "vercel.json", "index-html-redirect", f"{src} -> {got} redirects again (loop)")
+
+    for rel in ("middleware.js", "partials/middleware.js", "lang.js", "partials/lang.js"):
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        low = text.lower()
+        for name in CRAWLERS:
+            if name.lower() not in low:
+                add("ERROR", rel, "crawler-bypass", f"does not bypass {name}")
+        if re.search(r"""["'][^"']*index\.html""", text):
+            add("ERROR", rel, "index-html-link", "still navigates to index.html")
+        gate = max(low.find("user-agent"), low.find("useragent"))
+        hop = text.find("Response.redirect" if rel.endswith("middleware.js") else "location.replace")
+        if gate == -1 or hop == -1 or gate > hop:
+            add("ERROR", rel, "crawler-bypass", "user-agent check must run before the redirect")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
@@ -269,6 +333,8 @@ def main():
         lm = re.search(r"<lastmod>([^<]+)</lastmod>", blk)
         entries[loc] = {"alts": dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', blk)),
                         "lastmod": lm.group(1) if lm else None}
+        if "index.html" in loc or any("index.html" in href for href in entries[loc]["alts"].values()):
+            add("ERROR", loc, "index-html-link", "sitemap URL contains index.html")
         # "Future" = later than today anywhere on Earth (UTC+14): build dates are Istanbul dates.
         if lm and lm.group(1) > (datetime.now(timezone.utc) + timedelta(hours=14)).date().isoformat():
             add("ERROR", loc, "sitemap-lastmod", f"lastmod {lm.group(1)} is in the future")
@@ -286,6 +352,7 @@ def main():
                 u = SITE + "/" + ("" if rel == "." else rel + "/")
                 if u not in entries:
                     add("ERROR", u, "sitemap-missing", "built page is not in sitemap.xml")
+        check_index_html_policy()
 
     pages, titles = {}, {}
     for loc, e in entries.items():
@@ -294,6 +361,8 @@ def main():
             add("ERROR", loc, "status", f"sitemap URL returns {st}")
             continue
         pages[loc] = h
+        if "index.html" in h:
+            add("ERROR", loc, "index-html-link", "page links to index.html")
         canon = re.findall(r'<link rel="canonical" href="([^"]+)"', h)
         if canon != [loc]:
             add("ERROR", loc, "canonical", f"canonical {canon} should be exactly [{loc}]")

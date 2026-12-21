@@ -8,6 +8,9 @@
   var BUILT = __LANGS__;
   var COUNTRY = __COUNTRY__;   // country code -> languages spoken there (first is the default)
   var TZ = __TZ__;             // IANA time zone -> country code
+  // Same crawlers as partials/middleware.js. Rendering would otherwise navigate away from the English root.
+  var CRAWLER = /googlebot|google-inspectiontool|storebot-google|googleother|adsbot-google|mediapartners-google|bingbot|msnbot|adidxbot|bingpreview|applebot|duckduckbot|yandexbot|yandeximages|baiduspider|slurp|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|pinterestbot|redditbot|slackbot|telegrambot|discordbot|ia_archiver|archive\.org_bot|semrushbot|ahrefsbot|petalbot|amazonbot|bytespider|sogou|seznambot|qwantify|yeti\//i;
+  if (CRAWLER.test(navigator.userAgent || "")) return;
 
   function norm(tag) {
     tag = String(tag || "").replace("_", "-");
@@ -42,5 +45,5 @@
     if (!pick && ok(spoken[0])) pick = spoken[0];
     for (var j = 0; j < browser.length && !pick; j++) if (ok(browser[j])) pick = browser[j];
   }
-  if (pick && pick !== "en") location.replace(pick + "/index.html" + location.hash);
+  if (pick && pick !== "en") location.replace("/" + pick + "/" + location.hash);
 })();
