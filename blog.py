@@ -21,7 +21,7 @@ whole site. A post dated in the future is published by the first build on or
 after its date. This file is the same in every Dörtkol site: change it in one
 and copy it to the others.
 """
-import datetime, html, json, os, re, shutil
+import datetime, html, json, os, re, shutil, struct
 
 POSTS = "posts"
 
@@ -318,7 +318,7 @@ def shell(cfg, lang, depth, title, description, canonical, alternates, crumbs, b
 <link rel="stylesheet" href="{up}styles.css">
 <link rel="stylesheet" href="{up}blog.css">
 <link rel="icon" href="{up}{cfg["favicon"]}">
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head>
 <body class="blog-page">
 <nav class="global-nav" aria-label="{esc(cfg["nav_label"].get(lang) or cfg["nav_label"]["en"])}">
@@ -381,14 +381,113 @@ def org_id(cfg):
     return cfg.get("org_id") or f'{cfg["site_url"]}/#org'
 
 
-def org_nodes(cfg):
-    """The publisher nodes every blog page carries (a site can pass its own in cfg["graph_nodes"])."""
+def org_nodes(cfg, lang=None):
+    """The publisher nodes every blog page carries.
+
+    A site can pass graph_for(lang) (fresh nodes per language) or a static graph_nodes list.
+    """
+    if cfg.get("graph_for"):
+        return list(cfg["graph_for"](lang))
     if cfg.get("graph_nodes"):
         return list(cfg["graph_nodes"])
     o = {"@type": "Organization", "@id": org_id(cfg), "name": cfg["owner"], "url": f'{cfg["site_url"]}/'}
     if cfg.get("logo"):
         o["logo"] = abs_url(cfg, cfg["logo"])
     return [o]
+
+
+def iso_date(cfg, d):
+    """ISO 8601. A timezone stamps the calendar date at midnight in the site's zone;
+    the posts themselves record a date, not a clock time."""
+    tz = cfg.get("timezone")
+    return f"{d.isoformat()}T00:00:00{tz}" if tz else d.isoformat()
+
+
+def author_node(cfg):
+    author = cfg.get("author")
+    if isinstance(author, dict) and author.get("name"):
+        return author
+    return {"@id": org_id(cfg)}
+
+
+def publisher_node(cfg, lang):
+    org = next((n for n in org_nodes(cfg, lang) if n.get("@type") == "Organization"), None)
+    if not org:
+        return {"@id": org_id(cfg)}
+    node = {"@type": "Organization", "@id": org.get("@id", org_id(cfg)), "name": org.get("name") or cfg.get("owner")}
+    if org.get("url"):
+        node["url"] = org["url"]
+    if org.get("logo"):
+        node["logo"] = org["logo"]
+    return node
+
+
+def png_size(path):
+    """Pixel size from a PNG IHDR, or None if the file is not a PNG."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+    except OSError:
+        return None
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        return None
+    return struct.unpack(">II", head[16:24])
+
+
+def image_object(cfg, path, width=None, height=None):
+    image = {"@type": "ImageObject", "url": abs_url(cfg, path)}
+    size = png_size(path) if path else None
+    if size:
+        image["width"], image["height"] = size
+    elif width and height:
+        image["width"], image["height"] = int(width), int(height)
+    return image
+
+
+def page_image(cfg):
+    if not cfg.get("og_image"):
+        return None
+    return image_object(cfg, cfg["og_image"], cfg.get("og_width"), cfg.get("og_height"))
+
+
+def post_image(cfg, post):
+    """The post cover when that file exists; otherwise the site share image."""
+    if post.get("image"):
+        return image_object(cfg, post["image"])
+    return page_image(cfg)
+
+
+def posting(cfg, lang, post, canonical, on_page):
+    """BlogPosting with the fields this post actually has. mainEntityOfPage only on the post
+    page itself: pointing at a webpage @id that is not in this document is a dangling reference."""
+    node = {
+        "@type": "BlogPosting", "@id": f"{canonical}#post", "headline": post["title"], "name": post["title"],
+        "description": post["description"], "url": canonical,
+        "datePublished": iso_date(cfg, post["date"]), "dateModified": iso_date(cfg, post["updated"]),
+        "inLanguage": lang, "author": author_node(cfg), "publisher": publisher_node(cfg, lang),
+    }
+    if on_page:
+        node["mainEntityOfPage"] = {"@type": "WebPage", "@id": f"{canonical}#webpage"}
+    if post.get("body"):
+        node["wordCount"] = len(plain(post["body"]).split())
+    image = post_image(cfg, post)
+    if image:
+        node["image"] = image
+    if post.get("section"):
+        node["articleSection"] = post["section"]
+    keywords = post.get("keywords") or []
+    if isinstance(keywords, str):
+        keywords = [p.strip() for p in keywords.split(",") if p.strip()]
+    if keywords:
+        node["keywords"] = keywords
+    return node
+
+
+def site_ref(cfg, lang):
+    site_id = cfg.get("site_id")
+    if site_id and any(n.get("@id") == site_id for n in org_nodes(cfg, lang)):
+        return {"@id": site_id}
+    return None
 
 
 def crumbs_ld(items, id_):
@@ -410,17 +509,28 @@ def index_page(cfg, blog, lang):
         for p in posts)
     body = (f'<header class="blog-head"><h1>{esc(info["title"])}</h1><p class="blog-lead">{esc(info["description"])}</p></header>'
             f'<ol class="post-list">{rows}</ol>')
+    page = {
+        "@type": "CollectionPage", "@id": f"{canonical}#webpage", "url": canonical, "name": info["title"],
+        "description": info["description"], "inLanguage": lang, "publisher": publisher_node(cfg, lang),
+        "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
+        "mainEntity": {"@type": "ItemList", "@id": f"{canonical}#posts", "name": info["title"]},
+    }
+    part = site_ref(cfg, lang)
+    if part:
+        page["isPartOf"] = part
+    image = page_image(cfg)
+    if image:
+        page["primaryImageOfPage"] = image
+    item_list = {
+        "@type": "ItemList", "@id": f"{canonical}#posts", "name": info["title"],
+        "numberOfItems": len(posts), "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1,
+             "item": posting(cfg, lang, p, f"{canonical}{p['path']}/", False)}
+            for i, p in enumerate(posts)],
+    }
     ld = [
-        {"@type": "CollectionPage", "@id": f"{canonical}#webpage", "url": canonical, "name": info["title"],
-         "description": info["description"], "inLanguage": lang, "publisher": {"@id": org_id(cfg)},
-         "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
-         "mainEntity": {"@type": "Blog", "@id": f"{canonical}#blog", "name": info["title"],
-                        "description": info["description"], "url": canonical, "inLanguage": lang,
-                        "publisher": {"@id": org_id(cfg)},
-                        "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "name": p["title"],
-                                      "url": f"{canonical}{p['path']}/", "datePublished": p["date"].isoformat()}
-                                     for p in posts]}},
-        *org_nodes(cfg),
+        page, item_list, *org_nodes(cfg, lang),
         crumbs_ld([(cfg["name"], home_url), (u["blog"], canonical)], f"{canonical}#breadcrumb"),
     ]
     up = "../" * depth
@@ -468,28 +578,20 @@ def post_page(cfg, blog, post):
             f'<div class="prose">{markdown(live_links(post["body"], blog[lang]["posts"]))}</div></article>'
             f'<div class="post-cta">{icon}<p><strong>{esc(cfg["name"])}</strong></p>'
             f'<a class="pill" href="{home}#{cfg["cta_anchor"]}">{esc(cta)}</a></div>{more}')
-    words = len(plain(post["body"]).split())
-    article = {
-        "@type": "BlogPosting", "@id": f"{canonical}#post", "headline": post["title"], "name": post["title"],
-        "description": post["description"], "url": canonical, "mainEntityOfPage": {"@id": f"{canonical}#webpage"},
-        "datePublished": post["date"].isoformat(), "dateModified": post["updated"].isoformat(),
-        "inLanguage": lang, "wordCount": words, "author": cfg.get("author") or {"@id": org_id(cfg)},
-        "publisher": {"@id": org_id(cfg)},
-    }
-    if post["image"]:
-        article["image"] = {"@type": "ImageObject", "url": abs_url(cfg, post["image"]), "width": 1200, "height": 630}
-    elif cfg.get("og_image"):
-        article["image"] = abs_url(cfg, cfg["og_image"])
-    if post["section"]:
-        article["articleSection"] = post["section"]
-    if post["keywords"]:
-        article["keywords"] = ", ".join(post["keywords"])
+    article = posting(cfg, lang, post, canonical, True)
     webpage = {"@type": "WebPage", "@id": f"{canonical}#webpage", "url": canonical, "name": post["title"],
                "description": post["description"], "inLanguage": lang,
+               "publisher": publisher_node(cfg, lang),
                "breadcrumb": {"@id": f"{canonical}#breadcrumb"}, "mainEntity": article}
-    ld = [webpage, *org_nodes(cfg), crumbs_ld([(cfg["name"], abs_url(cfg, base(cfg, lang))),
-                                               (u["blog"], blog_url), (post["title"], canonical)],
-                                              f"{canonical}#breadcrumb")]
+    part = site_ref(cfg, lang)
+    if part:
+        webpage["isPartOf"] = part
+    image = post_image(cfg, post)
+    if image:
+        webpage["primaryImageOfPage"] = image
+    ld = [webpage, *org_nodes(cfg, lang), crumbs_ld([(cfg["name"], abs_url(cfg, base(cfg, lang))),
+                                                     (u["blog"], blog_url), (post["title"], canonical)],
+                                                    f"{canonical}#breadcrumb")]
     options = [(l, up + f"{base(cfg, l)}blog/{same[l]['path']}/") for l in cfg["langs"] if l in same]
     return shell(cfg, lang, depth, f'{post["title"]} — {cfg["name"]}', post["description"], canonical,
                  alternates_for(cfg, hrefs), [(cfg["name"], home), (u["blog"], "../"), (post["title"], None)],
@@ -544,7 +646,8 @@ def write(path, text):
 def build(cfg, home_langs, sitemap_files=True):
     """cfg: brand, name, owner, site_url, default, langs, rtl, icon, logo, favicon, og_image,
     cta {lang: label}, cta_anchor, nav_label {lang: label}; optional hreflang (function),
-    og_locale {lang: xx_XX}, org_id, graph_nodes, author. home_langs: languages with a home page.
+    og_locale {lang: xx_XX}, org_id, graph_nodes or graph_for(lang), author,
+    site_id, og_width, og_height, timezone. home_langs: languages with a home page.
     With sitemap_files=False the site writes its own sitemap.xml and robots.txt and adds the
     blog pages it gets back: [(url, lastmod date, [(hreflang, url)])]."""
     cfg = dict(cfg, site_url=cfg["site_url"].rstrip("/"))

@@ -354,7 +354,11 @@ def main():
         "brand": hub["brand"], "name": hub["brand"], "owner": hub["brand"], "site_url": SITE_URL,
         "default": DEFAULT, "langs": LANGS, "rtl": RTL, "favicon": "assets/favicon.svg",
         "og_image": "assets/og.png", "hreflang": hl, "og_locale": OG_LOCALE,
-        "org_id": schema.ORG_ID, "graph_nodes": [schema.organization(), schema.person()],
+        "org_id": schema.ORG_ID, "site_id": schema.SITE_ID,
+        "graph_for": lambda lang: [schema.organization(lang), schema.website(LANGS, lang), schema.person()],
+        "author": schema.person_ref(),
+        "og_width": schema.OG_W, "og_height": schema.OG_H,
+        "timezone": "+03:00",  # Europe/Istanbul; a post records a date, stamped at midnight
         "cta": {l: hub["text"][l][0] for l in LANGS}, "cta_anchor": "apps",
         "nav_label": {l: content["text"][l]["ui"]["nav_label"] for l in LANGS},
         "labels": {l: {"language": content["text"][l]["ui"]["language"], "rights": content["text"][l]["ui"]["rights"]} for l in LANGS},
