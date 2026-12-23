@@ -21,7 +21,7 @@ whole site. A post dated in the future is published by the first build on or
 after its date. This file is the same in every Dörtkol site: change it in one
 and copy it to the others.
 """
-import datetime, html, json, os, re, shutil
+import datetime, html, json, os, re, shutil, struct
 
 POSTS = "posts"
 
@@ -205,6 +205,8 @@ def front(path):
     meta["slug_url"] = meta.pop("slug", "")
     if meta["slug_url"] and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", meta["slug_url"]):
         raise ValueError(f"{path}: slug may use only a-z, 0-9 and -")
+    meta["keywords"] = [k.strip() for k in meta.get("keywords", "").split(",") if k.strip()]
+    meta["section"] = meta.get("section", "")
     meta["body"] = m.group(2).strip()
     return meta
 
@@ -236,6 +238,8 @@ def load(langs):
                     continue
                 post["slug"], post["lang"] = slug, lang  # slug: the folder, same in every language
                 post["path"] = post.get("slug_url") or slug   # address in this language
+                cover = f"assets/blog/{slug}-{lang}.png"   # made by make_blog_images.py, if at all
+                post["image"] = cover if os.path.isfile(cover) else ""
                 posts.append(post)
             paths = [p["path"] for p in posts]
             if len(paths) != len(set(paths)):
@@ -274,7 +278,7 @@ def abs_url(cfg, path):
     return f'{cfg["site_url"]}/{path}'
 
 
-def shell(cfg, lang, depth, title, description, canonical, alternates, crumbs, body, ld, options, feed, kind):
+def shell(cfg, lang, depth, title, description, canonical, alternates, crumbs, body, ld, options, feed, kind, image=""):
     """The page around a blog index or post. depth = folders below the site root."""
     up = "../" * depth
     u = ui(lang, cfg)
@@ -307,7 +311,7 @@ def shell(cfg, lang, depth, title, description, canonical, alternates, crumbs, b
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="{og_locale(cfg, lang)}">
-{f'<meta property="og:image" content="{abs_url(cfg, cfg["og_image"])}">' + chr(10) if cfg.get("og_image") else ""}<link rel="alternate" type="application/rss+xml" title="{esc(cfg["brand"])} {esc(u["blog"])}" href="{feed}">
+{og_image_tags(cfg, image)}<link rel="alternate" type="application/rss+xml" title="{esc(cfg["brand"])} {esc(u["blog"])}" href="{feed}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -320,7 +324,7 @@ def shell(cfg, lang, depth, title, description, canonical, alternates, crumbs, b
 <nav class="global-nav" aria-label="{esc(cfg["nav_label"].get(lang) or cfg["nav_label"]["en"])}">
   <div class="gn-inner">
     <a href="{home}" class="gn-brand">{esc(cfg["brand"])}</a>
-    <a href="{blog_home}">{esc(u["blog"])}</a>
+    <a href="{blog_home}" class="gn-blog">{esc(u["blog"])}</a>
   </div>
 </nav>
 
@@ -339,7 +343,7 @@ def shell(cfg, lang, depth, title, description, canonical, alternates, crumbs, b
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-bottom">
-      <p class="copyright">Copyright © <span id="year"></span> {esc(cfg["owner"])}. {esc(u["rights"])}{author_html(cfg, up)}</p>
+      <p class="copyright">Copyright © <span id="year"></span> {esc(cfg["owner"])}. {esc(u["rights"])}</p>
       {lang_menu}
     </div>
   </div>
@@ -348,6 +352,14 @@ def shell(cfg, lang, depth, title, description, canonical, alternates, crumbs, b
 </body>
 </html>
 """
+
+
+def og_image_tags(cfg, image):
+    if image:
+        return (f'<meta property="og:image" content="{abs_url(cfg, image)}">\n'
+                '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                '<meta name="twitter:card" content="summary_large_image">\n')
+    return f'<meta property="og:image" content="{abs_url(cfg, cfg["og_image"])}">\n' if cfg.get("og_image") else ""
 
 
 def og_locale(cfg, lang):
@@ -384,15 +396,6 @@ def org_nodes(cfg, lang=None):
     return [o]
 
 
-def author_html(cfg, up):
-    """Visible byline. The author is marked up only when the name is also on the page."""
-    author = cfg.get("author") or {}
-    path = cfg.get("author_path")
-    if not author.get("name") or not path:
-        return ""
-    return f' · <a href="{up}{path}" rel="author">{esc(author["name"])}</a>'
-
-
 def iso_date(cfg, d):
     """ISO 8601. A timezone stamps the calendar date at midnight in the site's zone;
     the posts themselves record a date, not a clock time."""
@@ -419,14 +422,39 @@ def publisher_node(cfg, lang):
     return node
 
 
+def png_size(path):
+    """Pixel size from a PNG IHDR, or None if the file is not a PNG."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+    except OSError:
+        return None
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        return None
+    return struct.unpack(">II", head[16:24])
+
+
+def image_object(cfg, path, width=None, height=None):
+    image = {"@type": "ImageObject", "url": abs_url(cfg, path)}
+    size = png_size(path) if path else None
+    if size:
+        image["width"], image["height"] = size
+    elif width and height:
+        image["width"], image["height"] = int(width), int(height)
+    return image
+
+
 def page_image(cfg):
     if not cfg.get("og_image"):
         return None
-    image = {"@type": "ImageObject", "url": abs_url(cfg, cfg["og_image"])}
-    if cfg.get("og_width") and cfg.get("og_height"):
-        image["width"] = int(cfg["og_width"])
-        image["height"] = int(cfg["og_height"])
-    return image
+    return image_object(cfg, cfg["og_image"], cfg.get("og_width"), cfg.get("og_height"))
+
+
+def post_image(cfg, post):
+    """The post cover when that file exists; otherwise the site share image."""
+    if post.get("image"):
+        return image_object(cfg, post["image"])
+    return page_image(cfg)
 
 
 def posting(cfg, lang, post, canonical, on_page):
@@ -442,15 +470,16 @@ def posting(cfg, lang, post, canonical, on_page):
         node["mainEntityOfPage"] = {"@type": "WebPage", "@id": f"{canonical}#webpage"}
     if post.get("body"):
         node["wordCount"] = len(plain(post["body"]).split())
-    image = page_image(cfg)
+    image = post_image(cfg, post)
     if image:
-        node["image"] = [image]
+        node["image"] = image
     if post.get("section"):
         node["articleSection"] = post["section"]
-    if post.get("keywords"):
-        parts = [p.strip() for p in str(post["keywords"]).split(",") if p.strip()]
-        if parts:
-            node["keywords"] = parts
+    keywords = post.get("keywords") or []
+    if isinstance(keywords, str):
+        keywords = [p.strip() for p in keywords.split(",") if p.strip()]
+    if keywords:
+        node["keywords"] = keywords
     return node
 
 
@@ -511,6 +540,13 @@ def index_page(cfg, blog, lang):
                  body, ld, options, "feed.xml", "website")
 
 
+def live_links(body, posts):
+    """A link to a sibling post that is not published (a draft, a future date) becomes plain text until it is."""
+    live = {p["path"] for p in posts}
+    return re.sub(r"\[([^\]]+)\]\(\.\./([a-z0-9-]+)/?\)",
+                  lambda m: m.group(0) if m.group(2) in live else m.group(1), body)
+
+
 def post_page(cfg, blog, post):
     lang, slug = post["lang"], post["slug"]
     u = ui(lang, cfg)
@@ -521,13 +557,17 @@ def post_page(cfg, blog, post):
     same = {l: next((p for p in blog[l]["posts"] if p["slug"] == slug), None) for l in blog}
     same = {l: p for l, p in same.items() if p}
     hrefs = {l: abs_url(cfg, f"{base(cfg, l)}blog/{p['path']}/") for l, p in same.items()}
-    others = [p for p in blog[lang]["posts"] if p["slug"] != slug][:3]
+    rest = [p for p in blog[lang]["posts"] if p["slug"] != slug]
+    others = ([p for p in rest if post["section"] and p["section"] == post["section"]]
+              + [p for p in rest if not (post["section"] and p["section"] == post["section"])])[:4]
     more = ""
     if others:
         more = (f'<aside class="more-posts"><h2>{esc(u["more"])}</h2><ul>' + "".join(
             f'<li><a href="../{p["path"]}/">{esc(p["title"])}</a><time datetime="{p["date"].isoformat()}">{nice_date(p["date"], lang)}</time></li>'
             for p in others) + "</ul></aside>")
     when = f'<time datetime="{post["date"].isoformat()}">{nice_date(post["date"], lang)}</time>'
+    if post["section"]:
+        when = f'<span class="post-section">{esc(post["section"])}</span> · ' + when
     if post["updated"] > post["date"]:
         when += f' · {esc(u["updated"])}: <time datetime="{post["updated"].isoformat()}">{nice_date(post["updated"], lang)}</time>'
     cta = cfg["cta"].get(lang) or cfg["cta"].get("en")
@@ -535,7 +575,7 @@ def post_page(cfg, blog, post):
     icon = f'<img src="{up}{cfg["icon"]}" width="56" height="56" alt="">' if cfg.get("icon") else ""
     body = (f'<article class="post"><header class="post-head"><p class="post-date">{when}</p>'
             f'<h1>{esc(post["title"])}</h1><p class="post-lead">{esc(post["description"])}</p></header>'
-            f'<div class="prose">{markdown(post["body"])}</div></article>'
+            f'<div class="prose">{markdown(live_links(post["body"], blog[lang]["posts"]))}</div></article>'
             f'<div class="post-cta">{icon}<p><strong>{esc(cfg["name"])}</strong></p>'
             f'<a class="pill" href="{home}#{cfg["cta_anchor"]}">{esc(cta)}</a></div>{more}')
     article = posting(cfg, lang, post, canonical, True)
@@ -546,7 +586,7 @@ def post_page(cfg, blog, post):
     part = site_ref(cfg, lang)
     if part:
         webpage["isPartOf"] = part
-    image = page_image(cfg)
+    image = post_image(cfg, post)
     if image:
         webpage["primaryImageOfPage"] = image
     ld = [webpage, *org_nodes(cfg, lang), crumbs_ld([(cfg["name"], abs_url(cfg, base(cfg, lang))),
@@ -555,7 +595,7 @@ def post_page(cfg, blog, post):
     options = [(l, up + f"{base(cfg, l)}blog/{same[l]['path']}/") for l in cfg["langs"] if l in same]
     return shell(cfg, lang, depth, f'{post["title"]} — {cfg["name"]}', post["description"], canonical,
                  alternates_for(cfg, hrefs), [(cfg["name"], home), (u["blog"], "../"), (post["title"], None)],
-                 body, ld, options, "../feed.xml", "article")
+                 body, ld, options, "../feed.xml", "article", post["image"])
 
 
 def feed(cfg, blog, lang):
@@ -606,7 +646,7 @@ def write(path, text):
 def build(cfg, home_langs, sitemap_files=True):
     """cfg: brand, name, owner, site_url, default, langs, rtl, icon, logo, favicon, og_image,
     cta {lang: label}, cta_anchor, nav_label {lang: label}; optional hreflang (function),
-    og_locale {lang: xx_XX}, org_id, graph_nodes or graph_for(lang), author, author_path,
+    og_locale {lang: xx_XX}, org_id, graph_nodes or graph_for(lang), author,
     site_id, og_width, og_height, timezone. home_langs: languages with a home page.
     With sitemap_files=False the site writes its own sitemap.xml and robots.txt and adds the
     blog pages it gets back: [(url, lastmod date, [(hreflang, url)])]."""
