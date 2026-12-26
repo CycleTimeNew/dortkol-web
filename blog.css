@@ -16,13 +16,23 @@
 .post-list li { border-bottom: 1px solid var(--hairline); }
 .post-row { display: block; padding: 28px 0; color: var(--ink); }
 .post-row time { font-size: 14px; letter-spacing: -0.224px; color: var(--ink-48); }
+.post-row .post-section { display: inline-block; margin-left: 10px; font-size: 14px; }
 .post-row h2 { font-size: 28px; font-weight: 600; line-height: 1.14; letter-spacing: 0.196px; margin: 6px 0 8px; }
 .post-row p { color: var(--ink-80); }
 .post-row:hover h2 { color: var(--primary); }
+.country-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin: 36px 0 0; }
+.country-nav-label { margin: 0; font-size: 14px; letter-spacing: -0.224px; color: var(--ink-48); }
+.country-nav a { color: var(--primary); font-weight: 600; }
+.country-nav a:hover { text-decoration: underline; }
+.post-group-title { font-size: 21px; font-weight: 600; letter-spacing: 0.231px; margin: 48px 0 0; }
+.post-group-title a { color: inherit; }
+.post-group-title a:hover { color: var(--primary); }
+.post-group-title + .post-list { margin-top: 16px; }
 
 /* Post */
 .post-date { font-size: 14px; letter-spacing: -0.224px; color: var(--ink-48); margin-bottom: 12px; }
 .post-section { color: var(--primary); font-weight: 600; }
+a.post-section:hover { text-decoration: underline; }
 .post-head h1 { font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.28px; }
 .post-lead { font-size: 24px; font-weight: 300; line-height: 1.5; color: var(--ink-80); margin-top: 20px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline); }
 .prose { font-size: 19px; line-height: 1.58; letter-spacing: -0.2px; margin-top: 36px; }

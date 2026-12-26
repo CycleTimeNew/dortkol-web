@@ -25,6 +25,7 @@ https://dortkol.app (Vercel projesi `dortkol-web`, her push otomatik yayınlanı
 
 ## Blog
 - Yazılar `posts/<klasör>/<dil>.md` dosyalarındadır; her dil ayrı dosyadır. Bir yazı yalnızca dosyası olan dillerde yayımlanır.
-- Dosyanın başındaki bilgiler: `title`, `description`, `date` (YYYY-AA-GG), isteğe bağlı `updated`, `slug` (o dildeki adres; yoksa klasör adı) ve `draft: true` (yayımlanmaz). Tarihi ileride olan yazı, o tarihten sonraki ilk derlemede yayımlanır.
+- Dosyanın başındaki bilgiler: `title`, `description`, `date` (YYYY-AA-GG), isteğe bağlı `updated`, `slug` (o dildeki adres; yoksa klasör adı), `keywords`, `section`, `country` (`US`, `DE`, `CH`, `GB`, `CA`) ve `draft: true` (yayımlanmaz). Tarihi ileride olan yazı, o tarihten sonraki ilk derlemede yayımlanır.
+- `country` dolu yazılar kendi klasöründe durur; ABD/BK/Kanada (İngilizce) ve Almanya/İsviçre (Almanca) birbirinin hreflang karşılığı olmaz. Ülke dizinleri: `/blog/united-states/`, `/blog/united-kingdom/`, `/blog/canada/`, `/de/blog/deutschland/`, `/de/blog/schweiz/`.
 - Bir dilde blog açmak için `posts/blog.json` içine o dilin başlığını ve açıklamasını ekle.
 - `python3 build.py` blog sayfalarını (`blog/`, `<dil>/blog/`) ve RSS (`feed.xml`) dosyalarını da üretir; blog adresleri sitenin kendi `sitemap.xml` dosyasına eklenir. `blog.py`, `blog.css` ve `blog.js` beş Dörtkol sitesinde aynıdır; birinde değiştirip diğerlerine kopyala.

@@ -10,6 +10,9 @@
                              updated: 2026-12-21   (optional)
                              slug: address-in-this-language   (optional; default: folder name)
                              draft: true           (optional; not published)
+                             keywords: a, b, c     (optional, comma list -> BlogPosting.keywords)
+                             section: United States (optional -> visible badge, articleSection)
+                             country: US           (optional; US, DE, CH, GB or CA -> country hub)
                              ---
                            then the text in Markdown (## and ### headings,
                            paragraphs, - and 1. lists, > quotes, **bold**,
@@ -91,12 +94,55 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+# Country hubs sit under blog/ (English) or de/blog/. Each hub lists only that country's posts.
+# US, GB and CA posts are English; DE and CH posts are German. They are different articles,
+# so they live in separate folders and are never hreflang alternates of each other.
+COUNTRY_HUBS = {
+    "US": {"lang": "en", "slug": "united-states", "name": "United States",
+           "title": "United States",
+           "description": "Guides for shoppers, commuters and buyers in the United States: Nutrition Facts labels, prayer times on a U.S. workday, and comparing property listings in Turkey."},
+    "GB": {"lang": "en", "slug": "united-kingdom", "name": "United Kingdom",
+           "title": "United Kingdom",
+           "description": "Guides for readers in the United Kingdom: UK nutrition labels and traffic lights, prayer times across British cities, and comparing property listings in Turkey."},
+    "CA": {"lang": "en", "slug": "canada", "name": "Canada",
+           "title": "Canada",
+           "description": "Guides for readers in Canada: the Nutrition Facts table and front-of-package symbol, prayer times through Canadian seasons, and comparing property listings in Turkey."},
+    "DE": {"lang": "de", "slug": "deutschland", "name": "Deutschland",
+           "title": "Deutschland",
+           "description": "Beiträge für Leserinnen und Leser in Deutschland: Nutri-Score und Nährwerttabelle, Gebetszeiten im Arbeitsalltag und der Vergleich von Immobilieninseraten in der Türkei."},
+    "CH": {"lang": "de", "slug": "schweiz", "name": "Schweiz",
+           "title": "Schweiz",
+           "description": "Beiträge für Leserinnen und Leser in der Schweiz: Nährwerttabelle und Nutri-Score, Gebetszeiten in Schweizer Städten und der Vergleich von Immobilieninseraten in der Türkei."},
+}
+COUNTRY_ORDER = {"en": ("US", "GB", "CA"), "de": ("DE", "CH")}
+COUNTRY_UI = {
+    "en": {"by": "By country", "general": "More from the blog"},
+    "de": {"by": "Nach Land", "general": "Weitere Beiträge"},
+}
+
+
 def ui(lang, cfg=None):
     """Labels for blog pages. "language" and "rights" come from the site's own texts when it passes them."""
     b, more, updated, title, desc = UI49.get(lang, UI49["en"])
     own = ((cfg or {}).get("labels") or {}).get(lang, {})
+    extra = COUNTRY_UI.get(lang, COUNTRY_UI["en"])
     return {"blog": b, "more": more, "updated": updated, "title": title, "desc": desc,
-            "language": own.get("language", "Language"), "rights": own.get("rights", "All rights reserved.")}
+            "language": own.get("language", "Language"), "rights": own.get("rights", "All rights reserved."),
+            "by_country": extra["by"], "general": extra["general"]}
+
+
+def country_hub(code):
+    return COUNTRY_HUBS.get((code or "").upper())
+
+
+def hubs_for(lang, posts):
+    """Country hubs that have at least one published post in this language."""
+    have = {p.get("country") for p in posts if p.get("country")}
+    return [COUNTRY_HUBS[c] | {"code": c} for c in COUNTRY_ORDER.get(lang, ()) if c in have]
+
+
+def hub_path(cfg, hub):
+    return f"{base(cfg, hub['lang'])}blog/{hub['slug']}/"
 
 
 def nice_date(d, lang):
@@ -207,6 +253,9 @@ def front(path):
         raise ValueError(f"{path}: slug may use only a-z, 0-9 and -")
     meta["keywords"] = [k.strip() for k in meta.get("keywords", "").split(",") if k.strip()]
     meta["section"] = meta.get("section", "")
+    meta["country"] = meta.get("country", "").strip().upper()
+    if meta["country"] and meta["country"] not in COUNTRY_HUBS:
+        raise ValueError(f"{path}: country must be one of {', '.join(COUNTRY_HUBS)}")
     meta["body"] = m.group(2).strip()
     return meta
 
@@ -495,25 +544,28 @@ def crumbs_ld(items, id_):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
 
-def index_page(cfg, blog, lang):
-    b = blog[lang]
-    u, info, posts = ui(lang, cfg), b["info"], b["posts"]
-    depth = 1 if lang == cfg["default"] else 2
-    path = f"{base(cfg, lang)}blog/"
-    canonical = abs_url(cfg, path)
-    home_url = abs_url(cfg, base(cfg, lang))
-    hrefs = {l: abs_url(cfg, f"{base(cfg, l)}blog/") for l in blog}
-    rows = "".join(
-        f'<li><a class="post-row" href="{p["path"]}/"><time datetime="{p["date"].isoformat()}">{nice_date(p["date"], lang)}</time>'
-        f'<h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p></a></li>'
-        for p in posts)
-    body = (f'<header class="blog-head"><h1>{esc(info["title"])}</h1><p class="blog-lead">{esc(info["description"])}</p></header>'
-            f'<ol class="post-list">{rows}</ol>')
+def post_row(p, lang, href):
+    badge = f'<span class="post-section">{esc(p["section"])}</span>' if p.get("section") else ""
+    return (f'<li><a class="post-row" href="{href}"><time datetime="{p["date"].isoformat()}">{nice_date(p["date"], lang)}</time>'
+            f'{badge}<h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p></a></li>')
+
+
+def country_nav(cfg, lang, posts, prefix=""):
+    hubs = hubs_for(lang, posts)
+    if not hubs:
+        return ""
+    u = ui(lang, cfg)
+    links = "".join(f'<a href="{prefix}{h["slug"]}/">{esc(h["name"])}</a>' for h in hubs)
+    return (f'<nav class="country-nav" aria-label="{esc(u["by_country"])}">'
+            f'<p class="country-nav-label">{esc(u["by_country"])}</p>{links}</nav>')
+
+
+def collection_ld(cfg, lang, canonical, name, description, posts, crumbs):
     page = {
-        "@type": "CollectionPage", "@id": f"{canonical}#webpage", "url": canonical, "name": info["title"],
-        "description": info["description"], "inLanguage": lang, "publisher": publisher_node(cfg, lang),
+        "@type": "CollectionPage", "@id": f"{canonical}#webpage", "url": canonical, "name": name,
+        "description": description, "inLanguage": lang, "publisher": publisher_node(cfg, lang),
         "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
-        "mainEntity": {"@type": "ItemList", "@id": f"{canonical}#posts", "name": info["title"]},
+        "mainEntity": {"@type": "ItemList", "@id": f"{canonical}#posts", "name": name},
     }
     part = site_ref(cfg, lang)
     if part:
@@ -522,22 +574,70 @@ def index_page(cfg, blog, lang):
     if image:
         page["primaryImageOfPage"] = image
     item_list = {
-        "@type": "ItemList", "@id": f"{canonical}#posts", "name": info["title"],
+        "@type": "ItemList", "@id": f"{canonical}#posts", "name": name,
         "numberOfItems": len(posts), "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
-             "item": posting(cfg, lang, p, f"{canonical}{p['path']}/", False)}
+             "item": posting(cfg, lang, p, abs_url(cfg, f"{base(cfg, lang)}blog/{p['path']}/"), False)}
             for i, p in enumerate(posts)],
     }
-    ld = [
-        page, item_list, *org_nodes(cfg, lang),
-        crumbs_ld([(cfg["name"], home_url), (u["blog"], canonical)], f"{canonical}#breadcrumb"),
-    ]
+    return [page, item_list, *org_nodes(cfg, lang), crumbs_ld(crumbs, f"{canonical}#breadcrumb")]
+
+
+def index_page(cfg, blog, lang):
+    b = blog[lang]
+    u, info, posts = ui(lang, cfg), b["info"], b["posts"]
+    depth = 1 if lang == cfg["default"] else 2
+    path = f"{base(cfg, lang)}blog/"
+    canonical = abs_url(cfg, path)
+    home_url = abs_url(cfg, base(cfg, lang))
+    hrefs = {l: abs_url(cfg, f"{base(cfg, l)}blog/") for l in blog}
+    general = [p for p in posts if not p.get("country")]
+    groups = []
+    for hub in hubs_for(lang, posts):
+        group = [p for p in posts if p.get("country") == hub["code"]]
+        if group:
+            groups.append((hub, group))
+    sections = []
+    if general:
+        heading = f'<h2 class="post-group-title">{esc(u["general"])}</h2>' if groups else ""
+        sections.append(heading + '<ol class="post-list">' + "".join(post_row(p, lang, f'{p["path"]}/') for p in general) + "</ol>")
+    for hub, group in groups:
+        sections.append(
+            f'<h2 class="post-group-title"><a href="{hub["slug"]}/">{esc(hub["name"])}</a></h2>'
+            f'<ol class="post-list">' + "".join(post_row(p, lang, f'{p["path"]}/') for p in group) + "</ol>")
+    body = (f'<header class="blog-head"><h1>{esc(info["title"])}</h1><p class="blog-lead">{esc(info["description"])}</p></header>'
+            + country_nav(cfg, lang, posts) + "".join(sections))
+    ld = collection_ld(cfg, lang, canonical, info["title"], info["description"], posts,
+                       [(cfg["name"], home_url), (u["blog"], canonical)])
     up = "../" * depth
     options = [(l, up + f"{base(cfg, l)}blog/") for l in cfg["langs"] if l in blog]
     return shell(cfg, lang, depth, info["page_title"], info["description"], canonical,
                  alternates_for(cfg, hrefs), [(cfg["name"], home_href(cfg, lang, depth)), (u["blog"], None)],
                  body, ld, options, "feed.xml", "website")
+
+
+def hub_page(cfg, blog, lang, hub):
+    u = ui(lang, cfg)
+    posts = [p for p in blog[lang]["posts"] if p.get("country") == hub["code"]]
+    depth = 2 if lang == cfg["default"] else 3
+    path = hub_path(cfg, hub)
+    canonical = abs_url(cfg, path)
+    home_url = abs_url(cfg, base(cfg, lang))
+    blog_url = abs_url(cfg, f"{base(cfg, lang)}blog/")
+    hrefs = {lang: canonical}
+    rows = "".join(post_row(p, lang, f'../{p["path"]}/') for p in posts)
+    body = (f'<header class="blog-head"><h1>{esc(hub["title"])}</h1>'
+            f'<p class="blog-lead">{esc(hub["description"])}</p></header>'
+            f'<ol class="post-list">{rows}</ol>')
+    ld = collection_ld(cfg, lang, canonical, hub["title"], hub["description"], posts,
+                       [(cfg["name"], home_url), (u["blog"], blog_url), (hub["name"], canonical)])
+    up = "../" * depth
+    options = [(l, up + f"{base(cfg, l)}blog/") for l in cfg["langs"] if l in blog]
+    title = f'{hub["title"]} — {cfg["name"]}'
+    crumbs = [(cfg["name"], home_href(cfg, lang, depth)), (u["blog"], "../"), (hub["name"], None)]
+    return shell(cfg, lang, depth, title, hub["description"], canonical,
+                 alternates_for(cfg, hrefs), crumbs, body, ld, options, "../feed.xml", "website")
 
 
 def live_links(body, posts):
@@ -566,7 +666,10 @@ def post_page(cfg, blog, post):
             f'<li><a href="../{p["path"]}/">{esc(p["title"])}</a><time datetime="{p["date"].isoformat()}">{nice_date(p["date"], lang)}</time></li>'
             for p in others) + "</ul></aside>")
     when = f'<time datetime="{post["date"].isoformat()}">{nice_date(post["date"], lang)}</time>'
-    if post["section"]:
+    hub = country_hub(post.get("country"))
+    if hub and hub["lang"] == lang:
+        when = f'<a class="post-section" href="../{hub["slug"]}/">{esc(post["section"] or hub["name"])}</a> · ' + when
+    elif post["section"]:
         when = f'<span class="post-section">{esc(post["section"])}</span> · ' + when
     if post["updated"] > post["date"]:
         when += f' · {esc(u["updated"])}: <time datetime="{post["updated"].isoformat()}">{nice_date(post["updated"], lang)}</time>'
@@ -589,12 +692,17 @@ def post_page(cfg, blog, post):
     image = post_image(cfg, post)
     if image:
         webpage["primaryImageOfPage"] = image
-    ld = [webpage, *org_nodes(cfg, lang), crumbs_ld([(cfg["name"], abs_url(cfg, base(cfg, lang))),
-                                                     (u["blog"], blog_url), (post["title"], canonical)],
-                                                    f"{canonical}#breadcrumb")]
+    crumb_items = [(cfg["name"], abs_url(cfg, base(cfg, lang))), (u["blog"], blog_url)]
+    visible = [(cfg["name"], home), (u["blog"], "../")]
+    if hub and hub["lang"] == lang:
+        crumb_items.append((hub["name"], abs_url(cfg, hub_path(cfg, hub))))
+        visible.append((hub["name"], f'../{hub["slug"]}/'))
+    crumb_items.append((post["title"], canonical))
+    visible.append((post["title"], None))
+    ld = [webpage, *org_nodes(cfg, lang), crumbs_ld(crumb_items, f"{canonical}#breadcrumb")]
     options = [(l, up + f"{base(cfg, l)}blog/{same[l]['path']}/") for l in cfg["langs"] if l in same]
     return shell(cfg, lang, depth, f'{post["title"]} — {cfg["name"]}', post["description"], canonical,
-                 alternates_for(cfg, hrefs), [(cfg["name"], home), (u["blog"], "../"), (post["title"], None)],
+                 alternates_for(cfg, hrefs), visible,
                  body, ld, options, "../feed.xml", "article", post["image"])
 
 
@@ -622,6 +730,12 @@ def entries(cfg, blog):
         same = {l: p for l in cfg["langs"] if l in blog for p in blog[l]["posts"] if p["slug"] == slug}
         hrefs = {l: abs_url(cfg, f"{base(cfg, l)}blog/{p['path']}/") for l, p in same.items()}
         out += [(hrefs[l], same[l]["updated"], alt_pairs(cfg, hrefs)) for l in same]
+    for lang, b in blog.items():
+        for hub in hubs_for(lang, b["posts"]):
+            posts = [p for p in b["posts"] if p.get("country") == hub["code"]]
+            url = abs_url(cfg, hub_path(cfg, hub))
+            last = max(p["updated"] for p in posts)
+            out.append((url, last, alt_pairs(cfg, {lang: url})))
     return out
 
 
@@ -670,6 +784,11 @@ def build(cfg, home_langs, sitemap_files=True):
         root = f"{base(cfg, lang)}blog"
         write(f"{root}/index.html", index_page(cfg, blog, lang))
         write(f"{root}/feed.xml", feed(cfg, blog, lang))
+        paths = {p["path"] for p in blog[lang]["posts"]}
+        for hub in hubs_for(lang, blog[lang]["posts"]):
+            if hub["slug"] in paths:
+                raise ValueError(f"{lang}: country hub '{hub['slug']}' collides with a post address")
+            write(f"{root}/{hub['slug']}/index.html", hub_page(cfg, blog, lang, hub))
         for post in blog[lang]["posts"]:
             write(f"{root}/{post['path']}/index.html", post_page(cfg, blog, post))
             count += 1
