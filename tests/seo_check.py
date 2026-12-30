@@ -229,6 +229,8 @@ def check_jsonld(url, h, F, facts):
     # BreadcrumbList
     for b in (n for n in nodes if "BreadcrumbList" in types_of(n)):
         els = b.get("itemListElement", [])
+        if len(els) < 2:
+            add("ERROR", url, "breadcrumb-short", "BreadcrumbList needs at least two items")
         for i, e in enumerate(els):
             if e.get("position") != i + 1 or "name" not in e or (i < len(els) - 1 and "item" not in e):
                 add("ERROR", url, "breadcrumb", f"breadcrumb item {i + 1} missing position/name/item")
