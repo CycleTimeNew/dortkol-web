@@ -197,6 +197,19 @@ def sitemap(extra=()):
             + body + "</urlset>\n")
 
 
+def lang_links(lang, label):
+    """Plain links to every language home, under the language menu.
+
+    The menu is a <select> that only script can follow, so without these links no page
+    leads to the other languages: crawlers find links in <a href>, not in <option>.
+    script.js remembers the choice on click, as the menu does.
+    """
+    items = "".join(
+        f'<li><a href="{url_for(l, lang)}" lang="{l}" hreflang="{hl(l)}" data-lang="{l}"{" aria-current=" + chr(34) + "page" + chr(34) if l == lang else ""}>{esc(n)}</a></li>'
+        for l, n in LANGS.items())
+    return f'<nav class="lang-links" aria-label="{esc(label)}"><ul>{items}</ul></nav>'
+
+
 def page(lang):
     a = "" if lang == DEFAULT else "../"
     apps_word, lead = hub["text"][lang]
@@ -322,6 +335,7 @@ def page(lang):
         <select id="langSelect" aria-label="{esc(ui["language"])}">{langs_opts}</select>
       </label>
     </div>
+    {lang_links(lang, ui["language"])}
   </div>
 </footer>
 

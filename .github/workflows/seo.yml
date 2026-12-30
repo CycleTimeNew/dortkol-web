@@ -29,6 +29,8 @@ jobs:
           git diff --exit-code || (echo "::error::Run python3 build.py and commit the generated files." && exit 1)
       - name: Structured data, canonical, hreflang, sitemap
         run: python3 tests/seo_check.py --json seo-report.json
+      - name: Every sitemap page is linked from another page
+        run: python3 tests/link_check.py
       - name: App Store facts in schema.json are current
         run: python3 tests/appstore_check.py
       - uses: actions/upload-artifact@v4

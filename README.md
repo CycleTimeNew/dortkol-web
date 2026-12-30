@@ -14,6 +14,8 @@ Uygulama siteleriyle aynı tasarım (DESIGN.md), aynı kaydırma hikâyesi ve ay
   `build.py` ayrıca `about/` + `tr/about/` (ProfilePage), `sitemap.xml` ve `robots.txt` üretir.
 - `lastmod.json`: her sayfanın içerik özeti ve son değiştiği gün. Sitemap `lastmod` ve profil sayfasının
   `dateModified` değeri buradan gelir; sayfa gerçekten değişmedikçe tarih değişmez.
+- Altbilgideki dil bağlantıları gerçek `<a>` bağlantılarıdır; menü (`<select>`) arama motorlarınca izlenmez, bu yüzden bağlantıları kaldırma.
+  `python3 tests/link_check.py` sitemap'teki her sayfaya ana sayfadan bağlantıyla ulaşıldığını denetler.
 - Testler: `python3 tests/seo_check.py` (JSON-LD, zorunlu alanlar, @id bağları, canonical, hreflang, sitemap),
   `python3 tests/seo_check.py --live --external` (canlı site), `python3 tests/appstore_check.py` (schema.json'daki
   App Store bilgileri güncel mi). `.github/workflows/seo.yml` bunları her push/PR'da ve pazartesi sabahları çalıştırır.
