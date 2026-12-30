@@ -452,11 +452,13 @@ def iso_date(cfg, d):
     return f"{d.isoformat()}T00:00:00{tz}" if tz else d.isoformat()
 
 
-def author_node(cfg):
+def author_node(cfg, lang=None):
+    """The publishing organization: the only author the blog pages show. Name a person here only when
+    the page also shows that person as the author (Google: do not mark up what readers cannot see)."""
     author = cfg.get("author")
     if isinstance(author, dict) and author.get("name"):
         return author
-    return {"@id": org_id(cfg)}
+    return {k: v for k, v in publisher_node(cfg, lang).items() if k != "logo"}
 
 
 def publisher_node(cfg, lang):
@@ -513,7 +515,7 @@ def posting(cfg, lang, post, canonical, on_page):
         "@type": "BlogPosting", "@id": f"{canonical}#post", "headline": post["title"], "name": post["title"],
         "description": post["description"], "url": canonical,
         "datePublished": iso_date(cfg, post["date"]), "dateModified": iso_date(cfg, post["updated"]),
-        "inLanguage": lang, "author": author_node(cfg), "publisher": publisher_node(cfg, lang),
+        "inLanguage": lang, "author": author_node(cfg, lang), "publisher": publisher_node(cfg, lang),
     }
     if on_page:
         node["mainEntityOfPage"] = {"@type": "WebPage", "@id": f"{canonical}#webpage"}

@@ -105,15 +105,12 @@ def app_node(app, lang, text, site_url, shot_url):
 
 def hub_graph(lang, langs, canonical, title, description, apps_word, apps):
     """apps: list of (app, text, site_url, shot_url) in page order."""
-    # Each language home is the root of that language (the about pages treat it the same way),
-    # so the trail is a single crumb rather than a made-up parent.
+    # No BreadcrumbList: a home page is the root of its language, and Google asks for at least two items.
     page = {
         "@type": "CollectionPage", "@id": f"{canonical}#webpage", "url": canonical, "name": title,
         "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE_ID},
         "about": {"@id": ORG_ID}, "publisher": {"@type": "Organization", "@id": ORG_ID, "name": BRAND},
         "primaryImageOfPage": {"@type": "ImageObject", "url": OG, "width": OG_W, "height": OG_H},
-        "breadcrumb": {"@type": "BreadcrumbList", "@id": f"{canonical}#breadcrumb", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": BRAND, "item": canonical}]},
         "mainEntity": {"@type": "ItemList", "@id": f"{canonical}#apps", "name": f"{BRAND} — {apps_word}"},
     }
     item_list = {

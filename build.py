@@ -370,7 +370,6 @@ def main():
         "og_image": "assets/og.png", "hreflang": hl, "og_locale": OG_LOCALE,
         "org_id": schema.ORG_ID, "site_id": schema.SITE_ID,
         "graph_for": lambda lang: [schema.organization(lang), schema.website(LANGS, lang), schema.person()],
-        "author": schema.person_ref(),
         "og_width": schema.OG_W, "og_height": schema.OG_H,
         "timezone": "+03:00",  # Europe/Istanbul; a post records a date, stamped at midnight
         "cta": {l: hub["text"][l][0] for l in LANGS}, "cta_anchor": "apps",
