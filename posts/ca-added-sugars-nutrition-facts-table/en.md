@@ -1,47 +1,36 @@
 ---
 title: Added Sugars on the Canadian Nutrition Facts Table: How to Read the Line
-description: Where added sugars appear in the Canadian Nutrition Facts table, how they differ from total sugars, and a simple way to compare two products.
+description: Canada lists total sugars with a percent Daily Value, not a U.S.-style added-sugars line. How to use the table, the ingredient list, and the High-in symbol together.
 date: 2026-12-26
+updated: 2026-12-31
 keywords: how to read a nutrition label for added sugars
 section: Canada
 country: CA
 ---
-On the Canadian Nutrition Facts table, sugars appear under carbohydrate as one sugars line with a % Daily Value. That figure is total sugars. Added sugars are the sugars put in during processing, including sugars from honey, maple syrup, and concentrated fruit juice used as sweeteners. Total sugars also include sugars that occur naturally in milk and fruit. The table gives the grams. The ingredient list is where you see whether a sweetener was added.
+Canadian shoppers who search for added sugars will not find a U.S.-style "Includes Added Sugars" line. The Canadian Nutrition Facts table lists **Sugars** under carbohydrate, in grams per serving, with a % Daily Value. That figure is total sugars. It includes sugars that occur naturally in milk and fruit, plus sugars put in during processing. Health Canada's [sugars guide](https://www.canada.ca/en/health-canada/services/nutrients/sugars/using-food-labels.html) says to use the table and the ingredient list together.
 
-This is a shopping read of the table. It is not a meal plan and not medical advice. A Canadian table walk-through is on the FoodScore site: [how to read a Nutrition Facts table in Canada](https://foodscore.dortkol.app/blog/how-to-read-nutrition-facts-table-canada/).
+This is a shopping read. It is not a meal plan and not medical advice.
 
-## The sugars line and % Daily Value
+## The Canadian Daily Value is not the U.S. added-sugars Daily Value
 
-Start with **serving size**. Every gram figure belongs to that serving. A bottle that lists two servings looks modest until you drink the bottle.
+The [Table of Daily Values](https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html) sets the sugars Daily Value at 100 g for children aged 4 and over and adults, and 50 g for children aged 1 to 3. Health Canada's shopping rule is: 5% DV or less is a little, 15% DV or more is a lot. The U.S. guide of 5% / 20% applies to added sugars on a U.S. label. Do not mix the two systems.
 
-Under carbohydrate you will see fibre, sugars, and the % Daily Value for sugars. The Daily Value is a labelling reference, not a personal prescription. As a general guide on Canadian labels, 5% DV or less is a little, and 15% DV or more is a lot. Those cut-offs are not the same as the US 5% / 20% guide. Do not mix the two systems.
+The table is bilingual: Nutrition Facts / Valeur nutritive. Serving size appears in a household measure and a metric measure, often millilitres for drinks.
 
-The front-of-package symbol may also flag a food as high in sugars. That symbol is a front-of-pack warning. The table is where the grams sit.
+## Where added sugars show up
 
-## Total sugars versus added sugars
+Plain milk can show sugars because of lactose. Unsweetened fruit can show fruit sugar. A flavoured yogurt can show a higher sugars figure because sugar was added. The ingredient list is where you see sugar, maple syrup, honey, molasses, or fruit juice concentrate used as a sweetener. Canadian lists are usually English and French. Read one complete language.
 
-Plain milk and unsweetened fruit can show sugars on the table because of lactose or fruit sugar. A flavoured yogurt can show a higher sugars figure because sugar was added. The ingredient list tells you whether sugar, honey, maple syrup, or juice concentrate was used as a sweetener. The table tells you how many grams of sugars are in the serving.
+"No sugar added" means no sugars were added. It does not mean the table will show zero sugars. Fruit juice is the usual example.
 
-"No sugar added" means no sugars were added. It does not mean the table will show zero sugars. Fruit juice is the usual example: the sugars are not "added" in the labeling sense, and the glass can still be sweet.
+Since 1 January 2026, a front-of-package "High in" symbol is required on many prepackaged foods that meet the sugars threshold. The [CFIA](https://inspection.canada.ca/en/food-labels/labelling/nutrition-labelling-regulations) says products packed before that date may still be on shelves. The symbol is a front flag. The table still holds the grams.
 
-## Compare with the same serving size
+## A Canadian comparison routine
 
-1. Put two Nutrition Facts tables side by side.
-2. Match the serving sizes, or convert both to the amount you eat.
-3. Compare the sugars grams and the % Daily Value.
-4. Read the ingredient list for sweetener names.
-5. Check whether one product is a drink and the other is a food. A 250 ml serving and a 30 g serving are not a fair pair until you decide the portion.
+1. Match serving sizes, or convert both to the amount you eat. A 250 mL drink serving and a 30 g snack serving are not a fair pair until you decide the portion.
+2. Compare sugars grams and the % DV.
+3. Read the ingredient list for sweetener names: sugar, maple syrup, honey, molasses, fruit juice concentrate, dextrose.
+4. Check whether the High-in sugars symbol is present.
+5. If a photo scan and the printed table disagree, trust the pack.
 
-If one label uses a tiny serving to keep the gram count small, the comparison is already tilted.
-
-## Ingredient-list clues
-
-Sugars hide under more than one name: sugar, cane syrup, honey, maple syrup, molasses, fruit juice concentrate, dextrose, and similar sweeteners. The list is ordered by weight. A sweetener near the top is a stronger signal than a small amount at the end. Sugar alcohols and high-intensity sweeteners are different ingredients. They may not raise the sugars line in the same way. The list is where you see them.
-
-## A photo as a second look
-
-[FoodScore AI](https://foodscore.dortkol.app/) reads a photo of the nutrition label or the product and gives a grade from A to E. Use that when the print is small. If the sugars line on the pack and the scan disagree, trust the pack and shoot again. Grades are informational, not medical advice.
-
-## What the line does not decide
-
-Sugars are one row. Sodium, saturated fat, fibre, and how often you eat the food still matter. Children, pregnancy, and a clinician's instruction sit outside the table and outside the app. Find the serving size, find sugars, match portions, read the list, then decide.
+[FoodScore AI](https://foodscore.dortkol.app/) can photograph the label. Grades are informational, not medical advice. Sugars are one row. Sodium, saturated fat, fibre, and how often you eat the food still matter.

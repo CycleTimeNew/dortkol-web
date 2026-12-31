@@ -1,55 +1,31 @@
 ---
 title: Ramadan in der Schweiz: Gebetszeiten, Suhur und Iftar planen
-description: Wie die Gebetszeiten den Ramadan in der Schweiz strukturieren und wie sich Suhur, Iftar und Tarawih mit Arbeit und Familie planen lassen.
+description: Ramadan 2027 in der Schweiz: eigene Ortszeiten für Zürich, Genf und Basel, Hinweise in drei Landessprachen, Pendeln über Kantonsgrenzen.
 date: 2026-12-26
+updated: 2026-12-31
 keywords: gebetszeiten ramadan schweiz
 section: Schweiz
 country: CH
 ---
-Im Ramadan geben Fadschr und Maghrib dem Tag den Rahmen. Suhur endet mit dem Beginn von Fadschr. Iftar beginnt mit Maghrib. Dazwischen liegen Arbeit, Schule und Familie. Am Abend kommt für viele Tarawih dazu. In der Schweiz unterscheiden sich die Zeiten zwischen Zürich, Bern, Basel und Genf. Ein Familienplan braucht deshalb den Kalender des eigenen Orts, nicht einen Mittelwert über das Land.
+Ein Schweizer Ramadanplan beginnt beim Wohnort, nicht bei einem Landesmittelwert. Zürich, Bern, Basel, Genf und Lugano nutzen dieselbe mitteleuropäische Uhr. Die Sonne steht trotzdem nicht zur selben Minute. Wer von Winterthur nach Zürich pendelt, merkt wenig. Wer von einer Sprachregion in eine andere fährt, muss die Stadt in der App umstellen.
 
-Diese Seite ist eine Alltagshilfe, kein religiöses Urteil. Beginn und Ende des Monats folgen der Mondsichtung beziehungsweise dem Kalender der Gemeinde.
+Diese Seite ist eine Alltagshilfe, kein religiöses Urteil. Die Gemeinde legt den Kalender fest.
 
-## Ramadan 2027 fällt in den Februar
+## Drei Landessprachen, eine Gebetszeit
 
-Ramadan 2027 beginnt voraussichtlich um den 8. Februar 2027, vorbehaltlich der örtlichen Mondsichtung. In der Schweiz bedeutet das kurze Wintertage: Maghrib liegt früh, der Arbeitstag kann Iftar noch enthalten, und Suhur liegt vor einem langen Vormittag.
+Aushänge in der Moschee können Deutsch, Französisch oder Italienisch sein. Die Minute von Maghrib gehört trotzdem zur Stadt. Ein Genfer Kalender auf Französisch ersetzt keinen Zürcher Kalender. Familien, die zwischen Regionen unterwegs sind, schreiben beide Orte auf.
 
-Kurze Tage machen das Fasten zeitlich kürzer als im Sommer. Sie machen den Alltag nicht automatisch leichter. Der Abend ist schnell dunkel, und der Schlaf wird knapp, wenn Suhur früh und Tarawih spät liegt.
+Ramadan 2027 beginnt voraussichtlich um den 8. Februar 2027, vorbehaltlich der Mondsichtung. Im Februar sind die Tage kurz. Maghrib kann vor dem Feierabend liegen. Schulkinder stehen früh für Suhur auf. Ein Plan, der nur das Büro sieht, lässt den Haushalt aus.
 
-## Suhur, Iftar und der Arbeitstag
+## Was der eigene Ort braucht
 
-- **Suhur vor Fadschr.** Die Mahlzeit braucht ein Ende, das nicht erst mit dem Adhan beginnt. Die Fadschr-Zeit der eigenen Stadt gehört auf den Tisch, nicht nur in die App.
-- **Iftar zu Maghrib.** Im Februar kann Maghrib vor dem Feierabend liegen. Dann braucht es einen Ort und eine kurze Lücke, nicht erst die Heimfahrt nach Zürich oder Bern.
-- **Tarawih am Abend.** Nicht jeder Haushalt kann jede Nacht. Ein realistischer Rhythmus ist besser als ein Vorsatz, der nach drei Tagen bricht.
+- Fadschr für Suhur
+- Maghrib für Iftar
+- den Arbeitsweg, falls Maghrib in die Arbeitszeit fällt
+- die Berechnungsmethode der eigenen Moschee für Fadschr und Ischa
 
-Dhuhr und Asr liegen im Winter oft in der Arbeitszeit. Dieselben kurzen Lücken wie an anderen Wintertagen gelten weiter. Der Ramadan legt Suhur und Iftar darüber.
+Mischen Sie keine Apps mit unterschiedlichen Dämmerungswinkeln. Folgen Sie der Methode Ihrer Gemeinde.
 
-Familien mit Kindern planen zusätzlich den Schulweg und das frühe Aufstehen. Ein Plan, der nur die Arbeitszeit sieht, lässt den Haushalt aussen vor.
+[Vakit](https://vakit.dortkol.app/de/) zeigt Gebetszeiten für Ihre Stadt, die Restzeit bis zum nächsten Gebet, Adhan-Mitteilungen und die Qibla. Kein Abo, keine Werbung, kein Konto nötig. Für religiöse Fragen fragen Sie einen Imam oder Gelehrten.
 
-## Kurze Tage und der Arbeitsalltag
-
-Ein grober Schnitt ohne erfundene Regeln:
-
-1. Suhur nicht auf die letzte Minute schieben.
-2. Den Vormittag für Arbeit nutzen, die Konzentration braucht.
-3. Nach Dhuhr und Asr kurze Pausen schützen.
-4. Iftar nicht mit dem Arbeitsweg vermischen, wenn Maghrib vor dem Feierabend liegt.
-5. Den Abend nicht mit Terminen füllen, die Tarawih oder den Schlaf verdrängen.
-
-Wechsle die Stadt, wenn du zwischen Kantonen pendelst. Fadschr in Genf und Fadschr in Zürich sind nicht dieselbe Minute.
-
-## Gebete mit Vakit eintragen
-
-[Vakit](https://vakit.dortkol.app/de/) zeigt Gebetszeiten für deine Stadt, die verbleibende Zeit bis zum nächsten Gebet, Adhan-Mitteilungen und die Qibla. Du kannst jedes Gebet mit einem Tippen eintragen und die Serie halten. Kein Abo, keine Werbung, kein Konto nötig.
-
-Eine Serie ist eine Aufzeichnung, kein Mass für den Ramadan. Wenn ein Tag bricht, den nächsten ehrlich beginnen. Versäumte Gebete gehören auf eine kleine Zahl. Für religiöse Fragen frag einen Imam oder Gelehrten, dem du vertraust.
-
-## Vor dem 8. Februar
-
-- Den Kalender der eigenen Gemeinde bestätigen, sobald er feststeht.
-- Fadschr und Maghrib für die eigene Stadt in der ersten Februarwoche ansehen.
-- Mit dem Arbeitgeber klären, ob eine kurze Iftar-Lücke möglich ist.
-- Eine Mitteilung für Maghrib behalten.
-- Den Schlaf in den Plan schreiben.
-
-Ramadan 2027 beginnt voraussichtlich um den 8. Februar 2027, vorbehaltlich der örtlichen Mondsichtung. Wer Fadschr und Maghrib vorher einmal in Ruhe ansieht, muss die erste Fastenwoche nicht mit der Suche nach den Zeiten beginnen.
+Vor dem 8. Februar den Gemeindekalender bestätigen und Fadschr und Maghrib für den eigenen Ort in der ersten Februarwoche ansehen.

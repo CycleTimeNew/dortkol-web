@@ -6,9 +6,9 @@ keywords: nutri score bedeutung
 section: Deutschland
 country: DE
 ---
-Der Nutri-Score ist eine freiwillige Kennzeichnung auf der Vorderseite vieler Packungen. Die Farbskala von A bis E soll den Vergleich ähnlicher Lebensmittel beschleunigen. In Deutschland ist das Logo auf zahlreichen Eigenmarken und Markenprodukten zu sehen, aber nicht auf jeder Packung. Fehlt der Score, ist das kein Urteil über das Produkt. Es heißt nur, dass der Hersteller die Kennzeichnung nicht nutzt.
+Der Nutri-Score ist eine freiwillige Kennzeichnung auf der Vorderseite vieler Packungen. Die Farbskala von A bis E soll den Vergleich ähnlicher Lebensmittel beschleunigen. In Deutschland ist die Nutzung freiwillig. Das [BMLEH](https://www.bmleh.de/SharedDocs/FAQs/DE/faq-nutri-score/faq-nutri-score-verbraucher_16.html) erklärt, dass EU-Recht die erweiterte Nährwertkennzeichnung nicht verpflichtend vorschreibt. Seit November 2020 dürfen Unternehmen den Score nach § 4a LMIDV nutzen, wenn sie sich registrieren. Fehlt der Score, ist das kein Urteil über das Produkt. Es heißt nur, dass der Hersteller die Kennzeichnung nicht nutzt. Die Pflicht bleibt die Nährwerttabelle nach der Lebensmittelinformationsverordnung.
 
-Diese Seite erklärt die Bedeutung im Einkauf. Sie ist keine Ernährungsberatung. Eine ausführlichere Fassung steht im FoodScore-Blog: [Nutri-Score Bedeutung](https://foodscore.dortkol.app/de/blog/nutri-score-bedeutung/).
+Diese Seite erklärt die Bedeutung im Einkauf in Deutschland. Sie ist keine Ernährungsberatung. Eine ausführlichere Fassung steht im FoodScore-Blog: [Nutri-Score Bedeutung](https://foodscore.dortkol.app/de/blog/nutri-score-bedeutung/). In Deutschland ist die RAL LOGO LIZENZ seit 1. März 2023 als Regulator für die ordnungsgemäße Nutzung eingesetzt. Die Anmeldung läuft über die Markeninhaberin Santé publique France. Die Pflichtkennzeichnung bleibt die Nährwerttabelle nach der LMIV, mit Angaben je 100 g oder 100 ml. Der Score ersetzt diese Tabelle nicht.
 
 ## Was die Buchstaben sagen, und was nicht
 
