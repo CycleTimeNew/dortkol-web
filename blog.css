@@ -73,3 +73,11 @@ a.post-section:hover { text-decoration: underline; }
   .blog-page .sub-nav .pill { display: inline-flex; }
   .blog-page .footer { padding-bottom: 32px; }
 }
+
+/* Data tables in posts: they scroll sideways inside their own box on a phone. */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.prose table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 16px; line-height: 1.45; letter-spacing: -0.1px; }
+.prose caption { text-align: start; font-size: 14px; opacity: 0.8; padding-bottom: 10px; }
+.prose th, .prose td { text-align: start; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+.prose th { font-weight: 600; }
