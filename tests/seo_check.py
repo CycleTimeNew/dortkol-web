@@ -279,6 +279,9 @@ def check_index_html_policy():
     if cfg.get("trailingSlash") is False:
         add("ERROR", "vercel.json", "index-html-redirect",
             "trailingSlash false 308s the directory destination on to the slash-less URL")
+    if cfg.get("trailingSlash") is not True:
+        add("ERROR", "vercel.json", "trailing-slash",
+            "trailingSlash true is required so /about 308s to the canonical /about/")
     cases = {
         "/index.html": "/",
         "/tr/index.html": "/tr/",

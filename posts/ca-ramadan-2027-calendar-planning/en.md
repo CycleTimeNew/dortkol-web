@@ -1,51 +1,39 @@
 ---
 title: Ramadan 2027 in Canada: Planning Suhoor, Iftar and Prayer Ahead of Time
-description: How a Ramadan calendar is built around Fajr and Maghrib, what an early-2027 Ramadan means for Canadian winter days, and how to plan work, meals and prayer.
+description: A Canadian Ramadan calendar for 2027: several time zones, city differences from Toronto to Vancouver, bilingual mosque notices, and how Fajr and Maghrib frame the winter day.
 date: 2026-12-26
+updated: 2026-12-31
 keywords: ramadan calendar 2027
 section: Canada
 country: CA
 ---
-A Ramadan calendar is built around two prayer times. Suhoor ends when Fajr begins. Iftar begins at Maghrib. Between those points sit work, school, and the ordinary day. In the evening many people add Taraweeh. In Canada those clock times differ between Toronto, Calgary, Edmonton, and Vancouver, so a household plan needs the calendar of the city you live in.
+A Canadian Ramadan plan fails when it treats the country as one clock. Toronto, Winnipeg, Calgary, Edmonton, and Vancouver do not share a civil time. Edmonton and Calgary also sit farther north than Toronto, so winter daylight is shorter. A household that includes a video call at iftar needs both cities' clocks written down.
 
 This page is a planning note, not a religious ruling. The start of the month follows local moon sighting or the calendar your community follows.
 
-## Ramadan 2027 falls in February
+## February 2027 across Canadian time zones
 
-Ramadan 2027 is expected to start around 8 February 2027, subject to local moon sighting. In Canada that means winter days. Maghrib arrives early. Iftar may fall before the end of the working day. Suhoor sits before a long morning. Northern cities such as Edmonton and Calgary have shorter winter daylight than Toronto or Vancouver, so the same date does not produce the same clock times.
+Ramadan 2027 is expected to start around 8 February 2027, subject to local moon sighting. That puts fasting into the Canadian winter. Maghrib arrives early. Iftar may fall before the end of the working day. Suhoor sits before a long morning.
 
-Short days make the fast shorter in hours than a summer Ramadan. They do not automatically make the routine easier. Evenings are dark quickly, and sleep gets tight if suhoor is early and Taraweeh is late.
+Clock-change rules in Canada are set by provinces and territories. Some places change clocks in March; some do not. February is before the March change in places that still observe it. Confirm the rule for your own city. Do not copy a timetable from another province, and do not assume every Canadian city moves its clocks on the same Sunday.
 
-## Suhoor, iftar, and the winter schedule
+Mosque notices may appear in English and French. The prayer times themselves still belong to the city, not to the language of the notice. A French timetable for Montréal is not a timetable for Vancouver.
 
-- **Suhoor before Fajr.** The meal needs an end that does not start with the adhan. Keep the Fajr time for your city on the table.
-- **Iftar at Maghrib.** If Maghrib falls before you leave work, you need a place and a short gap, not only the journey home.
-- **Taraweeh in the evening.** Not every household can attend every night. A realistic rhythm lasts longer than a plan that breaks after three days.
+## What to write on the household calendar
 
-Dhuhr and Asr still fall inside many Canadian working days in February. School pickup and winter commutes sit on top of those windows. A plan that only sees the office leaves the household out.
+For the city you actually live in, write:
 
-## Planning work, school, and rest
+- Fajr, which ends suhoor
+- Dhuhr and Asr during the working day
+- Maghrib, which starts iftar
+- school pickup and the winter commute, if they sit on those windows
 
-1. Do not push suhoor to the last minute.
-2. Put concentrated work in the morning if that is when you still have energy.
-3. Protect short gaps for Dhuhr and Asr.
-4. Do not mix iftar with the commute if Maghrib falls before you leave.
-5. Leave the evening with enough room for prayer, family, and sleep.
+If Maghrib falls before you leave work, you need a place and a short gap. If someone in the household is in another province, write that city's times separately. Flying from Toronto to Calgary changes both the clock and the prayer windows. Change the city in the app before you trust the next Maghrib.
 
-Change the city if you travel. Fajr in Vancouver is not Fajr in Toronto.
+Follow the Fajr and Isha method your mosque uses. Northern summer nights can be very short; local mosques publish guidance for that season. An app should display times, not invent a ruling.
 
-## Keeping a prayer record
+## After the dates are set
 
-[Vakit](https://vakit.dortkol.app/) shows prayer times for your city, the time left until the next prayer, adhan notifications, and the qibla. You can mark each prayer with one tap and keep a streak. No subscription, no ads, and no account required.
+[Vakit](https://vakit.dortkol.app/) shows prayer times for your city, the time left until the next prayer, adhan notifications, and the qibla. You can mark each prayer with one tap and keep a streak. No subscription, no ads, and no account required. A streak is a record, not a measure of Ramadan. For religious questions, ask an imam or scholar you trust.
 
-A streak is a record, not a measure of Ramadan. If a day breaks, start the next one honestly. Missed prayers belong on a small number. For religious questions, ask an imam or scholar you trust.
-
-## Before 8 February
-
-- Confirm your community's calendar once it is set.
-- Look at Fajr and Maghrib for your city in the first week of February.
-- Ask at work whether a short iftar gap is possible if Maghrib falls in working hours.
-- Keep one notification for Maghrib.
-- Put sleep on the plan, not only the meals.
-
-Ramadan 2027 is expected to start around 8 February 2027, subject to local moon sighting. Looking at Fajr and Maghrib once beforehand means the first week of fasting does not start with a search for the times.
+Before 8 February: confirm the community calendar, look at Fajr and Maghrib for your city in the first week of February, ask at work about a short iftar gap, keep one Maghrib notification, and put sleep on the plan. If the household spans two time zones, put both cities on the same page.
