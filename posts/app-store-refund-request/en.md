@@ -48,7 +48,7 @@ Source: [Apple's refund status page](https://support.apple.com/en-us/118224). Th
 
 ## Is there a right to a refund?
 
-It depends on where you live. Apple's US and Canadian terms both state that [all transactions are final](https://www.apple.com/legal/internet-services/itunes/us/terms.html), which means approval is Apple's choice unless a law says otherwise. Apple also notes that refund eligibility varies by country.
+It depends on where you live. Apple's [US](https://www.apple.com/legal/internet-services/itunes/us/terms.html) and [Canadian](https://www.apple.com/legal/internet-services/itunes/ca/terms.html) terms both state that all transactions are final. They offer a replacement or a refund, as Apple decides, if technical problems prevent or unreasonably delay delivery. A law where you live may give you more. Apple also notes that refund eligibility varies by country.
 
 ### United Kingdom
 
@@ -60,7 +60,15 @@ The first is changing your mind. [Apple's UK terms](https://www.apple.com/legal/
 - You may still owe something for what was supplied before you canceled.
 - Some contracts are [excluded from the new rules](https://www.legislation.gov.uk/ukpga/2024/13/schedule/22).
 
-A subscription taken out before 2027 stays under the older 2013 regulations, even if it renews later, so do not assume the renewal cooling-off period applies to it. Check Apple's terms for your purchase as well.
+A subscription taken out before 2027 stays under the older 2013 regulations, even if it renews later, so do not assume the renewal cooling-off period applies to it.
+
+Apple's own terms are a separate source. The [UK terms](https://www.apple.com/legal/internet-services/itunes/uk/terms.html), updated on December 9, 2026, give 14 days to withdraw from a subscription without a reason, counted from:
+
+- the date of your receipt for the subscription contract. Apple says it refunds any payment you made.
+- the end of a free trial or discounted period, where there was one. Apple refunds the payment less a proportionate amount for the service already provided.
+- a renewal for 12 months or more, where that applies. The same deduction can be made.
+
+The terms do not say how this applies to a subscription you took out before the update, so ask Apple if yours is older. To withdraw, go to Purchase History in your Apple Account.
 
 The second is a fault. Digital content you paid for must meet quality standards. If it does not, the Consumer Rights Act sets out [repair or replacement first, and in some cases a price reduction](https://www.legislation.gov.uk/ukpga/2015/15/section/42). Where a price reduction is due, it can be up to the full amount, and the money must arrive [within 14 days of the trader agreeing to it](https://www.legislation.gov.uk/ukpga/2015/15/section/44), by the same payment method and without a fee.
 
@@ -74,7 +82,7 @@ Rules are provincial. In British Columbia you may cancel an online purchase that
 
 ### United States
 
-There is no general federal right to return a working app. State law may help with something that was misdescribed. For a wrong charge, the useful tool is your credit card. The Consumer Financial Protection Bureau says to send a [written billing error notice within 60 calendar days](https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/) of the statement, and the card company must acknowledge it within 30 days.
+Do not assume a federal right to return an app just because you changed your mind. State law may help with something that was misdescribed. For a wrong charge, the useful tool is your credit card. The Consumer Financial Protection Bureau says to send a [written billing error notice within 60 calendar days](https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/) of the statement, and the card company must acknowledge it within 30 days.
 
 ## If Apple says no
 
