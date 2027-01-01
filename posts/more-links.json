@@ -1,0 +1,61 @@
+{
+ "en": {
+  "additive-risk-without-panic": {
+   "gb-e-numbers-explained-food-labels": "What the additive codes mean."
+  },
+  "gb-e-numbers-explained-food-labels": {
+   "additive-risk-without-panic": "How to judge the risk once the code is known."
+  },
+  "ai-photo-generator-from-photo": {
+   "ai-video-generator-from-image": "The next step: moving the finished still."
+  },
+  "ai-video-generator-from-image": {
+   "ai-photo-generator-from-photo": "How to prepare the still that a clip starts from."
+  },
+  "gb-photo-to-video-ai-vs-live-photo": {
+   "ai-video-generator-from-image": "How the AI method works in detail."
+  },
+  "below-market-means-a-comparison": {
+   "property-in-turkey-for-sale-compare": "The same comparison applied to listings in Turkey."
+  },
+  "ca-food-scanner-app-canadian-labels": {
+   "ca-added-sugars-nutrition-facts-table": "A line on the scanned label explained."
+  },
+  "ca-front-of-package-symbol-and-nutrition-facts": {
+   "ca-added-sugars-nutrition-facts-table": "The symbol covers sugars; this explains the sugar line."
+  },
+  "gb-how-to-read-nutrition-labels-uk": {
+   "gb-e-numbers-explained-food-labels": "The codes in the ingredient list beside the nutrition table."
+  },
+  "gb-ultra-processed-food-app-spot-upf": {
+   "gb-e-numbers-explained-food-labels": "Codes a reader meets when checking the ingredient list."
+  },
+  "us-food-scanner-app-for-ingredients": {
+   "us-added-sugar-on-nutrition-facts-label": "A label line that a photo of the label shows.",
+   "us-artificial-food-dyes-label-names": "Ingredient names to look for in the photo."
+  },
+  "us-ultra-processed-foods-how-to-spot": {
+   "us-artificial-food-dyes-label-names": "Dyes are among the ingredients to look for."
+  },
+  "us-prayer-tracker-app": {
+   "prayer-log-for-a-busy-week": "How to keep the record going in practice."
+  }
+ },
+ "de": {
+  "ch-lebensmittel-scanner-app-inhaltsstoffe": {
+   "naehrwerttabelle-in-dreissig-sekunden": "The nutrition table beside the ingredient list."
+  },
+  "ch-ramadan-schweiz-gebetszeiten-planen": {
+   "ch-gebetszeiten-zuerich-bern-basel": "Why the times differ between Swiss cities."
+  },
+  "de-gebetszeiten-im-arbeitsalltag-planen": {
+   "gebetszeiten-serie-und-qada": "What to do with a prayer missed at work."
+  },
+  "gebetszeiten-serie-und-qada": {
+   "de-gebetszeiten-im-arbeitsalltag-planen": "Planning that avoids missed prayers."
+  },
+  "de-ramadan-gebetszeiten-und-fasten-planen": {
+   "de-gebetszeiten-im-arbeitsalltag-planen": "Fasting days are often working days."
+  }
+ }
+}

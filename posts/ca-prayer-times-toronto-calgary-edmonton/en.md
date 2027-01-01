@@ -2,6 +2,7 @@
 title: Prayer Times in Toronto, Calgary and Edmonton: Planning Salah Through Canadian Seasons
 description: Why prayer times differ between Toronto, Calgary, Edmonton and Vancouver, how long summer days and short winter days affect fasting and prayer, and how to keep track.
 date: 2026-12-26
+updated: 2026-12-31
 keywords: prayer times toronto
 section: Canada
 country: CA

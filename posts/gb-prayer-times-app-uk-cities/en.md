@@ -2,6 +2,7 @@
 title: Prayer Times App: Keeping Track of Salah Across UK Cities and Seasons
 description: What to look for in a prayer times app in the UK, why times differ between cities and seasons, and how to keep a simple record of each prayer.
 date: 2026-12-26
+updated: 2026-12-31
 keywords: prayer times app
 section: United Kingdom
 country: GB
