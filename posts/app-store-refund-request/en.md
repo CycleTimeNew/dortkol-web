@@ -2,6 +2,7 @@
 title: App Store refund: how to ask, how long it takes, your rights
 description: Request an App Store refund at reportaproblem.apple.com, see how long each payment method takes, and know what consumer law adds in the US, UK, Canada, Australia.
 date: 2026-12-31
+updated: 2027-01-01
 slug: app-store-refund-request
 keywords: app store refund, apple refund request, report a problem apple, how to get a refund from the app store, app store refund time
 section: iPhone basics

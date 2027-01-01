@@ -2,6 +2,7 @@
 title: How to cancel a subscription on iPhone, and what happens next
 description: The steps to cancel an iPhone subscription, when to end a free trial, what to do if the Cancel button is missing, and how family sharing changes it.
 date: 2026-12-31
+updated: 2027-01-01
 slug: cancel-iphone-subscriptions
 keywords: how to cancel subscription on iphone, cancel app store subscription, cancel free trial iphone, cancel apple subscription, iphone subscriptions list
 section: iPhone basics

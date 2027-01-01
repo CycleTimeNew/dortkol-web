@@ -2,6 +2,7 @@
 title: Nutri-Score Bedeutung: Was die Buchstaben A bis E im Supermarkt aussagen
 description: Was der Nutri-Score bedeutet, wie die Stufen A bis E zustande kommen und wie Sie ihn beim Einkauf in Deutschland sinnvoll mit der Nährwerttabelle vergleichen.
 date: 2026-12-26
+updated: 2026-12-31
 keywords: nutri score bedeutung
 section: Deutschland
 country: DE

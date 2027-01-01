@@ -2,6 +2,7 @@
 title: Nutri-Score Schweiz: Wie die freiwillige Kennzeichnung beim Einkauf hilft
 description: Der Nutri-Score ist in der Schweiz eine freiwillige Kennzeichnung. Was die Skala A bis E zeigt, wo sie auf der Packung steht und wie sie zur Nährwerttabelle passt.
 date: 2026-12-26
+updated: 2026-12-31
 keywords: nutri score schweiz
 section: Schweiz
 country: CH
