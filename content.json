@@ -5,6 +5,7 @@
    "name": "FoodScore AI",
    "url": "https://foodscore.dortkol.app",
    "ios": "https://apps.apple.com/app/id6777368862",
+   "android": "",
    "screen_locales": [
     "tr"
    ]
@@ -14,6 +15,7 @@
    "name": "Lora AI",
    "url": "https://lora.dortkol.app",
    "ios": "https://apps.apple.com/app/id6809703262",
+   "android": "",
    "screen_locales": [
     "tr",
     "en"
@@ -24,6 +26,7 @@
    "name": "Vakit",
    "url": "https://vakit.dortkol.app",
    "ios": "https://apps.apple.com/app/id6792342281",
+   "android": "https://play.google.com/store/apps/details?id=com.resourcesops.vakit",
    "screen_locales": [
     "tr",
     "en",
@@ -37,6 +40,7 @@
    "name": "Fırsat Bul",
    "url": "https://firsatbul.dortkol.app",
    "ios": "https://apps.apple.com/app/id6799500807",
+   "android": "https://play.google.com/store/apps/details?id=com.resourcesops.evfirsatbulucu",
    "screen_locales": [
     "tr",
     "en"
@@ -54,7 +58,8 @@
     "language": "Language",
     "nav_label": "Site",
     "rights": "All rights reserved.",
-    "ios_aria": "Download on the App Store"
+    "ios_aria": "Download on the App Store",
+    "android_aria": "Get it on Google Play"
    },
    "lora": {
     "lead": "One photo. Endless new you.",
@@ -79,7 +84,8 @@
     "language": "Dil",
     "nav_label": "Site",
     "rights": "Tüm hakları saklıdır.",
-    "ios_aria": "App Store'dan indir"
+    "ios_aria": "App Store'dan indir",
+    "android_aria": "Google Play'den indir"
    },
    "lora": {
     "lead": "Tek fotoğraf. Sınırsız yeni sen.",
@@ -104,7 +110,8 @@
     "language": "Sprache",
     "nav_label": "Website",
     "rights": "Alle Rechte vorbehalten.",
-    "ios_aria": "Laden im App Store"
+    "ios_aria": "Laden im App Store",
+    "android_aria": "Jetzt bei Google Play"
    },
    "lora": {
     "lead": "Ein Foto. Unendlich viele neue Ichs.",
@@ -129,7 +136,8 @@
     "language": "Langue",
     "nav_label": "Site",
     "rights": "Tous droits réservés.",
-    "ios_aria": "Télécharger dans l’App Store"
+    "ios_aria": "Télécharger dans l’App Store",
+    "android_aria": "Disponible sur Google Play"
    },
    "lora": {
     "lead": "Une photo. Mille nouvelles facettes.",
@@ -154,7 +162,8 @@
     "language": "Idioma",
     "nav_label": "Sitio",
     "rights": "Todos los derechos reservados.",
-    "ios_aria": "Descárgalo en el App Store"
+    "ios_aria": "Descárgalo en el App Store",
+    "android_aria": "Disponible en Google Play"
    },
    "lora": {
     "lead": "Una foto. Infinitas versiones de ti.",
@@ -179,7 +188,8 @@
     "language": "Lingua",
     "nav_label": "Sito",
     "rights": "Tutti i diritti riservati.",
-    "ios_aria": "Scarica su App Store"
+    "ios_aria": "Scarica su App Store",
+    "android_aria": "Disponibile su Google Play"
    },
    "lora": {
     "lead": "Una foto. Infiniti nuovi te.",
@@ -204,7 +214,8 @@
     "language": "Idioma",
     "nav_label": "Site",
     "rights": "Todos os direitos reservados.",
-    "ios_aria": "Baixar na App Store"
+    "ios_aria": "Baixar na App Store",
+    "android_aria": "Disponível no Google Play"
    },
    "lora": {
     "lead": "Uma foto. Infinitas versões de você.",
@@ -229,7 +240,8 @@
     "language": "Taal",
     "nav_label": "Site",
     "rights": "Alle rechten voorbehouden.",
-    "ios_aria": "Download in de App Store"
+    "ios_aria": "Download in de App Store",
+    "android_aria": "Ontdek het op Google Play"
    },
    "lora": {
     "lead": "Eén foto. Eindeloos veel nieuwe jij.",
@@ -254,7 +266,8 @@
     "language": "Språk",
     "nav_label": "Webbplats",
     "rights": "Alla rättigheter förbehållna.",
-    "ios_aria": "Hämta i App Store"
+    "ios_aria": "Hämta i App Store",
+    "android_aria": "Ladda ned på Google Play"
    },
    "lora": {
     "lead": "Ett foto. Oändligt många nya du.",
@@ -279,7 +292,8 @@
     "language": "Sprog",
     "nav_label": "Websted",
     "rights": "Alle rettigheder forbeholdes.",
-    "ios_aria": "Hent i App Store"
+    "ios_aria": "Hent i App Store",
+    "android_aria": "Nu på Google Play"
    },
    "lora": {
     "lead": "Ét foto. Uendeligt mange nye dig.",
@@ -304,7 +318,8 @@
     "language": "Språk",
     "nav_label": "Nettsted",
     "rights": "Alle rettigheter forbeholdt.",
-    "ios_aria": "Last ned fra App Store"
+    "ios_aria": "Last ned fra App Store",
+    "android_aria": "Tilgjengelig på Google Play"
    },
    "lora": {
     "lead": "Ett bilde. Uendelig mange nye deg.",
@@ -329,7 +344,8 @@
     "language": "Kieli",
     "nav_label": "Sivusto",
     "rights": "Kaikki oikeudet pidätetään.",
-    "ios_aria": "Lataa App Storesta"
+    "ios_aria": "Lataa App Storesta",
+    "android_aria": "Saatavilla Google Playssa"
    },
    "lora": {
     "lead": "Yksi kuva. Rajattomasti uutta sinua.",
@@ -354,7 +370,8 @@
     "language": "Język",
     "nav_label": "Witryna",
     "rights": "Wszelkie prawa zastrzeżone.",
-    "ios_aria": "Pobierz z App Store"
+    "ios_aria": "Pobierz z App Store",
+    "android_aria": "Pobierz z Google Play"
    },
    "lora": {
     "lead": "Jedno zdjęcie. Nieskończenie wiele nowych odsłon Ciebie.",
@@ -379,7 +396,8 @@
     "language": "Jazyk",
     "nav_label": "Web",
     "rights": "Všechna práva vyhrazena.",
-    "ios_aria": "Stáhněte si v App Storu"
+    "ios_aria": "Stáhněte si v App Storu",
+    "android_aria": "Nyní na Google Play"
    },
    "lora": {
     "lead": "Jedna fotka. Nekonečně mnoho nových podob.",
@@ -404,7 +422,8 @@
     "language": "Jazyk",
     "nav_label": "Web",
     "rights": "Všetky práva vyhradené.",
-    "ios_aria": "Stiahnite si v App Store"
+    "ios_aria": "Stiahnite si v App Store",
+    "android_aria": "Získajte na Google Play"
    },
    "lora": {
     "lead": "Jedna fotka. Nekonečne veľa nových vás.",
@@ -429,7 +448,8 @@
     "language": "Nyelv",
     "nav_label": "Webhely",
     "rights": "Minden jog fenntartva.",
-    "ios_aria": "Letöltés az App Store-ból"
+    "ios_aria": "Letöltés az App Store-ból",
+    "android_aria": "Szerezd meg: Google Play"
    },
    "lora": {
     "lead": "Egy fotó. Végtelen sok új önmagad.",
@@ -454,7 +474,8 @@
     "language": "Limbă",
     "nav_label": "Site",
     "rights": "Toate drepturile rezervate.",
-    "ios_aria": "Descarcă din App Store"
+    "ios_aria": "Descarcă din App Store",
+    "android_aria": "Disponibil pe Google Play"
    },
    "lora": {
     "lead": "O fotografie. Nenumărate versiuni noi ale tale.",
@@ -479,7 +500,8 @@
     "language": "Език",
     "nav_label": "Сайт",
     "rights": "Всички права запазени.",
-    "ios_aria": "Изтеглете от App Store"
+    "ios_aria": "Изтеглете от App Store",
+    "android_aria": "Изтеглете от Google Play"
    },
    "lora": {
     "lead": "Една снимка. Безброй нови вас.",
@@ -504,7 +526,8 @@
     "language": "Γλώσσα",
     "nav_label": "Ιστότοπος",
     "rights": "Με την επιφύλαξη παντός δικαιώματος.",
-    "ios_aria": "Λήψη από το App Store"
+    "ios_aria": "Λήψη από το App Store",
+    "android_aria": "Διαθέσιμο στο Google Play"
    },
    "lora": {
     "lead": "Μία φωτογραφία. Αμέτρητοι νέοι εαυτοί.",
@@ -529,7 +552,8 @@
     "language": "Мова",
     "nav_label": "Сайт",
     "rights": "Усі права захищено.",
-    "ios_aria": "Завантажте в App Store"
+    "ios_aria": "Завантажте в App Store",
+    "android_aria": "Доступно в Google Play"
    },
    "lora": {
     "lead": "Одне фото. Безліч нових вас.",
@@ -554,7 +578,8 @@
     "language": "Язык",
     "nav_label": "Сайт",
     "rights": "Все права защищены.",
-    "ios_aria": "Загрузите в App Store"
+    "ios_aria": "Загрузите в App Store",
+    "android_aria": "Доступно в Google Play"
    },
    "lora": {
     "lead": "Одно фото. Сколько угодно новых образов.",
@@ -579,7 +604,8 @@
     "language": "Jezik",
     "nav_label": "Stranica",
     "rights": "Sva prava pridržana.",
-    "ios_aria": "Preuzmite na App Store"
+    "ios_aria": "Preuzmite na App Store",
+    "android_aria": "Nabavite na Google Play"
    },
    "lora": {
     "lead": "Jedna fotografija. Bezbroj novih izgleda.",
@@ -604,7 +630,8 @@
     "language": "Језик",
     "nav_label": "Сајт",
     "rights": "Сва права задржана.",
-    "ios_aria": "Преузмите на App Store"
+    "ios_aria": "Преузмите на App Store",
+    "android_aria": "Набавите на Google Play"
    },
    "lora": {
     "lead": "Једна фотографија. Безброј нових изгледа.",
@@ -629,7 +656,8 @@
     "language": "Jezik",
     "nav_label": "Spletno mesto",
     "rights": "Vse pravice pridržane.",
-    "ios_aria": "Prenesite iz App Store"
+    "ios_aria": "Prenesite iz App Store",
+    "android_aria": "Na voljo v Google Play"
    },
    "lora": {
     "lead": "Ena fotografija. Neskončno novih videzov.",
@@ -654,7 +682,8 @@
     "language": "Kalba",
     "nav_label": "Svetainė",
     "rights": "Visos teisės saugomos.",
-    "ios_aria": "Atsisiųskite iš App Store"
+    "ios_aria": "Atsisiųskite iš App Store",
+    "android_aria": "Gaukite Google Play"
    },
    "lora": {
     "lead": "Viena nuotrauka. Begalė naujų įvaizdžių.",
@@ -679,7 +708,8 @@
     "language": "Valoda",
     "nav_label": "Vietne",
     "rights": "Visas tiesības aizsargātas.",
-    "ios_aria": "Lejupielādējiet App Store"
+    "ios_aria": "Lejupielādējiet App Store",
+    "android_aria": "Iegūstiet vietnē Google Play"
    },
    "lora": {
     "lead": "Viens foto. Bezgala daudz jaunu izskatu.",
@@ -704,7 +734,8 @@
     "language": "Keel",
     "nav_label": "Sait",
     "rights": "Kõik õigused kaitstud.",
-    "ios_aria": "Laadi alla App Store'ist"
+    "ios_aria": "Laadi alla App Store'ist",
+    "android_aria": "Hanki see Google Playst"
    },
    "lora": {
     "lead": "Üks foto. Lõputult uusi sind.",
@@ -729,7 +760,8 @@
     "language": "اللغة",
     "nav_label": "الموقع",
     "rights": "جميع الحقوق محفوظة.",
-    "ios_aria": "حمّله من App Store"
+    "ios_aria": "حمّله من App Store",
+    "android_aria": "احصل عليه من Google Play"
    },
    "lora": {
     "lead": "صورة واحدة. وإطلالات جديدة لا تنتهي.",
@@ -754,7 +786,8 @@
     "language": "שפה",
     "nav_label": "אתר",
     "rights": "כל הזכויות שמורות.",
-    "ios_aria": "להורדה ב-App Store"
+    "ios_aria": "להורדה ב-App Store",
+    "android_aria": "זמין ב-Google Play"
    },
    "lora": {
     "lead": "תמונה אחת. אינסוף גרסאות חדשות שלכם.",
@@ -779,7 +812,8 @@
     "language": "زبان",
     "nav_label": "سایت",
     "rights": "همهٔ حقوق محفوظ است.",
-    "ios_aria": "دانلود از App Store"
+    "ios_aria": "دانلود از App Store",
+    "android_aria": "دریافت از Google Play"
    },
    "lora": {
     "lead": "یک عکس. بی‌نهایت چهرهٔ تازه از شما.",
@@ -804,7 +838,8 @@
     "language": "زبان",
     "nav_label": "سائٹ",
     "rights": "جملہ حقوق محفوظ ہیں۔",
-    "ios_aria": "App Store سے ڈاؤن لوڈ کریں"
+    "ios_aria": "App Store سے ڈاؤن لوڈ کریں",
+    "android_aria": "اسے Google Play پر حاصل کریں"
    },
    "lora": {
     "lead": "ایک تصویر۔ آپ کے بے شمار نئے روپ۔",
@@ -829,7 +864,8 @@
     "language": "भाषा",
     "nav_label": "साइट",
     "rights": "सर्वाधिकार सुरक्षित।",
-    "ios_aria": "App Store से डाउनलोड करें"
+    "ios_aria": "App Store से डाउनलोड करें",
+    "android_aria": "इसे Google Play पर पाएँ"
    },
    "lora": {
     "lead": "एक फ़ोटो। आपके अनगिनत नए रूप।",
@@ -854,7 +890,8 @@
     "language": "ভাষা",
     "nav_label": "সাইট",
     "rights": "সর্বস্বত্ব সংরক্ষিত।",
-    "ios_aria": "App Store থেকে ডাউনলোড করুন"
+    "ios_aria": "App Store থেকে ডাউনলোড করুন",
+    "android_aria": "Google Play-তে পাবেন"
    },
    "lora": {
     "lead": "একটি ছবি। নতুন আপনি, অফুরন্ত।",
@@ -879,7 +916,8 @@
     "language": "மொழி",
     "nav_label": "தளம்",
     "rights": "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
-    "ios_aria": "App Store-இல் பதிவிறக்கவும்"
+    "ios_aria": "App Store-இல் பதிவிறக்கவும்",
+    "android_aria": "இதை Google Play-இல் பெறுக"
    },
    "lora": {
     "lead": "ஒரு புகைப்படம். எண்ணற்ற புதிய நீங்கள்.",
@@ -904,7 +942,8 @@
     "language": "భాష",
     "nav_label": "సైట్",
     "rights": "అన్ని హక్కులు ప్రత్యేకించబడినవి.",
-    "ios_aria": "App Storeలో డౌన్‌లోడ్ చేయండి"
+    "ios_aria": "App Storeలో డౌన్‌లోడ్ చేయండి",
+    "android_aria": "దీన్ని Google Playలో పొందండి"
    },
    "lora": {
     "lead": "ఒక్క ఫోటో. ఎన్నో కొత్త మీరు.",
@@ -929,7 +968,8 @@
     "language": "भाषा",
     "nav_label": "साइट",
     "rights": "सर्व हक्क राखीव.",
-    "ios_aria": "App Store वरून डाउनलोड करा"
+    "ios_aria": "App Store वरून डाउनलोड करा",
+    "android_aria": "हे Google Play वर मिळवा"
    },
    "lora": {
     "lead": "एक फोटो. अगणित नवे तुम्ही.",
@@ -954,7 +994,8 @@
     "language": "ภาษา",
     "nav_label": "เว็บไซต์",
     "rights": "สงวนลิขสิทธิ์",
-    "ios_aria": "ดาวน์โหลดบน App Store"
+    "ios_aria": "ดาวน์โหลดบน App Store",
+    "android_aria": "ดาวน์โหลดได้ที่ Google Play"
    },
    "lora": {
     "lead": "รูปเดียว คุณในแบบใหม่ไม่รู้จบ",
@@ -979,7 +1020,8 @@
     "language": "Ngôn ngữ",
     "nav_label": "Trang web",
     "rights": "Bảo lưu mọi quyền.",
-    "ios_aria": "Tải về trên App Store"
+    "ios_aria": "Tải về trên App Store",
+    "android_aria": "Tải nội dung trên Google Play"
    },
    "lora": {
     "lead": "Một bức ảnh. Vô vàn phiên bản mới của bạn.",
@@ -1004,7 +1046,8 @@
     "language": "Bahasa",
     "nav_label": "Situs",
     "rights": "Hak cipta dilindungi undang-undang.",
-    "ios_aria": "Download di App Store"
+    "ios_aria": "Download di App Store",
+    "android_aria": "Tersedia di Google Play"
    },
    "lora": {
     "lead": "Satu foto. Tampilan baru tanpa batas.",
@@ -1029,7 +1072,8 @@
     "language": "Bahasa",
     "nav_label": "Laman",
     "rights": "Hak cipta terpelihara.",
-    "ios_aria": "Muat turun di App Store"
+    "ios_aria": "Muat turun di App Store",
+    "android_aria": "Dapatkannya di Google Play"
    },
    "lora": {
     "lead": "Satu foto. Gaya baharu tanpa had.",
@@ -1054,7 +1098,8 @@
     "language": "Wika",
     "nav_label": "Site",
     "rights": "Nakalaan ang lahat ng karapatan.",
-    "ios_aria": "I-download sa App Store"
+    "ios_aria": "I-download sa App Store",
+    "android_aria": "Kunin sa Google Play"
    },
    "lora": {
     "lead": "Isang litrato. Walang katapusang bagong ikaw.",
@@ -1079,7 +1124,8 @@
     "language": "语言",
     "nav_label": "网站",
     "rights": "保留所有权利。",
-    "ios_aria": "在 App Store 下载"
+    "ios_aria": "在 App Store 下载",
+    "android_aria": "下载应用，请到 Google Play"
    },
    "lora": {
     "lead": "一张照片，变出无数个新的你。",
@@ -1104,7 +1150,8 @@
     "language": "語言",
     "nav_label": "網站",
     "rights": "保留一切權利。",
-    "ios_aria": "在 App Store 下載"
+    "ios_aria": "在 App Store 下載",
+    "android_aria": "立即在 Google Play 下載"
    },
    "lora": {
     "lead": "一張照片，變出無數個新的你。",
@@ -1129,7 +1176,8 @@
     "language": "言語",
     "nav_label": "サイト",
     "rights": "無断複写・転載を禁じます。",
-    "ios_aria": "App Storeからダウンロード"
+    "ios_aria": "App Storeからダウンロード",
+    "android_aria": "Google Play で手に入れよう"
    },
    "lora": {
     "lead": "1枚の写真から、新しい自分が無限に。",
@@ -1154,7 +1202,8 @@
     "language": "언어",
     "nav_label": "사이트",
     "rights": "모든 권리 보유.",
-    "ios_aria": "App Store에서 다운로드하기"
+    "ios_aria": "App Store에서 다운로드하기",
+    "android_aria": "Google Play에서 다운로드하기"
    },
    "lora": {
     "lead": "사진 한 장. 끝없이 새로운 나.",
@@ -1179,7 +1228,8 @@
     "language": "Тіл",
     "nav_label": "Сайт",
     "rights": "Барлық құқықтар қорғалған.",
-    "ios_aria": "App Store-дан жүктеп алыңыз"
+    "ios_aria": "App Store-дан жүктеп алыңыз",
+    "android_aria": "Google Play-ден жүктеп алыңыз"
    },
    "lora": {
     "lead": "Бір фото. Шексіз жаңа бейнеңіз.",
@@ -1204,7 +1254,8 @@
     "language": "Dil",
     "nav_label": "Sayt",
     "rights": "Bütün hüquqlar qorunur.",
-    "ios_aria": "App Store-dan yükləyin"
+    "ios_aria": "App Store-dan yükləyin",
+    "android_aria": "Google Play-dən əldə edin"
    },
    "lora": {
     "lead": "Bir foto. Sonsuz yeni siz.",
@@ -1229,7 +1280,8 @@
     "language": "Til",
     "nav_label": "Sayt",
     "rights": "Barcha huquqlar himoyalangan.",
-    "ios_aria": "App Store’dan yuklab oling"
+    "ios_aria": "App Store’dan yuklab oling",
+    "android_aria": "Google Play’dan yuklab oling"
    },
    "lora": {
     "lead": "Bitta surat. Cheksiz yangi siz.",
@@ -1254,7 +1306,8 @@
     "language": "Lugha",
     "nav_label": "Tovuti",
     "rights": "Haki zote zimehifadhiwa.",
-    "ios_aria": "Pakua kwenye App Store"
+    "ios_aria": "Pakua kwenye App Store",
+    "android_aria": "Ipate kwenye Google Play"
    },
    "lora": {
     "lead": "Picha moja. Wewe mpya, bila kikomo.",

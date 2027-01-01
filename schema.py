@@ -93,7 +93,7 @@ def app_node(app, lang, text, site_url, shot_url):
         # Free download in every storefront. Rich Results Test flags a missing priceCurrency even at
         # price 0, so the currency of the developer's home storefront (TR) is given.
         node.update({
-            "installUrl": app["ios"], "downloadUrl": app["ios"], "sameAs": [app["ios"]],
+            "installUrl": app["ios"], "downloadUrl": app["ios"], "sameAs": [u for u in (app["ios"], app["android"]) if u],
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY", "url": app["ios"]},
         })
     if f["released"]:
