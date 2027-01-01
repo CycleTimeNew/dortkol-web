@@ -26,7 +26,7 @@ The same terms say you are charged no more than 24 hours before a new period sta
 | Windows PC | Apple Music or Apple TV app, your name, View My Account, Subscriptions, Manage |
 | Android phone or any browser | Sign in at account.apple.com and open Subscriptions |
 
-If you hold several Apple services at once, the list may also show Cancel All Services. The iPhone guide has [the same screen](https://support.apple.com/guide/iphone/see-your-purchases-and-subscriptions-iph4e3e7324f/ios) for changing plans, restarting an expired subscription, and turning on emailed renewal receipts. That last switch is worth a second of your time. A yearly plan you forgot about is much easier to catch when a receipt lands in your inbox.
+Turn on a calendar reminder for any yearly plan. A plan you forgot about is much easier to catch before it renews than after.
 
 ## No Cancel button
 
@@ -43,7 +43,7 @@ If the subscription is missing from the list altogether, work through these in o
 
 Say you start a seven-day trial on Monday at 9 a.m. It ends the following Monday at 9 a.m. The safe deadline is Sunday at 9 a.m., not Sunday night. Set a reminder for Saturday and you have a full day of slack.
 
-Can you cancel the moment you sign up? Yes, and for an app you only want to test, that removes the risk of forgetting. There is one catch to know about. For Apple's own services, the terms say a canceled trial cannot be reactivated, and some trials may stop working right away. Read the text on the cancel screen before you confirm, because it states the date your access ends.
+Can you cancel the moment you sign up? Yes, and for an app you only want to test, that removes the risk of forgetting. There is one catch to know about. For Apple's own services, [the terms](https://www.apple.com/legal/internet-services/itunes/us/terms.html) say a canceled trial cannot be reactivated. Do not assume that access continues until the trial's end date. Read the text on the cancel screen before you confirm, because it states the date your access ends.
 
 ## What you keep after canceling
 
@@ -61,16 +61,16 @@ Some subscriptions also come with a commitment to a set number of billing period
 
 ## Family sharing adds a second person
 
-[Shared subscriptions](https://support.apple.com/guide/iphone/share-subscriptions-iph6e7917d3f/ios) can be used by the group, but there is still one owner. If the organizer has purchase sharing on, family members' purchases are billed to the organizer's payment method. That produces a common puzzle: a charge on your card for something you cannot see or cancel.
+A subscription can be shared in a family group, but it still has one owner. Apple says [you can't cancel a family member's subscription](https://support.apple.com/en-us/118428); the person whose Apple Account is on the receipt has to do it. Purchases can also be [charged to the organizer's shared payment method](https://support.apple.com/en-us/118223). That produces a common puzzle: a charge on your card for something you cannot cancel.
 
-The organizer has two routes. Ask the person who bought it to cancel on their own device. Or stop sharing the payment method, so that future purchases are not billed to you. To stop sharing one subscription without canceling it, open Settings, Family, Subscriptions and turn off Share with Family for that item.
+The organizer has two routes. Ask the person who bought it to cancel on their own device. Or stop sharing the payment method, so that future purchases are not billed to you.
 
 ## Rules that help you, by country
 
 You do not need a law to press Cancel. These rules matter when a company makes leaving hard or renews without warning.
 
 - **United States:** there is no single federal rule for every subscription. The Restore Online Shoppers' Confidence Act covers "negative option" offers sold online, where [your silence counts as a yes](https://ag.nv.gov/uploadedFiles/agnvgov/Content/News/PR/2019_PR/2019-12-3%20Comment%20Letter%20of%2023%20State%20Attorneys%20General.pdf), such as a free trial that turns into a paid plan. For those, the seller must [disclose the material terms before taking your billing details, get your express informed consent, and give you a simple way to stop recurring charges](https://www.gibsondunn.com/wp-content/uploads/2026/02/ftc-restarts-negative-option-rulemaking-after-eighth-circuit-vacatur-enforcement-under-rosca-continues.pdf). The broader federal "click-to-cancel" rule was struck down in July 2025. Many states have renewal laws of their own.
-- **United Kingdom:** the subscription chapter of the Digital Markets, Competition and Consumers Act 2024 [comes into force on January 1, 2027](https://www.legislation.gov.uk/uksi/2026/1365/made). The [government's guidance](https://assets.publishing.service.gov.uk/media/6b198c6032c9f5eec411ecb6/subscription-contracts-rules-guidance.pdf) says the new rules cover contracts entered into on or after that date, with reminder notices, an easy way to end the contract, and 14-day cooling-off periods at the start and after some renewals. A subscription you took out before then is not covered, even when it renews. The Act also [leaves out some types of contract](https://www.legislation.gov.uk/ukpga/2024/13/schedule/22), so not every recurring payment is covered.
+- **United Kingdom:** the subscription chapter of the Digital Markets, Competition and Consumers Act 2024 [applies from January 1, 2027](https://www.legislation.gov.uk/uksi/2026/1365/made). The [government's guidance](https://assets.publishing.service.gov.uk/media/6b198c6032c9f5eec411ecb6/subscription-contracts-rules-guidance.pdf) says the new rules cover contracts entered into on or after that date, with reminder notices, an easy way to end the contract, and 14-day cooling-off periods at the start, after a free or discounted trial ends, and after renewal onto a term of 12 months or more. A subscription you took out before then is not covered, even when it renews. The Act also [leaves out some types of contract](https://www.legislation.gov.uk/ukpga/2024/13/schedule/22), so not every recurring payment is covered.
 - **Canada:** consumer rules are mostly provincial. In British Columbia, rules [in effect since August 1, 2026](https://news.gov.bc.ca/releases/2026AG0057-000915) let you cancel an automatic renewal before or after the renewal date. If the renewal term is longer than 60 days and you cancel after it starts, you get [part of your money back](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/04002_04), not necessarily all of it. Gym and similar personal service contracts have separate rules there, and contracts below a set value are left out. In Quebec, [since September 12, 2026](https://educaloi.qc.ca/en/legal-news/online-subscriptions-youre-allowed-to-change-your-mind/), a seller must offer an [easy-to-find cancel button](https://www.opc.gouv.qc.ca/en/consumer/new-protections) for ongoing contracts made online that you are entitled to end for any reason.
 - **Australia:** a ban on subscription traps [passed Parliament on July 2, 2026](https://ministers.treasury.gov.au/ministers/andrew-leigh-2025/media-releases/unfair-trading-tricks-and-traps-be-banned). It does not apply until July 1, 2027.
 
