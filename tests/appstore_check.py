@@ -5,7 +5,7 @@ claims something the store no longer says. Fails when a fact drifted; prints wha
   python3 tests/appstore_check.py
 
 Checked per app: released or not, storefront titles (TR/US/DE/GB), free download, primary genre,
-minimum iOS version, release date, age rating. Ratings are printed for information only: Google does
+minimum iOS version, release date, age rating. The about text must name exactly the released apps. Ratings are printed for information only: Google does
 not allow App Store ratings to be marked up on this site, so they never go into the JSON-LD.
 """
 import json, os, sys, urllib.request
@@ -53,6 +53,12 @@ def main():
                 problems.append(f"{key}: {what} is {want!r} in schema.json, App Store says {have!r}")
         ratings = {c: (v["averageUserRating"], v["userRatingCount"]) for c, v in got.items() if v and v["userRatingCount"]}
         print(f"{key}: v{r['version']}, ratings (info only, not marked up): {ratings or 'none'}")
+    # The about text names the apps that are in the stores: all of them, and no app that is not released.
+    names = {a["key"]: a["name"] for a in json.load(open(os.path.join(ROOT, "content.json"), encoding="utf-8"))["apps"]}
+    for lang, a in facts["about"].items():
+        for key, f in facts["apps"].items():
+            if (names[key] in a["body"]) != f["live"]:
+                problems.append(f'about ({lang}): {names[key]} is {"missing from" if f["live"] else "named in"} the text, but live is {f["live"]}')
     for p in problems:
         print("DRIFT", p)
     print("OK" if not problems else f"{len(problems)} fact(s) out of date: update schema.json, then python3 build.py")
