@@ -6,9 +6,9 @@ keywords: nutri score schweiz
 section: Schweiz
 country: CH
 ---
-In der Schweiz ist der Nutri-Score eine freiwillige Kennzeichnung. Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV) ist die Anlaufstelle. Unternehmen können ihre Marke registrieren und das Logo auf der Vorderseite nutzen. Die Lizenz ist kostenlos, die Nutzung aber an Bedingungen gebunden. Wer mit der Kennzeichnung beginnt, soll sie innerhalb der vorgesehenen Frist auf dem Sortiment der Marke umsetzen. Fehlt der Score auf einer Packung bei Migros, Coop oder einem anderen Laden, ist das kein Urteil. Es heisst nur, dass diese Packung ihn nicht trägt.
+In der Schweiz ist der Nutri-Score eine freiwillige Kennzeichnung. Das [Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV)](https://www.blv.admin.ch/de/nutri-score-de) ist die Anlaufstelle. Unternehmen, die den Score nur in der Schweiz einführen, registrieren die Marke beim BLV. Die Lizenz ist kostenlos, die Nutzung aber an Bedingungen gebunden. Wer mit der Kennzeichnung beginnt, soll sie innerhalb von 24 Monaten auf den Verpackungen der Marke umsetzen und Produktdaten an das BLV übermitteln. Die Schweiz gehört mit Deutschland und weiteren Staaten zu den Ländern, die den Score gemeinsam koordinieren. Fehlt der Score auf einer Packung bei Migros, Coop oder einem anderen Laden, ist das kein Urteil. Es heisst nur, dass diese Packung ihn nicht trägt. Die Schweizer Pflichtkennzeichnung bleibt die Nährwerttabelle, nicht der freiwillige Score.
 
-Das BLV beschreibt den Score als Hilfe, ähnliche Lebensmittel zu vergleichen. Er ersetzt die Schweizer Ernährungsempfehlungen nicht. Diese Seite folgt dieser Grenze. Sie ist keine Ernährungsberatung.
+Das BLV beschreibt den Score als Hilfe, ähnliche Lebensmittel zu vergleichen. Er ersetzt die Schweizer Ernährungsempfehlungen nicht. Diese Seite folgt dieser Grenze. Sie ist keine Ernährungsberatung. Wer eine Marke nur in der Schweiz kennzeichnet, registriert sie beim BLV unter nutri-score@blv.admin.ch. Wer dieselbe Marke auch in anderen Nutri-Score-Ländern führt, meldet sich bei Santé publique France; das BLV nimmt danach Kontakt auf. Die Schweizer Pflicht bleibt die Nährwertkennzeichnung auf der Packung, oft mehrsprachig. Der freiwillige Score steht daneben, nicht an ihrer Stelle.
 
 ## Die Skala A bis E
 

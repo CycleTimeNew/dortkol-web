@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
   "redirects": [
     {
       "source": "/index.html",
@@ -9,6 +10,146 @@
     {
       "source": "/:path+/index.html",
       "destination": "/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/us-property-in-turkey-for-sale-compare-listings",
+      "destination": "/blog/property-in-turkey-for-sale-compare/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/us-property-in-turkey-for-sale-compare-listings/",
+      "destination": "/blog/property-in-turkey-for-sale-compare/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gb-property-in-turkey-for-sale-compare",
+      "destination": "/blog/property-in-turkey-for-sale-compare/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gb-property-in-turkey-for-sale-compare/",
+      "destination": "/blog/property-in-turkey-for-sale-compare/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca-property-in-turkey-for-sale-compare",
+      "destination": "/blog/property-in-turkey-for-sale-compare/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca-property-in-turkey-for-sale-compare/",
+      "destination": "/blog/property-in-turkey-for-sale-compare/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/us-ai-photo-generator-from-photo",
+      "destination": "/blog/ai-photo-generator-from-photo/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/us-ai-photo-generator-from-photo/",
+      "destination": "/blog/ai-photo-generator-from-photo/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca-ai-photo-generator-from-your-photo",
+      "destination": "/blog/ai-photo-generator-from-photo/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca-ai-photo-generator-from-your-photo/",
+      "destination": "/blog/ai-photo-generator-from-photo/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/us-ai-video-generator-from-image",
+      "destination": "/blog/ai-video-generator-from-image/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/us-ai-video-generator-from-image/",
+      "destination": "/blog/ai-video-generator-from-image/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gb-ai-video-generator-from-photo",
+      "destination": "/blog/ai-video-generator-from-image/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gb-ai-video-generator-from-photo/",
+      "destination": "/blog/ai-video-generator-from-image/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca-photo-to-video-ai-short-clips",
+      "destination": "/blog/ai-video-generator-from-image/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca-photo-to-video-ai-short-clips/",
+      "destination": "/blog/ai-video-generator-from-image/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/de-immobilien-tuerkei-kaufen-inserate-vergleichen",
+      "destination": "/de/blog/immobilien-tuerkei-kaufen-vergleichen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/de-immobilien-tuerkei-kaufen-inserate-vergleichen/",
+      "destination": "/de/blog/immobilien-tuerkei-kaufen-vergleichen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/ch-immobilien-tuerkei-kaufen-vergleichen",
+      "destination": "/de/blog/immobilien-tuerkei-kaufen-vergleichen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/ch-immobilien-tuerkei-kaufen-vergleichen/",
+      "destination": "/de/blog/immobilien-tuerkei-kaufen-vergleichen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/de-ki-bilder-erstellen-app-smartphone",
+      "destination": "/de/blog/ki-bilder-erstellen-mit-vorlagen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/de-ki-bilder-erstellen-app-smartphone/",
+      "destination": "/de/blog/ki-bilder-erstellen-mit-vorlagen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/ch-ki-bilder-erstellen-mit-vorlagen",
+      "destination": "/de/blog/ki-bilder-erstellen-mit-vorlagen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/ch-ki-bilder-erstellen-mit-vorlagen/",
+      "destination": "/de/blog/ki-bilder-erstellen-mit-vorlagen/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/de-ki-video-erstellen-aus-foto",
+      "destination": "/de/blog/ki-video-erstellen-aus-foto/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/de-ki-video-erstellen-aus-foto/",
+      "destination": "/de/blog/ki-video-erstellen-aus-foto/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/ch-ki-videos-erstellen-aus-foto",
+      "destination": "/de/blog/ki-video-erstellen-aus-foto/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/ch-ki-videos-erstellen-aus-foto/",
+      "destination": "/de/blog/ki-video-erstellen-aus-foto/",
       "permanent": true
     }
   ]

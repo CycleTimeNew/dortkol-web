@@ -41,6 +41,12 @@ Mark each prayer after you pray it, not from memory at midnight. Write a miss th
 
 Keep one notification, not five. Alerts you swipe away train you to ignore the next one.
 
+## One UK time zone, then the March clock change
+
+England, Scotland, Wales, and Northern Ireland share one civil time zone. Prayer times still differ by city because the sun does not rise at the same minute in Glasgow and London. The clock itself does not jump when you take a train from Manchester to Birmingham.
+
+The clock does jump twice a year. [GOV.UK](https://www.gov.uk/when-do-the-clocks-change) lists 28 March 2027 as the date clocks go forward at 1am, and 31 October 2027 as the date they go back at 2am. After each change, check that the app is showing the new local time for your city. A screenshot from the week before the change is the wrong timetable.
+
 ## A short UK checklist
 
 - Confirm the city after any train or flight.
@@ -48,5 +54,7 @@ Keep one notification, not five. Alerts you swipe away train you to ignore the n
 - Follow your mosque's Fajr and Isha method.
 - Mark what you prayed. Write what you missed.
 - Ask locally if midsummer times are unclear.
+
+The UK uses one civil clock from London to Glasgow. City differences come from latitude, not from a second time zone. After 28 March 2027, check that the app is on British Summer Time for the city you are in.
 
 A prayer times app earns its place when the city is right, the next window is visible, and the record stays honest. The rest is protecting a few minutes before the window closes.

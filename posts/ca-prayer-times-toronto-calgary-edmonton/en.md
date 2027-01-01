@@ -36,6 +36,12 @@ Mark each prayer after you pray it. Write a miss the same day. A streak is a rec
 
 Ramadan 2027 is expected to start around 8 February 2027, subject to local moon sighting. That will put fasting into Canada's winter, with short days in Edmonton and Calgary especially. The same habits apply: confirm the city, look at Fajr and Maghrib, and keep the record honest.
 
+## Time zones come before the timetable
+
+Canada does not run on one clock. Toronto and Vancouver can be three hours apart. Calgary and Edmonton share Mountain Time with each other, not with Toronto. A prayer times app that still has yesterday's city will be wrong even if the calculation method is right.
+
+Clock-change rules are provincial and territorial. Confirm whether your city changes clocks in March before you reuse a winter screenshot in spring. A traveller who lands in another province should change the city first, then check the local clock.
+
 ## A short checklist
 
 - Set the app to the city you are in.
@@ -44,4 +50,6 @@ Ramadan 2027 is expected to start around 8 February 2027, subject to local moon 
 - Keep one notification for the prayer you miss most.
 - Mark what you prayed. Write what you missed.
 
-Prayer times differ across Canadian cities because longitude, latitude, and season move the sun. Keeping the right city and the right method is most of the work.
+Canada does not run on one clock. Toronto and Vancouver can be three hours apart. Calgary and Edmonton share Mountain Time with each other, not with Toronto. Clock-change rules are provincial and territorial. Change the city first, then check the local clock.
+
+Prayer times differ across Canadian cities because longitude, latitude, season, and time zone all move the timetable. Keeping the right city and the right method is most of the work.
