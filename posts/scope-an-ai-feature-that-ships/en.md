@@ -1,9 +1,10 @@
 ---
 title: Scope an AI feature so a small studio can ship it
-description: One input, one output, and one honest limit. That is how an independent iOS studio decides which AI idea becomes an app and which stays a demo.
+description: One input, one output, and one honest limit. That is how an independent studio decides which AI idea becomes an app and which stays a demo.
 date: 2026-12-21
+updated: 2027-01-01
 ---
-A one-person studio does not run out of AI ideas. It runs out of finished surfaces. A demo can be a weekend. An app is a weekly habit someone can complete on one screen, plus a sentence about what the result is not allowed to mean. [Dörtkol Apps](https://dortkol.app/) is four iOS products that survived that cut: FoodScore AI, Lora AI, Vakit, and Fırsat Bul.
+A one-person studio does not run out of AI ideas. It runs out of finished surfaces. A demo can be a weekend. An app is a weekly habit someone can complete on one screen, plus a sentence about what the result is not allowed to mean. [Dörtkol Apps](https://dortkol.app/) is four products that survived that cut: FoodScore AI, Lora AI, Vakit, and Fırsat Bul.
 
 This is not a founding myth. It is the filter. [Fatih Selim Dörtkol](https://dortkol.app/about/) comes from banking technology, program and delivery management, business analysis, and AI transformation. That background matters here only as a habit: the thing you ship is smaller than the thing you pitched. Delivery work trains you to write the edge of the feature before you write the calendar.
 
@@ -37,7 +38,7 @@ Four apps side by side are not a random catalogue. Each one is a sentence with a
 
 ## Work the studio refuses
 
-- Shipping every platform in the same week. iOS is the delivery surface. Multiplying surfaces thins every product.
+- Shipping every platform in the same week. Multiplying surfaces thins every product.
 - A general chat that answers any question a little. This studio answers four jobs, not every job.
 - Invented ratings, review counts, or download totals. If the site does not have the number, the essay does not get one.
 - Adding the limit after people are already confused. If the limit is not part of the result, the feature is unfinished.
