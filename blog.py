@@ -16,7 +16,7 @@
                              ---
                            then the text in Markdown (## and ### headings,
                            paragraphs, - and 1. lists, > quotes, **bold**,
-                           *italic*, [links](https://...), `code`).
+                           *italic*, [links](https://...), `code`, --- rules).
 
 Tables use the usual pipes: a head row, a |---|---| row, then one row per line.
 A line `[table: What it shows]` just above gives the table its caption.
@@ -243,6 +243,9 @@ def markdown(text):
             flush()
             n = len(h.group(1))
             out.append(f"<h{n}>{inline(h.group(2))}</h{n}>")
+        elif re.fullmatch(r"(-{3,}|\*{3,}|_{3,})", line):
+            flush()
+            out.append("<hr>")
         elif ul or ol:
             want = "ul" if ul else "ol"
             if para or quote or (kind and kind != want):

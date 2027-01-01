@@ -45,6 +45,7 @@ a.post-section:hover { text-decoration: underline; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { font-weight: 600; }
 .prose blockquote { margin-inline: 0; padding-inline-start: 20px; border-inline-start: 3px solid var(--hairline); color: var(--ink-80); }
+.prose hr { border: 0; border-top: 1px solid var(--hairline); height: 0; }
 .prose code { font-size: .88em; background: var(--parchment); padding: 2px 6px; border-radius: 6px; }
 
 .post-cta { display: flex; align-items: center; gap: 16px; margin-top: 64px; padding: 24px; background: var(--parchment); border-radius: 18px; }
