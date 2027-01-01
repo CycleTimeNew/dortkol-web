@@ -67,7 +67,7 @@ Both options [arrived with iOS 18](https://www.apple.com/newsroom/2024/09/ios-18
 
 **Lock** leaves the icon in place and asks for Face ID, Touch ID, or your passcode to open the app. It locks again after you quit the app.
 
-**Hide** goes further. It takes the app off the Home Screen and moves it to a Hidden folder at the bottom of App Library. To confirm, use Face ID and then tap Hide App. That folder needs the same kind of check to open.
+**Hide** goes further. Tap Hide and Require Face ID, confirm with Face ID, Touch ID, or your passcode, then tap Hide App. The app leaves the Home Screen and moves to a Hidden folder at the bottom of App Library. That folder needs the same kind of check to open.
 
 Both affect what you see elsewhere. Apple says content inside a locked or hidden app, such as messages or emails, is [hidden from search, notifications, and other places](https://www.apple.com/newsroom/2024/09/ios-18-is-available-today-making-iphone-more-personal-and-capable-than-ever/) across the system. If you rely on an app for alerts, check that you still get what you need before you lock or hide it.
 
