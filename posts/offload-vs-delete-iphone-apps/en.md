@@ -1,12 +1,12 @@
 ---
 title: Offload, delete, remove or hide an iPhone app: what each one does
-description: Offloading keeps an app's data, deleting erases it, removing only clears the icon, and hiding locks it away. What you lose with each, and how to undo it.
+description: Offloading keeps an app's data, deleting removes it from the phone, and hiding locks the app away. What each one does on an iPhone, and how to undo it.
 date: 2027-01-01
 slug: offload-vs-delete-iphone-apps
 keywords: offload app iphone, does offloading an app delete data, offload vs delete app, how to delete apps on iphone, how to hide apps on iphone, iphone storage full
 section: iPhone basics
 ---
-**Offload frees the space the app takes up and keeps your data on the phone. Delete removes the app and its data. Remove from Home Screen only hides the icon. Hide, on iOS 18 or later, puts the app in a locked folder. If the phone is full and you will want the app back, offload it. If you are finished with it, delete it.**
+**Offload frees the space the app takes up and keeps your data on the phone. Delete removes the app and its data from the phone. Remove from Home Screen only hides the icon. Hide, on iOS 18 or later, puts the app in a locked folder. If the phone is full and you will want the app back, offload it. If you are finished with it, delete it.**
 
 The four options sit in different places and have similar names, which is how people lose a game save or think they have freed space when they have not.
 
@@ -18,9 +18,9 @@ The four options sit in different places and have similar names, which is how pe
 | Offload | Removed | Kept | Yes, the app's share | Settings, General, iPhone Storage, the app |
 | Delete | Removed | Removed | Yes, the most | Touch and hold the icon, Remove App, Delete App |
 | Remove from Home Screen | Stays | Kept | No | Touch and hold the icon, Remove App, Remove from Home Screen |
-| Hide (iOS 18 or later) | Stays | Kept | No | Apple's guide to [locking or hiding an app](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios) |
+| Hide (iOS 18 or later) | Stays | Kept | No | Touch and hold the icon, Require Face ID, Hide and Require Face ID |
 
-The sources are Apple's pages on [checking storage](https://support.apple.com/en-us/108429), [deleting apps](https://support.apple.com/en-us/101550), and the [Home Screen and App Library](https://support.apple.com/en-us/108324). For hiding, it is Apple's [announcement of locked and hidden apps](https://www.apple.com/newsroom/2024/06/apple-extends-its-privacy-leadership-with-new-updates-across-its-platforms/).
+The sources are Apple's pages on [checking storage](https://support.apple.com/en-us/108429), [removing or deleting apps](https://support.apple.com/guide/iphone/remove-or-delete-apps-from-iphone-iph248b543ca/ios), the [Home Screen and App Library](https://support.apple.com/en-us/108324), and [locking or hiding an app](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios). On a phone without Face ID, the menu says Touch ID or Passcode instead.
 
 ## Offload: for a full phone
 
@@ -41,9 +41,11 @@ Your phone may also do some of this alone. Apple says that when storage is low, 
 
 Touch and hold the app, tap Remove App, then Delete App, then Delete.
 
-Apple says deleting [removes the app and its related data](https://support.apple.com/en-us/108429) from the device. An iCloud backup is a separate matter: Apple's page on [deleting apps](https://support.apple.com/en-us/101550) points to different steps for app data kept there. Check it if you meant to erase everything.
+Apple says deleting [removes the app and its related data](https://support.apple.com/en-us/108429) from the device. It does not reach everything. Data the app stored in iCloud, such as photos or documents you saved through it, [is not deleted with the app](https://support.apple.com/guide/iphone/remove-or-delete-apps-from-iphone-iph248b543ca/ios). App data inside an iCloud backup is separate again, and Apple has [other steps for that](https://support.apple.com/en-us/108922#backups). Check both if you meant to erase everything.
 
-Deleting leaves three other things untouched:
+The free space may take a moment to update after you delete an app.
+
+Deleting also leaves these three things as they were:
 
 1. **A subscription keeps charging.** Deleting an app [does not cancel it automatically](https://support.apple.com/en-us/101550). [Cancel the subscription](/blog/cancel-iphone-subscriptions/) first.
 2. **An account on the company's server stays open.** Close it from inside the app before you delete it, while you can still sign in.
@@ -61,20 +63,22 @@ It is useful for apps you need twice a year. It also explains a common mystery: 
 
 ## Hide or lock: privacy, not space
 
-Both options arrived with iOS 18, so an iPhone on an older version does not have them. Apple [describes two levels](https://www.apple.com/newsroom/2024/06/apple-extends-its-privacy-leadership-with-new-updates-across-its-platforms/).
+Both options [arrived with iOS 18](https://www.apple.com/newsroom/2024/09/ios-18-is-available-today-making-iphone-more-personal-and-capable-than-ever/), so an iPhone on an older version does not have them. Touch and hold the app and tap Require Face ID. You then [choose one of two levels](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios).
 
-**Lock** asks for Face ID, Touch ID, or your passcode when someone taps the app.
+**Lock** leaves the icon in place and asks for Face ID, Touch ID, or your passcode to open the app. It locks again after you quit the app.
 
-**Hide** goes further. It moves the app to a locked folder for hidden apps, and that folder needs the same check to open.
+**Hide** goes further. It takes the app off the Home Screen and moves it to a Hidden folder at the bottom of App Library. That folder needs the same kind of check to open.
 
 Both affect what you see elsewhere. Apple says content inside a locked or hidden app, such as messages or emails, is [hidden from search, notifications, and other places](https://www.apple.com/newsroom/2024/09/ios-18-is-available-today-making-iphone-more-personal-and-capable-than-ever/) across the system. If you rely on an app for alerts, check that you still get what you need before you lock or hide it.
 
 Know the limits before you rely on it:
 
-- Hidden is not the same as secret. The folder opens with your passcode, so someone who knows the passcode can open it.
+- Hidden is not the same as secret. Face ID, Touch ID, or the passcode opens the folder, so someone who knows your passcode may get in. Settings, Apps, Hidden Apps also shows a list.
+- [Stolen Device Protection](https://support.apple.com/en-us/125690) changes this for locked apps. When it is on and the phone is away from familiar places, they need Face ID or Touch ID, and the passcode does not work.
+- Only apps you downloaded from the App Store [can be hidden](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios). Apps that came with the iPhone cannot, and neither can an app you set as your default browser.
+- It applies to that iPhone only. The setting does not sync through iCloud.
+- Children under 13 in a Family Sharing group cannot lock or hide apps. For ages 13 to 17, a parent or guardian in the group can see that the app was downloaded and how long it is used, and can restrict it. These ages vary by country or region.
 - Neither option frees storage. The app and its data stay on the phone.
-
-For the exact steps, and for questions about your other devices or a child's account, use Apple's guide to [locking or hiding an app](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios).
 
 ## If the phone is full right now
 
@@ -94,7 +98,8 @@ Work from the biggest number down.
 | Offloaded | Download the app again; data is still on the phone |
 | Deleted | App Store, your photo, Apps & Purchase History, Your Apps, [Not on this iPhone](https://support.apple.com/en-us/102417); data that was only on the phone does not come back |
 | Removed from Home Screen | In App Library, touch and hold the app, then [swipe left and place it](https://support.apple.com/en-us/108324) on the Home Screen |
-| Hidden | Follow Apple's guide to [locking or hiding an app](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios) |
+| Hidden | App Library, Hidden folder, touch and hold the app, [Don't Require Face ID](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios). The app then appears near the top of App Library |
+| Locked | Touch and hold the icon, Don't Require Face ID |
 
 If you are about to delete an app because you do not trust it, look first at [what it has been doing](/blog/iphone-app-privacy-report/). The report is easier to read while the app is still installed.
 
