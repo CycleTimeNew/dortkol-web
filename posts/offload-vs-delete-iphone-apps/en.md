@@ -20,7 +20,7 @@ The four options sit in different places and have similar names, which is how pe
 | Remove from Home Screen | Stays | Kept | No | Touch and hold the icon, Remove App, Remove from Home Screen |
 | Hide (iOS 18 or later) | Stays | Kept | No | Touch and hold the icon, Require Face ID, Hide and Require Face ID |
 
-The sources are Apple's pages on [checking storage](https://support.apple.com/en-us/108429), [removing or deleting apps](https://support.apple.com/guide/iphone/remove-or-delete-apps-from-iphone-iph248b543ca/ios), the [Home Screen and App Library](https://support.apple.com/en-us/108324), and [locking or hiding an app](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios). On a phone without Face ID, the menu says Touch ID or Passcode instead.
+The sources are Apple's pages on [checking storage](https://support.apple.com/en-us/108429), [removing or deleting apps](https://support.apple.com/guide/iphone/remove-or-delete-apps-from-iphone-iph248b543ca/ios), the [Home Screen and App Library](https://support.apple.com/en-us/108324), and [locking or hiding an app](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios). The menu may say Touch ID or Passcode instead of Face ID.
 
 ## Offload: for a full phone
 
@@ -67,17 +67,17 @@ Both options [arrived with iOS 18](https://www.apple.com/newsroom/2024/09/ios-18
 
 **Lock** leaves the icon in place and asks for Face ID, Touch ID, or your passcode to open the app. It locks again after you quit the app.
 
-**Hide** goes further. It takes the app off the Home Screen and moves it to a Hidden folder at the bottom of App Library. That folder needs the same kind of check to open.
+**Hide** goes further. It takes the app off the Home Screen and moves it to a Hidden folder at the bottom of App Library. To confirm, use Face ID and then tap Hide App. That folder needs the same kind of check to open.
 
 Both affect what you see elsewhere. Apple says content inside a locked or hidden app, such as messages or emails, is [hidden from search, notifications, and other places](https://www.apple.com/newsroom/2024/09/ios-18-is-available-today-making-iphone-more-personal-and-capable-than-ever/) across the system. If you rely on an app for alerts, check that you still get what you need before you lock or hide it.
 
 Know the limits before you rely on it:
 
-- Hidden is not the same as secret. Face ID, Touch ID, or the passcode opens the folder, so someone who knows your passcode may get in. Settings, Apps, Hidden Apps also shows a list.
+- Hidden is not the same as secret. Face ID, Touch ID, or the passcode opens the folder, so someone who knows your passcode may get in. You can see your own list in Settings, Apps, Hidden Apps.
 - [Stolen Device Protection](https://support.apple.com/en-us/125690) changes this for locked apps. When it is on and the phone is away from familiar places, they need Face ID or Touch ID, and the passcode does not work.
 - Only apps you downloaded from the App Store [can be hidden](https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios). Apps that came with the iPhone cannot, and neither can an app you set as your default browser.
 - It applies to that iPhone only. The setting does not sync through iCloud.
-- Children under 13 in a Family Sharing group cannot lock or hide apps. For ages 13 to 17, a parent or guardian in the group can see that the app was downloaded and how long it is used, and can restrict it. These ages vary by country or region.
+- Children under 13 in a Family Sharing group cannot lock or hide apps. Ages 13 to 17 can, but a parent or guardian in the group can see that the app was downloaded and how long it is used, and can restrict it. These ages vary by country or region.
 - Neither option frees storage. The app and its data stay on the phone.
 
 ## If the phone is full right now
