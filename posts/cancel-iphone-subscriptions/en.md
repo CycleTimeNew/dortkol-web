@@ -26,7 +26,7 @@ The same terms say you are charged no more than 24 hours before a new period sta
 | Windows PC | Apple Music or Apple TV app, your name, View My Account, Subscriptions, Manage |
 | Android phone or any browser | Sign in at account.apple.com and open Subscriptions |
 
-If you hold several Apple services at once, the list may also show Cancel All Services. The iPhone guide has [the same screen](https://support.apple.com/guide/iphone/see-your-purchases-and-subscriptions-iph4e3e7324f/ios) for changing plans, restarting an expired subscription, and turning on emailed renewal receipts. That last switch is worth a second of your time. A yearly plan you forgot about is much easier to catch when a receipt lands in your inbox.
+Turn on a calendar reminder for any yearly plan. A plan you forgot about is much easier to catch before it renews than after.
 
 ## No Cancel button
 
@@ -61,9 +61,9 @@ Some subscriptions also come with a commitment to a set number of billing period
 
 ## Family sharing adds a second person
 
-[Shared subscriptions](https://support.apple.com/guide/iphone/share-subscriptions-iph6e7917d3f/ios) can be used by the group, but there is still one owner. If the organizer has purchase sharing on, family members' purchases are billed to the organizer's payment method. That produces a common puzzle: a charge on your card for something you cannot see or cancel.
+A subscription can be shared in a family group, but it still has one owner. Apple says [you can't cancel a family member's subscription](https://support.apple.com/en-us/118428); the person whose Apple Account is on the receipt has to do it. Purchases can also be [charged to the organizer's shared payment method](https://support.apple.com/en-us/118223). That produces a common puzzle: a charge on your card for something you cannot cancel.
 
-The organizer has two routes. Ask the person who bought it to cancel on their own device. Or stop sharing the payment method, so that future purchases are not billed to you. To stop sharing one subscription without canceling it, open Settings, Family, Subscriptions and turn off Share with Family for that item.
+The organizer has two routes. Ask the person who bought it to cancel on their own device. Or stop sharing the payment method, so that future purchases are not billed to you.
 
 ## Rules that help you, by country
 
