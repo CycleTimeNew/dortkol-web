@@ -23,12 +23,13 @@ for key, repo, shot in APPS:
         im.save(f"assets/apps/{key}/{loc}.webp", "WEBP", quality=82)
     Image.open(f"{root}/assets/app-icon-256.png").save(f"assets/apps/{key}/icon.png")
     out["apps"].append({"key": key, "name": site["app_name"], "url": site["site_url"],
-                        "ios": site["store"]["ios"], "screen_locales": locs})
+                        "ios": site["store"]["ios"], "android": site["store"]["android"], "screen_locales": locs})
     for l in LANGS:
         t = json.load(open(f"{root}/i18n/{l}.json", encoding="utf-8"))
         out["text"][l][key] = {"lead": t["hero"]["lead"], "about": t["s1"]["p"]}
         out["text"][l].setdefault("ui", {"download": t["ui"]["download"], "language": t["ui"]["language"],
                                          "nav_label": t["ui"]["nav_label"], "rights": t["footer"]["rights"],
-                                         "ios_aria": t["badges"]["ios_aria"]})
+                                         "ios_aria": t["badges"]["ios_aria"],
+                                         "android_aria": t["badges"]["android_aria"]})
 json.dump(out, open("content.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("collected", len(out["apps"]), "apps")

@@ -258,6 +258,8 @@ def page(lang):
         f'<div class="hub-links"><a href="{site(app)}" class="pill pill-sm">{host(app)}</a>'
         + (f'<a href="{app["ios"]}" class="text-link" aria-label="{esc(ui["ios_aria"])} — {esc(app["name"])}">App Store {arrow}</a>'
            if schema.facts["apps"][app["key"]]["live"] else "")  # no store link for an app that is not released
+        + (f'<a href="{app["android"]}" class="text-link" aria-label="{esc(ui["android_aria"])} — {esc(app["name"])}">Google Play {arrow}</a>'
+           if app["android"] else "")
         + '</div></article>'
         for app in APPS)
     langs_opts = "".join(
