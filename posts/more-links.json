@@ -41,16 +41,19 @@
    "prayer-log-for-a-busy-week": "How to keep the record going in practice."
   },
   "cancel-iphone-subscriptions": {
-   "cancel-google-play-subscription": "The same job on Android."
+   "cancel-google-play-subscription": "The same job on Android.",
+   "offload-vs-delete-iphone-apps": "What deleting the app itself does and does not do."
   },
   "app-store-refund-request": {
    "google-play-refund": "How refunds work in the other store."
   },
   "iphone-app-privacy-report": {
-   "app-privacy-label-vs-data-safety": "What the store page claims before you install."
+   "app-privacy-label-vs-data-safety": "What the store page claims before you install.",
+   "offload-vs-delete-iphone-apps": "How to remove, lock or hide an app after you have read its report."
   },
   "utility-apps-without-an-account": {
-   "app-privacy-label-vs-data-safety": "How to read an app's data claims."
+   "app-privacy-label-vs-data-safety": "How to read an app's data claims.",
+   "offload-vs-delete-iphone-apps": "What happens to data kept only on the phone."
   }
  },
  "de": {
