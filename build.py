@@ -243,7 +243,7 @@ def page(lang):
         f'<li class="chapter feature{" is-active" if i == 0 else ""}" data-step="{i}" id="{app["key"]}">'
         f'<div class="step-card"><span class="step-num" aria-hidden="true">{i + 1:02d}<i>/{N:02d}</i></span>'
         f'<img class="chapter-icon" src="{icon(app)}" width="56" height="56" alt="">'
-        f'<h3>{esc(app["name"])}</h3><p class="chapter-lead">{esc(T[app["key"]]["lead"])}</p>'
+        f'<h2>{esc(app["name"])}</h2><p class="chapter-lead">{esc(T[app["key"]]["lead"])}</p>'
         f'<p>{esc(T[app["key"]]["about"])}</p>'
         f'<a href="{site(app)}" class="text-link">{host(app)} {arrow}</a></div>'
         f'<img class="chapter-shot" src="{shot(app)}" width="{W}" height="{H}" loading="lazy" alt="{esc(app["name"])}"></li>'

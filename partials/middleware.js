@@ -11,7 +11,7 @@ export const config = { matcher: "/" };
 
 const BUILT = __LANGS__;
 const COUNTRY = __COUNTRY__;
-const CRAWLER = /googlebot|google-inspectiontool|storebot-google|googleother|adsbot-google|mediapartners-google|bingbot|msnbot|adidxbot|bingpreview|applebot|duckduckbot|yandexbot|yandeximages|baiduspider|slurp|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|pinterestbot|redditbot|slackbot|telegrambot|discordbot|ia_archiver|archive\.org_bot|semrushbot|ahrefsbot|petalbot|amazonbot|bytespider|sogou|seznambot|qwantify|yeti\//i;
+const CRAWLER = /googlebot|google-inspectiontool|storebot-google|googleother|adsbot-google|mediapartners-google|bingbot|msnbot|adidxbot|bingpreview|applebot|duckduckbot|yandexbot|yandeximages|baiduspider|slurp|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|pinterestbot|redditbot|slackbot|telegrambot|discordbot|ia_archiver|archive\.org_bot|semrushbot|ahrefsbot|petalbot|amazonbot|bytespider|sogou|seznambot|qwantify|oai-searchbot|chatgpt-user|gptbot|claude-searchbot|claude-user|claudebot|perplexitybot|perplexity-user|duckassistbot|mistralai-user|youbot|yeti\//i;
 
 function norm(tag) {
   const l = String(tag || "").trim().toLowerCase();

@@ -280,8 +280,8 @@ html.motion .hero-shots .main { animation-delay: .2s; }
 .story-body { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1040px; margin: 0 auto; text-align: start; }
 .story-steps { grid-column: 1; grid-row: 1; list-style: none; padding: 0; margin: 0; }
 .chapter { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 460px; }
-.chapter h3 { font-size: 56px; font-weight: 600; line-height: 1.07; color: #fff; text-wrap: balance; }
-.chapter.feature h3 { font-size: 40px; line-height: 1.1; }
+.chapter h2 { font-size: 56px; font-weight: 600; line-height: 1.07; letter-spacing: inherit; color: #fff; text-wrap: balance; }
+.chapter.feature h2 { font-size: 40px; line-height: 1.1; }
 .chapter p { font-size: 21px; line-height: 1.38; color: var(--body-muted); margin-top: 16px; text-wrap: pretty; }
 .chapter .text-link { display: inline-block; margin-top: 20px; }
 .step-num { display: block; font-size: 14px; font-weight: 600; letter-spacing: .08em; color: var(--primary-on-dark); margin-bottom: 18px; font-variant-numeric: tabular-nums; }
@@ -316,7 +316,7 @@ html.motion .chapter .step-card { transform: translateY(calc((1 - var(--near, 0)
 html.motion [data-reveal] { opacity: 0; translate: 0 40px; transition: opacity .9s cubic-bezier(.2, .7, .2, 1), translate .9s cubic-bezier(.2, .7, .2, 1); }
 html.motion [data-reveal].is-in { opacity: 1; translate: none; }
 
-@media (max-width: 1068px) { .chapter h3 { font-size: 44px; } .chapter.feature h3 { font-size: 34px; } }
+@media (max-width: 1068px) { .chapter h2 { font-size: 44px; } .chapter.feature h2 { font-size: 34px; } }
 @media (max-width: 833px) {
   .story-body { grid-template-columns: 1fr; gap: 0; }
   .chapter { margin: 0 auto; text-align: center; align-items: center; min-height: 0; padding: 40px 0; }
@@ -329,8 +329,8 @@ html.motion [data-reveal].is-in { opacity: 1; translate: none; }
   html.js .chapter { min-height: 85vh; justify-content: flex-end; padding: 0 0 9vh; }
   html.js .step-card { width: 100%; background: rgba(29, 29, 31, .86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .1); border-radius: 22px; padding: 18px 22px 22px; }
   .step-num { margin-bottom: 8px; font-size: 12px; }
-  .chapter h3 { font-size: 30px; }
-  .chapter.feature h3 { font-size: 24px; }
+  .chapter h2 { font-size: 30px; }
+  .chapter.feature h2 { font-size: 24px; }
   .chapter p { font-size: 17px; margin-top: 8px; }
   .chapter .text-link { font-size: 17px; margin-top: 12px; }
   html.js .chapter .step-card { opacity: clamp(0, calc(var(--near, 0) * 2.5 - 1.5), 1); }
