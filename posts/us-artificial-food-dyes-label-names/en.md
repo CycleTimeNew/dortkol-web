@@ -2,6 +2,7 @@
 title: Artificial Food Dyes: The Names to Look for on U.S. Ingredient Lists
 description: How artificial food dyes are named on U.S. labels, why 'natural colors' is not the same thing, and how to check a snack or drink in a few seconds.
 date: 2026-12-26
+updated: 2027-01-02
 keywords: artificial food dyes
 section: United States
 country: US
@@ -20,14 +21,17 @@ Ingredient lists are ordered by weight, so a dye used in a tiny amount often sit
 - Blue 1 / FD&C Blue No. 1
 - Blue 2 / FD&C Blue No. 2
 - Green 3 / FD&C Green No. 3
+- Red 3 / FD&C Red No. 3, which is being phased out
 
-Some labels write "artificial color" plus the specific name in parentheses. Others list only the specific name. If a product contains Yellow 5, U.S. rules also require that color to be declared, because some people are sensitive to it. The declaration is a labeling fact. What to do about a personal sensitivity is a question for a clinician, not for a blog.
+The FDA has [withdrawn its approval of Red 3 in food](https://www.fda.gov/industry/color-additives/fdc-red-no-3). Food makers have until January 15, 2027 to reformulate, and products made before the change can still be on shelves after it.
+
+These dyes are certified colors, and U.S. rules say a certified color [must be declared by its own name](https://www.law.cornell.edu/cfr/text/21/101.22). The "FD&C" and the "No." can be left out, which is why the short form is common. The rule has an exception for butter, cheese, and ice cream, where added color does not always have to be listed. What to do about a personal sensitivity is a question for a clinician, not for a blog.
 
 A longer FDA-oriented note lives on the FoodScore site: [artificial food dyes and the FDA](https://foodscore.dortkol.app/blog/artificial-food-dyes-fda/).
 
 ## "Artificial colors" and "natural colors" are not the same line
 
-"Artificial colors" on a U.S. pack points to certified synthetic dyes. "Natural colors," "colored with vegetable juice," or a named extract such as annatto, paprika, turmeric, or beet juice points to a different set of color additives. Natural origin does not automatically mean a food is a better choice overall. A brightly colored drink can still be high in added sugars. The color line answers "what dyed this?" The Nutrition Facts panel answers "how much sugar and sodium are in a serving?"
+The words "artificial color" on their own do not tell you that a food contains one of the dyes above, because those have to be named. The same rule lets a maker use "artificial color" or "color added" for many colors that are [exempt from certification](https://www.fda.gov/food/color-additives-information-consumers/color-additives-foods). That group generally comes from sources such as vegetables, minerals, or animals, and includes annatto, dehydrated beets, and caramel. Wording such as "colored with" plus a name also points to that group. Natural origin does not automatically mean a food is a better choice overall. A brightly colored drink can still be high in added sugars. The color line answers "what dyed this?" The Nutrition Facts panel answers "how much sugar and sodium are in a serving?"
 
 The two questions are separated in [natural vs artificial food dyes](https://foodscore.dortkol.app/blog/natural-vs-artificial-food-dyes/). Keep them separate in the aisle too. Swapping a dye does not rewrite the sugar line.
 
@@ -48,7 +52,7 @@ Store brands and national brands can differ even when the flavors sound alike. R
 
 1. Turn the pack over.
 2. Scan the ingredient list for Red, Yellow, Blue, or Green followed by a number.
-3. If you see "artificial color," read the names that follow.
+3. If you see "artificial color" with no name, it does not point to a numbered dye. Keep scanning for the names above.
 4. If you see "natural colors," note that, then still read added sugars and the serving size.
 5. If a child in the house reacts to a specific dye, the Contains-style care you already use outranks any app grade.
 

@@ -2,11 +2,12 @@
 title: Zusatzstoffe und E-Nummern: Was die Angaben auf Schweizer Lebensmitteln bedeuten
 description: Wie Zusatzstoffe und E-Nummern auf Lebensmittelverpackungen angegeben werden, warum eine lange Liste nicht automatisch schlechter ist und wie Sie gezielt nachsehen.
 date: 2026-12-26
+updated: 2027-01-02
 keywords: zusatzstoffe e nummern
 section: Schweiz
 country: CH
 ---
-Auf Schweizer Packungen stehen Zusatzstoffe entweder mit E-Nummer, mit Namen oder mit beidem. E 330 und Citronensäure können derselbe Stoff sein. Die E-Nummer ist eine Kurzform für einen zugelassenen Zusatzstoff. Sie ist kein automatisches Warnzeichen. Die Funktionsklasse sagt, wozu der Stoff dient: färben, konservieren, süssen, emulgieren, verdicken.
+In der Zutatenliste stehen Zusatzstoffe [mit ihrer Funktionsklasse und dem genauen Namen oder der E-Nummer](https://www.zh.ch/de/gesundheit/lebensmittel-gebrauchsgegenstaende/lebensmittel/lebensmittelsicherheit.html). E 330 und Citronensäure können derselbe Stoff sein. Die E-Nummer ist eine Kurzform für einen zugelassenen Zusatzstoff. Sie ist kein automatisches Warnzeichen. Die Funktionsklasse sagt, wozu der Stoff dient: färben, konservieren, süssen, emulgieren, verdicken.
 
 In der Schweiz sind die Listen oft zwei- oder dreisprachig. Dieselbe E-Nummer kann neben „Farbstoff“, „colorant“ oder „colorante“ stehen. Die Zahl bleibt der Anker, wenn die Sprache wechselt.
 
@@ -22,7 +23,7 @@ Allergenhinweise stehen oft gesondert, etwa „enthält“ oder die entsprechend
 
 - **Farbstoffe** geben eine gleichmässige Farbe. Eine kräftige Farbe auf der Vorderseite ist ein Anlass, die Liste zu lesen.
 - **Konservierungsstoffe** verlängern die Haltbarkeit. Eine kurze Haltbarkeit ohne sie ist nicht automatisch besser, und eine lange Haltbarkeit mit ihnen ist nicht automatisch schlechter.
-- **Süssungsmittel** umfassen Zuckerarten und Süssstoffe. Süssstoffe erhöhen die Zuckerzeile nicht. Die Zutatenliste sagt, welche Art verwendet wurde.
+- **Süssungsmittel** sind zum Beispiel Aspartam (E 951), Sorbit (E 420) oder Xylit (E 967). Zucker steht nicht auf der [Schweizer Liste der zugelassenen Süssungsmittel](https://www.blv.admin.ch/dam/de/sd-web/qudCPZXifIdb/anhaenge-zuv-1a-2-3-de.pdf). Die Zutatenliste sagt, welcher Stoff verwendet wurde.
 - **Emulgatoren und Verdickungsmittel** halten Fett und Wasser zusammen oder geben Textur. Sie stehen oft in Saucen, Glace und Fertiggerichten.
 
 Eine lange Liste ist kein automatisches Urteil. Ein Konfitüre-Glas kann Pektin enthalten und trotzdem ein kurzes, verständliches Produkt sein. Eine kurze Liste kann trotzdem viel Zucker tragen. Die Nährwerttabelle und die Liste beantworten verschiedene Fragen.

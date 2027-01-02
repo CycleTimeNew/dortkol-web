@@ -2,6 +2,7 @@
 title: E Numbers Explained: What the Codes on UK Food Labels Mean
 description: What E numbers are, how they group into colours, preservatives, sweeteners and emulsifiers, and how to read them calmly on a UK ingredients list.
 date: 2026-12-26
+updated: 2027-01-02
 keywords: e numbers
 section: United Kingdom
 country: GB
@@ -14,7 +15,7 @@ This page is a calm label note. It is not medical advice.
 
 ## How the numbers are grouped
 
-The first digit is a rough map, not a risk score.
+The first digit is a rough map, not a risk score. The Food Standards Agency publishes the [full list of approved additives and E numbers](https://www.gov.uk/government/publications/approved-additives-and-e-numbers/approved-additives-and-e-numbers) for England, Wales and Northern Ireland, sorted by the job each additive does.
 
 - **E100s** are colours
 - **E200s** are preservatives
@@ -24,7 +25,7 @@ The first digit is a rough map, not a risk score.
 - **E600s** are flavour enhancers
 - **E900s** include glazing agents, sweeteners, and other groups
 
-A colour and a sweetener can both carry an E number and still do different jobs. The group tells you the job. It does not tell you whether your household wants that job in this food.
+A colour and a sweetener can both carry an E number and still do different jobs. The first digit is only a hint about the job, because some numbers sit outside their usual range. In the same list, E 322 is under emulsifiers and E 420 is under sweeteners. Neither the number nor the job tells you whether your household wants that additive in this food.
 
 ## E numbers and additive names on the same label
 

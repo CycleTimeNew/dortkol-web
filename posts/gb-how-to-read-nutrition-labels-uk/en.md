@@ -2,6 +2,7 @@
 title: How to Read Nutrition Labels in the UK: Per 100g, Per Portion and Traffic Lights
 description: A step-by-step way to read UK nutrition labels: per 100g versus per portion, the front-of-pack traffic lights, and the ingredients list on the back.
 date: 2026-12-26
+updated: 2027-01-02
 keywords: how to read nutrition labels
 section: United Kingdom
 country: GB
@@ -20,7 +21,19 @@ Drinks are often shown per 100ml. A 500ml bottle is five times the 100ml line if
 
 ## Traffic lights
 
-Where front-of-pack traffic lights appear, they usually cover fat, saturates, sugars, and salt. Green means low, amber means medium, red means high, using the UK criteria for that nutrient. Energy is shown without a colour. Some packs add the words "low", "medium", or "high" beside the colour.
+Where front-of-pack traffic lights appear, they usually cover fat, saturates, sugars, and salt. [Green means low, amber means medium and red means high](https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/). Energy is shown without a colour. Some packs add the words "low", "medium", or "high" beside the colour.
+
+The NHS gives these guideline amounts for food. Drinks use different criteria.
+
+[table: High and low amounts per 100g of food, from the NHS, checked January 2027]
+| Per 100g of food | Low | High |
+|---|---|---|
+| Fat | 3g or less | More than 17.5g |
+| Saturates | 1.5g or less | More than 5g |
+| Total sugars | 5g or less | More than 22.5g |
+| Salt | 0.3g or less | More than 1.5g |
+
+If a pack has no colours, you can check its per-100g column against this table.
 
 Traffic lights are voluntary. A product without them still has a nutrition table. Do not treat a missing colour as a missing problem, and do not treat an all-green front as a reason to skip the ingredients list.
 
@@ -28,7 +41,7 @@ The colours are a summary of the nutrient amounts. They do not describe additive
 
 ## Ingredients list order and additives
 
-The ingredients list runs from the largest amount to the smallest. If a cereal is named after oats and the first ingredient is sugar, the front and the list disagree. Allergens are emphasised. Additives may appear as E numbers or as names. E 330 and citric acid can be the same substance.
+The ingredients list runs [from the largest amount to the smallest by weight](https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/). If a cereal is named after oats and the first ingredient is sugar, the front and the list disagree. Allergens are emphasised. Additives may appear as E numbers or as names. E 330 and citric acid can be the same substance.
 
 Read the list after the table, not instead of it. A short list can still be high in salt. A long list can still fit an occasional food.
 
