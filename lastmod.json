@@ -135,9 +135,9 @@
   "time": "2027-01-01T18:39:03+03:00"
  },
  "https://dortkol.app/blog/cancel-google-play-subscription/": {
-  "date": "2027-01-01",
-  "hash": "b2e1cad157f11e73",
-  "time": "2027-01-01T23:49:06+03:00"
+  "date": "2027-01-02",
+  "hash": "03bb31450a581e58",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/blog/cancel-iphone-subscriptions/": {
   "date": "2027-01-01",
@@ -200,9 +200,9 @@
   "time": "2027-01-01T18:39:04+03:00"
  },
  "https://dortkol.app/blog/google-play-refund/": {
-  "date": "2027-01-01",
-  "hash": "9d9765e6fd669555",
-  "time": "2027-01-01T23:49:06+03:00"
+  "date": "2027-01-02",
+  "hash": "8b0036ef6a95672a",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/blog/iphone-app-privacy-report/": {
   "date": "2027-01-01",
@@ -740,49 +740,59 @@
   "time": "2027-01-01T22:37:32+03:00"
  },
  "https://dortkol.app/tr/blog/": {
-  "date": "2026-12-31",
-  "hash": "8071b95fa35fabfb",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "d50a792cd4a6562d",
+  "time": "2027-01-02T15:17:03+03:00"
  },
  "https://dortkol.app/tr/blog/aile-profiliyle-katki-kontrolu/": {
-  "date": "2026-12-31",
-  "hash": "3b85d5bf407846e4",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "f264615514107576",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/tr/blog/dortkol-apps-dort-uygulama/": {
-  "date": "2026-12-31",
-  "hash": "89499d3df2e36f5f",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "fc85441ebe4519af",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/tr/blog/etiket-okuma-aliskanligi/": {
-  "date": "2026-12-31",
-  "hash": "a6d2070d029d15fe",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "82084e9132393dc6",
+  "time": "2027-01-02T15:08:33+03:00"
+ },
+ "https://dortkol.app/tr/blog/google-play-abonelik-iptali/": {
+  "date": "2027-01-02",
+  "hash": "03bf77c7c7456766",
+  "time": "2027-01-02T15:17:03+03:00"
+ },
+ "https://dortkol.app/tr/blog/google-play-para-iadesi/": {
+  "date": "2027-01-02",
+  "hash": "babb3974da45eeb2",
+  "time": "2027-01-02T15:15:54+03:00"
  },
  "https://dortkol.app/tr/blog/gunluk-hayatta-dort-yapay-zeka-isi/": {
-  "date": "2026-12-31",
-  "hash": "971d824558d2adb7",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "3fd45fae2b55d629",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/tr/blog/hesap-acmadan-yardimci-uygulama/": {
-  "date": "2026-12-31",
-  "hash": "fc6cef9d827def38",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "f032b1c06e9a935d",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/tr/blog/namaz-takibi-ve-kaza-plani/": {
-  "date": "2026-12-31",
-  "hash": "60f7edc3b87941f0",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "52d06800204486e1",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/tr/blog/piyasa-alti-ilan-nasil-okunur/": {
-  "date": "2026-12-31",
-  "hash": "7d3c92eec1c3a7c4",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "a1c32c93a1c8fbc0",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/tr/blog/tek-kisilik-mobil-studyo/": {
-  "date": "2026-12-31",
-  "hash": "a834b7e2879d2051",
-  "time": "2026-12-31T02:10:15+03:00"
+  "date": "2027-01-02",
+  "hash": "a27d2b702a934b7b",
+  "time": "2027-01-02T15:08:33+03:00"
  },
  "https://dortkol.app/uk/": {
   "date": "2027-01-01",
